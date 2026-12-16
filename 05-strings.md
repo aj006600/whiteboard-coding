@@ -112,30 +112,22 @@ print(chars, "".join(chars))
 
 ### 3. 小數字手算
 
-`"hello"` 的索引是 0 到 4。從最後一個往前拿，一個一個接起來：
+幾個例子，看反轉後每個字元跑到哪裡：
 
-<!-- gen: table((["第幾次", "索引 i", "s[i]", "目前接起來的結果"], [[k + 1, 4 - k, "hello"[4 - k], "hello"[4 - k:][::-1]] for k in range(5)])) -->
+<!-- gen: table((["s", "反轉後", "頭尾成對交換"], [[repr(t), repr(reverse_builtin(t)), "、".join(f"{t[k]}↔{t[len(t) - 1 - k]}" for k in range(len(t) // 2)) or "不用換"] for t in ["hello", "abcd", "a", ""]])) -->
 
-| 第幾次 | 索引 i | s[i] | 目前接起來的結果 |
-|---|---|---|---|
-| 1 | 4 | o | o |
-| 2 | 3 | l | ol |
-| 3 | 2 | l | oll |
-| 4 | 1 | e | olle |
-| 5 | 0 | h | olleh |
-
-<!-- /gen -->
-
-另一個想法是**頭尾交換**：第 0 個和第 4 個換、第 1 個和第 3 個換，換到中間就停（長度 5，中間的第 2 個不用動）：
-
-<!-- gen: table((["left", "right", "交換"], [[k, 4 - k, f"{'hello'[k]} ↔ {'hello'[4 - k]}"] for k in range(2)])) -->
-
-| left | right | 交換 |
+| s | 反轉後 | 頭尾成對交換 |
 |---|---|---|
-| 0 | 4 | h ↔ o |
-| 1 | 3 | e ↔ l |
+| 'hello' | 'olleh' | h↔o、e↔l |
+| 'abcd' | 'dcba' | a↔d、b↔c |
+| 'a' | 'a' | 不用換 |
+| '' | '' | 不用換 |
 
 <!-- /gen -->
+
+- 反轉後的第 k 個字元，是原本**倒數**第 k 個，所以可以從最後一個往前，一個一個接起來。
+- 也可以**頭尾成對交換**：長度 n 只要換 n // 2 次。奇數長度（`"hello"`）正中間的 `"l"` 不用動；偶數長度（`"abcd"`）剛好兩兩成對。
+- 一個字元和空字串反轉後不變，不用特別處理，但寫完要拿來試。
 
 ### 4. 規律與做法
 
@@ -438,32 +430,25 @@ olleh
 
 ### 3. 小數字手算
 
-`"racecar"`（長度 7）從兩端往中間配對：
+從兩端往中間，成對比較：
 
-<!-- gen: table((["left", "right", "s[left]", "s[right]", "一樣嗎"], [[k, 6 - k, "racecar"[k], "racecar"[6 - k], "racecar"[k] == "racecar"[6 - k]] for k in range(3)])) -->
+<!-- gen: table((["s", "頭尾配對（由外往內）", "回文嗎"], [[repr(t), "、".join(f"{t[k]}-{t[len(t) - 1 - k]}" for k in range(len(t) // 2)) or "（沒有要比的）", is_palindrome_builtin(t)] for t in ["racecar", "abba", "abca", "Aba", "a", ""]])) -->
 
-| left | right | s[left] | s[right] | 一樣嗎 |
-|---|---|---|---|---|
-| 0 | 6 | r | r | True |
-| 1 | 5 | a | a | True |
-| 2 | 4 | c | c | True |
-
-<!-- /gen -->
-
-三組都一樣，再往中間就是 `left = right = 3`，自己跟自己比不用比，所以是回文。
-
-`"abca"`（長度 4）：
-
-<!-- gen: table((["left", "right", "s[left]", "s[right]", "一樣嗎"], [[k, 3 - k, "abca"[k], "abca"[3 - k], "abca"[k] == "abca"[3 - k]] for k in range(2)])) -->
-
-| left | right | s[left] | s[right] | 一樣嗎 |
-|---|---|---|---|---|
-| 0 | 3 | a | a | True |
-| 1 | 2 | b | c | False |
+| s | 頭尾配對（由外往內） | 回文嗎 |
+|---|---|---|
+| 'racecar' | r-r、a-a、c-c | True |
+| 'abba' | a-a、b-b | True |
+| 'abca' | a-a、b-c | False |
+| 'Aba' | A-a | False |
+| 'a' | （沒有要比的） | True |
+| '' | （沒有要比的） | True |
 
 <!-- /gen -->
 
-第二組就不一樣，不用再往下比，直接回傳 False。
+- 每一組都一樣才是回文；**只要有一組不一樣就可以停**，例如 `"abca"` 的第二組 `b-c`。
+- 奇數長度正中間的字元不用跟誰比。
+- `"Aba"` 的 `A` 和 `a` 不一樣，所以大小寫要不要算同一個字母，要先問（追問 1 會處理）。
+- 空字串和一個字元都算回文。
 
 ### 4. 規律與做法
 
@@ -709,22 +694,21 @@ True False
 
 ### 3. 小數字手算
 
-`"banana"` 一個字元一個字元看，在一張「字元 → 次數」的表上畫正字：
+`"banana"` 先數正字：每個字元出現在哪些位置、一共幾次：
 
-<!-- gen: table((["第幾個字元", "ch", "看完這個字元之後的表"], [[i + 1, "banana"[i], char_count_dict("banana"[:i + 1])] for i in range(6)])) -->
+<!-- gen: table((["字元", "出現的位置", "次數"], [[c, [i for i, x in enumerate("banana") if x == c], "banana".count(c)] for c in dict.fromkeys("banana")])) -->
 
-| 第幾個字元 | ch | 看完這個字元之後的表 |
+| 字元 | 出現的位置 | 次數 |
 |---|---|---|
-| 1 | b | {'b': 1} |
-| 2 | a | {'b': 1, 'a': 1} |
-| 3 | n | {'b': 1, 'a': 1, 'n': 1} |
-| 4 | a | {'b': 1, 'a': 2, 'n': 1} |
-| 5 | n | {'b': 1, 'a': 2, 'n': 2} |
-| 6 | a | {'b': 1, 'a': 3, 'n': 2} |
+| b | [0] | 1 |
+| a | [1, 3, 5] | 3 |
+| n | [2, 4] | 2 |
 
 <!-- /gen -->
 
-沒看過的字元就新增一格、從 1 開始；看過的就加 1。
+- 要回傳的 dict 就是「字元 → 次數」這張表。
+- 表的順序是 b、a、n，也就是**第一次出現的順序**，跟字母順序無關。Python 的 dict 會照放進去的順序排。
+- 一個字元一個字元看的時候：沒看過的字元新增一格、從 1 開始；看過的就加 1（第 6 部分的追蹤就是這個過程）。
 
 ### 4. 規律與做法
 
@@ -1266,21 +1250,22 @@ print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
 
 ### 3. 小數字手算
 
-`"swiss"`：每個位置的字元，在整串裡出現幾次？
+幾個例子，先把每個字元在**整串**出現幾次數出來，再從左往右找第一個次數是 1 的：
 
-<!-- gen: table((["索引", "ch", "在整串出現幾次"], [[i, ch, "swiss".count(ch)] for i, ch in enumerate("swiss")])) -->
+<!-- gen: table((["s", "每個字元出現幾次", "答案"], [[repr(t), {c: t.count(c) for c in t}, repr(first_unique_count(t))] for t in ["swiss", "leetcode", "aabb", ""]])) -->
 
-| 索引 | ch | 在整串出現幾次 |
+| s | 每個字元出現幾次 | 答案 |
 |---|---|---|
-| 0 | s | 3 |
-| 1 | w | 1 |
-| 2 | i | 1 |
-| 3 | s | 3 |
-| 4 | s | 3 |
+| 'swiss' | {'s': 3, 'w': 1, 'i': 1} | 'w' |
+| 'leetcode' | {'l': 1, 'e': 3, 't': 1, 'c': 1, 'o': 1, 'd': 1} | 'l' |
+| 'aabb' | {'a': 2, 'b': 2} | None |
+| '' | {} | None |
 
 <!-- /gen -->
 
-從左往右看，第一個次數是 1 的是索引 1 的 `"w"`。`"i"` 也只出現一次，但它在後面。
+- `"swiss"` 的 `"w"` 和 `"i"` 都只出現一次，答案是比較前面的 `"w"`，所以要**照原本的順序**找。
+- 看到第一個 `"s"` 時，光看前面不知道它後面還會不會出現，所以要**先整串數完**，才能判斷。
+- 全部都有重複（`"aabb"`）或空字串時沒有答案，回傳什麼要先問；這裡回傳 None。
 
 ### 4. 規律與做法
 
@@ -1508,27 +1493,22 @@ w v
 
 ### 3. 小數字手算
 
-`"Hello World"` 一個字元一個字元看：
+把母音圈起來數：
 
-<!-- gen: table((["ch", "是母音嗎", "目前的個數"], [[repr(ch), ch in "aeiouAEIOU", count_vowels_loop("Hello World"[:i + 1])] for i, ch in enumerate("Hello World")])) -->
+<!-- gen: table((["s", "母音用 [ ] 標出來", "個數"], [[repr(t), "".join(f"[{c}]" if c in "aeiouAEIOU" else c for c in t), count_vowels_loop(t)] for t in ["Hello World", "AEIOU", "rhythm", "ok!"]])) -->
 
-| ch | 是母音嗎 | 目前的個數 |
+| s | 母音用 [ ] 標出來 | 個數 |
 |---|---|---|
-| 'H' | False | 0 |
-| 'e' | True | 1 |
-| 'l' | False | 1 |
-| 'l' | False | 1 |
-| 'o' | True | 2 |
-| ' ' | False | 2 |
-| 'W' | False | 2 |
-| 'o' | True | 3 |
-| 'r' | False | 3 |
-| 'l' | False | 3 |
-| 'd' | False | 3 |
+| 'Hello World' | H[e]ll[o] W[o]rld | 3 |
+| 'AEIOU' | [A][E][I][O][U] | 5 |
+| 'rhythm' | rhythm | 0 |
+| 'ok!' | [o]k! | 1 |
 
 <!-- /gen -->
 
-e、o、o 三個，空白和子音都跳過。
+- 大寫的母音也要算（`"AEIOU"`）。
+- `"rhythm"` 一個母音都沒有；y 不算母音，但有些題目會算，要先問。
+- 空白、標點、子音都直接跳過。
 
 ### 4. 規律與做法
 
@@ -2020,21 +2000,24 @@ blue is sky the
 
 ### 3. 小數字手算
 
-`"aaabb"` 每個字元跟前一個比：
+先把字串切成「連續相同字元」的段落，每一段寫成「字元 + 長度」：
 
-<!-- gen: table((["索引", "字元", "跟前一個一樣嗎"], [[i, ch, "（第一個）" if i == 0 else ch == "aaabb"[i - 1]] for i, ch in enumerate("aaabb")])) -->
+<!-- gen: table((["s", "切成段落", "壓縮後"], [[repr(t), " / ".join("".join(g) for _, g in __import__("itertools").groupby(t)) or "（沒有段落）", repr(compress_list(t))] for t in ["aaabb", "aabcccccaaa", "abc", "a", ""]])) -->
 
-| 索引 | 字元 | 跟前一個一樣嗎 |
+| s | 切成段落 | 壓縮後 |
 |---|---|---|
-| 0 | a | （第一個） |
-| 1 | a | True |
-| 2 | a | True |
-| 3 | b | False |
-| 4 | b | True |
+| 'aaabb' | aaa / bb | 'a3b2' |
+| 'aabcccccaaa' | aa / b / ccccc / aaa | 'a2b1c5a3' |
+| 'abc' | a / b / c | 'a1b1c1' |
+| 'a' | a | 'a1' |
+| '' | （沒有段落） | '' |
 
 <!-- /gen -->
 
-一樣就把個數加 1；不一樣就把上一段寫出來（`a3`），重新開始數。走完之後，最後一段（`b2`）還沒寫出來，要補上。
+- 長度 1 的段落也要寫 1（`"a"` → `"a1"`）。
+- 同一個字元分開出現就是兩段（`"aabcccccaaa"` 的開頭和結尾都是 a）。
+- `"abc"` 壓縮後反而變長，實際題目常要求「沒有變短就回傳原字串」，見追問。
+- 寫程式時最容易漏的是**最後一段**：走到字串結尾時，最後一段還沒寫出來，要補上。
 
 ### 4. 規律與做法
 
