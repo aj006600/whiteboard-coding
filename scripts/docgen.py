@@ -9,13 +9,16 @@ Run it by hand to preview one region:
 The first argument is the solutions/ module whose names are available ("-" for none).
 The second is one generator call:
 
-    trace(f(args), show=[...], lines=[...], limit=N, stdout=True)
+    trace(f(args), show=[...], lines=[...], limit=N, stdout=True, brief=True, labels=[...])
         One row per executed line of that call (recursive calls are not followed):
         the line, what a condition evaluated to (or the return value, or that a for loop
         ended), then each `show` expression right after the line ran.
         lines: only keep rows for these source lines (exact text, stripped).
         limit: stop after N rows (for loops that never end).
         stdout: add a column with everything printed so far.
+        brief: only the `show` values, no step / line / code / result columns, and no row for
+               the final "loop ended" check; with lines=, a plain hand-calculation table.
+        labels: column names to use instead of the `show` expressions.
     calls(f(args), show_args=[...])
         The recursion tree of the call, with return values; a call whose arguments were
         already seen earlier is marked as repeated.
@@ -90,7 +93,7 @@ def loop_bodies(func) -> dict[int, tuple[int, int]]:
     return bodies
 
 
-def gen_trace(func, args, kwargs, show=(), lines=None, limit=None, stdout=False) -> str:
+def gen_trace(func, args, kwargs, show=(), lines=None, limit=None, stdout=False, brief=False, labels=None) -> str:
     code = func.__code__
     src, first = inspect.getsourcelines(func)
     text = {first + k: line.strip() for k, line in enumerate(src)}
@@ -108,7 +111,8 @@ def gen_trace(func, args, kwargs, show=(), lines=None, limit=None, stdout=False)
         vals = []
         for expr in show:
             try:
-                vals.append(cell(repr(eval(expr, frame.f_globals, local))))
+                value = eval(expr, frame.f_globals, local)
+                vals.append(cell(value if brief else repr(value)))
             except Exception:
                 vals.append("")
         if stdout:
@@ -166,8 +170,13 @@ def gen_trace(func, args, kwargs, show=(), lines=None, limit=None, stdout=False)
             stopped = True
         finally:
             sys.settrace(None)
-    headers = ["步驟", "行", "這一行", "結果", *show] + (["已印出"] if stdout else [])
-    table = md_table(headers, rows)
+    if labels is not None and len(labels) != len(show):
+        raise SystemExit("labels must have one name per show expression")
+    names = list(labels or show) + (["已印出"] if stdout else [])
+    if brief:
+        table = md_table(names, [row[4:] for row in rows if row[3] != "迴圈結束"])
+    else:
+        table = md_table(["步驟", "行", "這一行", "結果", *names], rows)
     if stopped:
         table += f"\n\n（追蹤到第 {limit} 步就停下來，實際上會一直跑下去）"
     return table
