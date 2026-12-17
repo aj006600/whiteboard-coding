@@ -97,6 +97,9 @@
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 星號之間有沒有空格？`***` 和 `* * *` 是不同的題目，寬度和公式都會變。
@@ -109,6 +112,8 @@
 | n 是行數嗎？ | 有些題目給的是底邊寬度 | n 是行數 |
 | 要直接印出來，還是回傳字串？ | 回傳字串要自己處理換行（見追問 2） | 直接 print |
 | n = 0 或負數呢？ | 決定要不要特別處理 | 什麼都不印（`range` 會是空的，不用特別寫） |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -180,6 +185,9 @@ right_triangle_mul(5)
 
 **錯誤 1：外層用 `range(n)`，i 從 0 開始**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def right_triangle_from_zero(n):
     for i in range(n):
@@ -199,9 +207,14 @@ print("---")
 ```
 <!-- /output -->
 
+</details>
+
 第一行印 0 個星號（空行），最後一行只有 3 個。要嘛 `range(1, n + 1)`，要嘛保留 `range(n)` 但改成 `"*" * (i + 1)`，**不要混用**。
 
 **錯誤 2：忘了 `end=""`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def right_triangle_no_end(n):
@@ -222,9 +235,14 @@ right_triangle_no_end(2)
 ```
 <!-- /output -->
 
+</details>
+
 每個星號都自己一行，中間還夾著 `print()` 印出的空行。
 
 **錯誤 3：忘了換行的 `print()`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def right_triangle_no_newline(n):
@@ -241,6 +259,8 @@ print()
 ******
 ```
 <!-- /output -->
+
+</details>
 
 所有星號擠在同一行（1 + 2 + 3 = 6 個）。
 
@@ -374,6 +394,9 @@ right_triangle_while(3)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 最後一行是 1 個星號，不是 0 個。公式寫成 `n - i` 會少一行（見常見錯誤 1）。
@@ -384,6 +407,8 @@ right_triangle_while(3)
 |---|---|---|
 | 第一行是 n 個嗎？ | 確認 n 是行數也是最寬那行的寬度 | 是 |
 | n = 0？ | | 什麼都不印 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -453,6 +478,9 @@ inverted_triangle_mul(5)
 
 **錯誤 1：符號數寫成 `n - i`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def inverted_triangle_minus_one(n):
     for i in range(1, n + 1):
@@ -472,9 +500,14 @@ print("---")
 ```
 <!-- /output -->
 
+</details>
+
 第一行只有 3 個，最後一行是 0 個（空行）。代 i = 1 和 i = n 驗算就會發現。
 
 **錯誤 2：倒著跑卻忘了 step**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def inverted_triangle_no_step(n):
@@ -490,6 +523,8 @@ print("---")
 ---
 ```
 <!-- /output -->
+
+</details>
 
 `range(4, 0)` 是空的：step 預設是 +1，從 4 往上數永遠到不了 0，所以什麼都沒印。倒著數一定要寫 `range(n, 0, -1)`。
 
@@ -591,6 +626,9 @@ sideways_triangle(3)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 靠右對齊是靠**前面的空格**推出來的。前面的空格要印，行尾不要補空格。
@@ -601,6 +639,8 @@ sideways_triangle(3)
 |---|---|---|
 | 每行總寬度是 n 嗎？ | 決定空格數 | 是，最後一行剛好 n 個星號、沒有空格 |
 | 行尾可以有空格嗎？ | 看不見，但自動測試會判錯 | 不行 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -665,6 +705,9 @@ right_aligned_mul(5)
 
 **錯誤 1：`print` 用逗號把空格和星號隔開**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def right_aligned_comma(n):
     for i in range(1, n + 1):
@@ -682,9 +725,14 @@ right_aligned_comma(4)
 ```
 <!-- /output -->
 
+</details>
+
 `print(a, b)` 會在 a 和 b **之間自動多印一個空格**，所以每一行都多了一格，最後一行也被推到右邊。要接字串用 `+`，或寫 `print(a, b, sep="")`。
 
 **錯誤 2：空格數寫成 `n - i + 1`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def right_aligned_extra_space(n):
@@ -707,6 +755,8 @@ right_aligned_mul(3)
 ***
 ```
 <!-- /output -->
+
+</details>
 
 形狀看起來一樣，但整個往右偏了一格，最後一行前面多了一個空格。印圖形時肉眼很難看出來，要用「每行總寬度 = n」去檢查。
 
@@ -805,6 +855,9 @@ right_aligned_inverted(4)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 每行的星號是**奇數**個（1、3、5、7），不是 1、2、3、4。每行左右各多一個，才會對稱。
@@ -816,6 +869,8 @@ right_aligned_inverted(4)
 |---|---|---|
 | n 是行數，還是最底層的寬度？ | 底層寬度是 2n - 1 | n 是行數 |
 | 行尾要補空格讓每行一樣寬嗎？ | 通常不用，補了反而測試不過 | 不補 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -880,6 +935,9 @@ pyramid_mul(5)
 
 **錯誤 1：星號數寫成 `2 * i`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def pyramid_even(n):
     for i in range(1, n + 1):
@@ -897,9 +955,14 @@ pyramid_even(4)
 ```
 <!-- /output -->
 
+</details>
+
 每行都是偶數個，沒有正中間那一顆，頂端是兩個星號，整個圖歪向右邊。
 
 **錯誤 2：行尾也補了空格**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def pyramid_trailing(n):
@@ -917,6 +980,8 @@ pyramid_trailing(3)
 '*****'
 ```
 <!-- /output -->
+
+</details>
 
 這裡為了看見空格，印的是 `repr(line)`。直接 `print(line)` 時看起來和正確答案一模一樣，但每行尾巴多了空格。自動測試逐字比對時會判錯；面試官看共用編輯器的輸出也可能發現。
 
@@ -1050,6 +1115,9 @@ hollow_pyramid(4)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 第一行最寬，是 2n - 1 個星號；最後一行是 1 個，前面有 n - 1 個空格。
@@ -1060,6 +1128,8 @@ hollow_pyramid(4)
 |---|---|---|
 | n 是行數嗎？ | 跟金字塔一樣 | 是 |
 | 行尾補空格嗎？ | | 不補 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1126,6 +1196,9 @@ inverted_pyramid_mul(5)
 
 **錯誤 1：符號數寫成 `2 * (n - i)`，少了 +1**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def inverted_pyramid_even(n):
     for i in range(1, n + 1):
@@ -1145,9 +1218,14 @@ print("---")
 ```
 <!-- /output -->
 
+</details>
+
 變成偶數個，而且最後一行是 0 個星號（空行）。
 
 **錯誤 2：空格沿用金字塔的 `n - i`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def inverted_pyramid_wrong_spaces(n):
@@ -1165,6 +1243,8 @@ inverted_pyramid_wrong_spaces(4)
 *
 ```
 <!-- /output -->
+
+</details>
 
 空格和星號同時變少，右邊界一路往左縮，整個圖歪向左下，不是置中。圖形換了方向，兩個公式都要重新推。
 
@@ -1247,6 +1327,9 @@ n 是上半部（含中間最寬那行）的行數，總共印 2n - 1 行。n = 
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - **n 指的是什麼**：上半部的行數？總行數？最寬那行的星號數？這題最需要先問。題目給的如果是總行數 m（一定是奇數），上半部就是 n = (m + 1) // 2。
@@ -1259,6 +1342,8 @@ n 是上半部（含中間最寬那行）的行數，總共印 2n - 1 行。n = 
 | n 是上半部的行數，還是總行數？ | 差很多 | 上半部的行數，總共 2n - 1 行 |
 | n = 1？ | | 只有一顆星 |
 | 行尾補空格嗎？ | | 不補 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1343,6 +1428,9 @@ diamond_mul(5)
 
 **錯誤 1：下半部從 n 開始，中間那行印了兩次**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def diamond_double_middle(n):
     for i in range(1, n + 1):
@@ -1364,7 +1452,12 @@ diamond_double_middle(3)
 ```
 <!-- /output -->
 
+</details>
+
 **錯誤 2：下半部的 `range` 忘了 `-1`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def diamond_no_step(n):
@@ -1383,6 +1476,8 @@ diamond_no_step(3)
 *****
 ```
 <!-- /output -->
+
+</details>
 
 `range(2, 0)` 是空的，下半部完全沒印，只剩一個金字塔。
 
@@ -1519,6 +1614,9 @@ hollow_diamond(4)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 第 2 行是 `**`（兩顆星中間沒有空格），因為那一行只有 2 個位置，頭尾就是全部。
@@ -1531,6 +1629,8 @@ hollow_diamond(4)
 |---|---|---|
 | 是直角三角形還是金字塔的空心版？ | 公式不同（金字塔版見 [2.4 追問 3](#24-置中金字塔必考)） | 直角三角形，直角在左下 |
 | n = 1、2 怎麼印？ | 太小時沒有「洞」 | n = 1 一顆星；n = 2 是 `*`、`**` |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1611,6 +1711,9 @@ hollow_triangle_mul(6)
 
 **錯誤 1：第 1 行沒有特別處理**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def hollow_triangle_no_first(n):
     for i in range(1, n + 1):
@@ -1631,9 +1734,14 @@ hollow_triangle_no_first(4)
 ```
 <!-- /output -->
 
+</details>
+
 i = 1 時 `" " * (1 - 2)` 是 `" " * -1`，Python 不會報錯，而是得到空字串，所以第一行變成兩顆星。**字串乘上負數會得到空字串**，這種錯不會有錯誤訊息。
 
 **錯誤 2：巢狀迴圈版漏了底邊的條件**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def hollow_triangle_no_bottom(n):
@@ -1657,9 +1765,14 @@ hollow_triangle_no_bottom(4)
 ```
 <!-- /output -->
 
+</details>
+
 底邊也變成空心的。寫完要對著圖檢查三條邊：左邊、斜邊、底邊各對應一個條件。
 
 **錯誤 3：中間空格寫成 `i - 1`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def hollow_triangle_wide(n):
@@ -1682,6 +1795,8 @@ hollow_triangle_wide(4)
 ****
 ```
 <!-- /output -->
+
+</details>
 
 中間的行比該有的寬了一格，斜邊和底邊接不起來。中間空格 = 這一行的寬度 i - 頭尾 2 顆 = i - 2。
 
@@ -1786,6 +1901,9 @@ hollow_triangle_mul(2)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 第 i 行是「1 到 i」，不是「i 重複 i 次」（`1`、`22`、`333`）。後者是另一題，見追問 1。
@@ -1798,6 +1916,8 @@ hollow_triangle_mul(2)
 | 每一行是 1 到 i，還是 i 重複 i 次，還是連續往下數（1、23、456）？ | 三種都常見 | 1 到 i |
 | n 會超過 9 嗎？ | 兩位數會讓形狀歪掉 | 1 ≤ n ≤ 9 |
 | 數字之間有空格嗎？ | 換成 `" ".join` | 沒有 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1871,6 +1991,9 @@ number_triangle_accumulate(4)
 
 **錯誤 1：內層印成 `i`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def number_triangle_print_i(n):
     for i in range(1, n + 1):
@@ -1890,9 +2013,14 @@ number_triangle_print_i(4)
 ```
 <!-- /output -->
 
+</details>
+
 印出的是「i 重複 i 次」。這也是一種常考的圖形（追問 1），但不是這題。內層要印的是**內層的變數 j**。
 
 **錯誤 2：字串直接加整數**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error TypeError -->
 
@@ -1911,6 +2039,8 @@ number_triangle_no_str(3)
 TypeError: can only concatenate str (not "int") to str
 ```
 <!-- /output -->
+
+</details>
 
 `print` 會自動把整數轉成文字，但 `+` 不會，字串只能加字串。
 
@@ -2049,11 +2179,16 @@ print(pascal_rows(5))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 要回傳數字（list），還是印出圖形？ | LeetCode 版回傳 list，面試現場常要印出來 | 兩個都寫：先算數字，再印 |
 | n = 1 是只有 `[1]` 嗎？ | 確認從哪一行算起 | 是 |
 | 要印到第幾行？ | 第 6 行出現 10（兩位數），置中會歪 | 印的版本假設 n ≤ 5 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -2125,6 +2260,9 @@ True
 
 **錯誤 1：重複使用同一個 list**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def pascal_shared_row(n):
     rows = []
@@ -2145,9 +2283,14 @@ print(pascal_shared_row(4))
 ```
 <!-- /output -->
 
+</details>
+
 每一行的數字其實算對了，但 `rows` 裡放的四個都是**同一個 list 物件**，最後一次修改讓每一行都變成最後一行的樣子。要放進去時用 `rows.append(row[:])` 複製一份，或每一行都建新的 list。
 
 **錯誤 2：內層 range 跑到 i，超出上一行的長度**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -2169,6 +2312,8 @@ print(pascal_index_error(3))
 IndexError: list index out of range
 ```
 <!-- /output -->
+
+</details>
 
 上一行只有 i 個數字（index 0 到 i - 1），`rows[i - 1][i]` 越界。最後一個 1 是頭尾，不用算，所以 j 只跑到 i - 1。
 
@@ -2265,6 +2410,9 @@ print_pascal(6)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 文字的字元高度大約是寬度的兩倍，所以 4 × 4 的星號看起來是**直的長方形**。這是正常的；如果面試官想要看起來方的，就在星號之間加空格（追問 1）。
@@ -2276,6 +2424,8 @@ print_pascal(6)
 | n = 1、2 時空心長怎樣？ | 太小沒有洞 | n = 1 一顆星；n = 2 是 2 × 2 實心 |
 | 星號之間要空格嗎？ | 寬度變 2n - 1 | 不用 |
 | 寬高會不同嗎（長方形）？ | 參數要分開 | 正方形，見追問 2 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -2368,6 +2518,9 @@ hollow_square_mul(4)
 
 **錯誤 1：只處理第一行，忘了最後一行**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def hollow_square_no_bottom(n):
     for i in range(1, n + 1):
@@ -2388,7 +2541,12 @@ hollow_square_no_bottom(4)
 ```
 <!-- /output -->
 
+</details>
+
 **錯誤 2：條件用 `and` 而不是 `or`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def hollow_square_and(n):
@@ -2411,6 +2569,8 @@ hollow_square_and(4)
 *  *
 ```
 <!-- /output -->
+
+</details>
 
 `and` 要「行在邊上**而且**列在邊上」，只剩四個角。在任何一條邊上就要印，所以是 `or`。
 
@@ -2553,6 +2713,9 @@ checkerboard(4)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 是「下三角形」（第 i 行有 i 項）還是完整的 9 × 9？兩種都常見。
@@ -2565,6 +2728,8 @@ checkerboard(4)
 | 下三角還是完整的表？ | 內層迴圈的範圍不同 | 下三角 |
 | 需要對齊嗎？ | 兩位數會讓欄位對不齊（追問 2） | 不用 |
 | 只做 9 × 9，還是 n 可以變？ | 寫成參數比較好測 | `n=9` 當預設值 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -2632,6 +2797,9 @@ multiplication_table_loop()
 
 **錯誤 1：每一項後面都印空格**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def multiplication_table_trailing(n):
     for i in range(1, n + 1):
@@ -2657,9 +2825,14 @@ for line in buf.getvalue().splitlines():
 ```
 <!-- /output -->
 
+</details>
+
 （下半段只是把印出來的東西抓下來、用 `repr` 顯示，好讓你看到行尾的空格。）每一行尾巴都多一個空格，肉眼看不出來，逐字比對的測試會判錯。
 
 **錯誤 2：內層寫成 `range(1, i)`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def multiplication_table_short(n):
@@ -2681,9 +2854,14 @@ multiplication_table_short(4)
 ```
 <!-- /output -->
 
+</details>
+
 每一行都少了最後一項（i × i），第一行整個是空的。
 
 **錯誤 3：用逗號隔開，被自動加了空格**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def multiplication_table_commas(n):
@@ -2701,6 +2879,8 @@ multiplication_table_commas(2)
 1 x 2 = 2 2 x 2 = 4
 ```
 <!-- /output -->
+
+</details>
 
 `print` 的每個參數之間都會插入一個空格，格式就散掉了。要組合成一個字串時，用 f-string。
 
