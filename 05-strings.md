@@ -97,6 +97,9 @@ print(chars, "".join(chars))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 這題是**回傳新字串**。LeetCode 344 給的是字元的 list，要**原地**反轉、不回傳東西，寫法不同（見追問 1）。
@@ -109,6 +112,8 @@ print(chars, "".join(chars))
 | 可以用 `s[::-1]` 或 `reversed()` 嗎？ | 可以的話一行結束；通常會被要求自己寫 | 兩種都寫 |
 | 給的是字串還是字元 list？要原地改嗎？ | 字串不能原地改 | 字串，回傳新的 |
 | 空字串、一個字元？ | 迴圈要能跑 0 次 | 原樣回傳 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -179,6 +184,9 @@ for s in ["hello", "ab", "a", ""]:
 
 **錯誤 1：`range` 的結尾寫成 0**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def reverse_range_wrong(s):
     result = ""
@@ -195,9 +203,14 @@ olle olleh
 ```
 <!-- /output -->
 
+</details>
+
 `range` 含頭不含尾，結尾寫 0 就不會跑到索引 0，少了第一個字元。倒著數到 0 要寫 `-1`。
 
 **錯誤 2：起點寫成 `len(s)`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -217,9 +230,14 @@ IndexError: string index out of range
 ```
 <!-- /output -->
 
+</details>
+
 最後一個字元的索引是 `len(s) - 1`。
 
 **錯誤 3：直接在字串上交換**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error TypeError -->
 
@@ -240,6 +258,8 @@ print(reverse_swap_str("hello"))
 TypeError: 'str' object does not support item assignment
 ```
 <!-- /output -->
+
+</details>
 
 字串不能改，要先 `list(s)`。
 
@@ -352,6 +372,9 @@ olleh
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 很多題目（例如 LeetCode 125）其實是「**忽略大小寫、只看英文字母和數字**」，跟這題的「完全比對」不一樣，一定要先問（見追問 1）。
@@ -365,6 +388,8 @@ olleh
 | 空白、標點要跳過嗎？ | `"race car"` 的答案會不同 | 不跳過 |
 | 空字串算回文嗎？ | 迴圈一次都不會跑 | 算（回傳 True） |
 | 可以用 `s[::-1]` 嗎？ | 會被要求不用額外空間 | 兩種都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -425,6 +450,9 @@ for s in ["racecar", "abba", "abc", "Aba", ""]:
 
 **錯誤 1：第一組一樣就回傳 True**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def is_palindrome_early_true(s):
     left, right = 0, len(s) - 1
@@ -444,9 +472,14 @@ True False
 ```
 <!-- /output -->
 
+</details>
+
 只比了第一組（a 和 a）就下結論。要等所有配對都比完，才能說是回文。
 
 **錯誤 2：`right` 從 `len(s)` 開始**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -468,6 +501,8 @@ print(is_palindrome_right_wrong("abba"))
 IndexError: string index out of range
 ```
 <!-- /output -->
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -580,12 +615,17 @@ True False
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 大小寫要分開算嗎？ | 不分開就先 `lower()` | 分開 |
 | 空白、標點要算嗎？ | 只算字母就要先過濾 | 都算 |
 | 要回傳 dict，還是印出來？順序有要求嗎？ | 印出時常要求排序 | 回傳 dict，順序是第一次出現的順序 |
 | 可以用 `collections.Counter` 嗎？ | 一行就完成 | 兩種都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -652,6 +692,9 @@ for s in ["banana", "aA a", ""]:
 
 **錯誤 1：沒有初始值就 `+= 1`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 <!-- verify: error KeyError -->
 
 ```python
@@ -670,9 +713,14 @@ KeyError: 'b'
 ```
 <!-- /output -->
 
+</details>
+
 第一次遇到 `"b"` 時表裡還沒有它，讀不到舊值。用 `get(ch, 0)` 或先判斷 `if ch in counts`。
 
 **錯誤 2：每個字元都用 `s.count(ch)` 重新數**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def char_count_slow(s):
@@ -689,6 +737,8 @@ print(char_count_slow("banana"))
 {'b': 1, 'a': 3, 'n': 2}
 ```
 <!-- /output -->
+
+</details>
 
 答案是對的，但 `s.count(ch)` 每次都從頭掃到尾，n 個字元就掃 n 次，是 O(n²)。面試官會問「這個 count 的成本是多少？」，要能指出來。
 
@@ -798,6 +848,9 @@ m 1
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 不只是「用到的字母種類一樣」，**每個字母的個數**也要一樣。`"aab"` 和 `"abb"` 的字母種類都是 a、b，但不是 anagram。
@@ -810,6 +863,8 @@ m 1
 | 空白要算嗎？ | `"dormitory"`、`"dirty room"` 這種片語 | 算 |
 | 只有小寫英文字母嗎？ | 是的話可以用長度 26 的 list 計數（追問 2） | 任何字元 |
 | 可以用 `sorted` 或 `Counter` 嗎？ | 決定寫法 | 都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -870,6 +925,9 @@ for a, b in [("listen", "silent"), ("rat", "car"), ("aab", "abb"), ("", "")]:
 
 **錯誤 1：只比較 set**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def is_anagram_set(a, b):
     return set(a) == set(b)
@@ -883,9 +941,14 @@ True False
 ```
 <!-- /output -->
 
+</details>
+
 set 會把重複的字元去掉，個數的資訊不見了。
 
 **錯誤 2：計數版忘了先比長度**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def is_anagram_no_len(a, b):
@@ -906,6 +969,8 @@ print(is_anagram_no_len("ab", "a"), is_anagram_count("ab", "a"))
 True False
 ```
 <!-- /output -->
+
+</details>
 
 `b` 比較短時，扣完了也不會出錯，但 `a` 還有剩。先比長度，或最後檢查所有次數都是 0。
 
@@ -1020,6 +1085,9 @@ print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 「第一個」是指**在原字串裡最早出現**的那個，不是字母順序最前面的。
@@ -1033,6 +1101,8 @@ print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
 | 找不到要回傳什麼？ | `None`、`-1`、`""` 都有人用 | `None` |
 | 大小寫算同一個字元嗎？ | `"aA"` 的答案不同 | 不算 |
 | 只有小寫字母嗎？ | 可以用 26 格的 list | 任何字元 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1093,6 +1163,9 @@ for s in ["leetcode", "loveleetcode", "swiss", "aabb", ""]:
 
 **錯誤 1：在第一個迴圈裡就回傳**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def first_unique_too_early(s):
     counts = {}
@@ -1111,9 +1184,14 @@ a None
 ```
 <!-- /output -->
 
+</details>
+
 看到第一個 `"a"` 時次數是 1，但後面還有另一個 `"a"`。還沒看完整串，不能下結論。
 
 **錯誤 2：照字母順序找，而不是照原字串的順序**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def first_unique_sorted(s):
@@ -1133,6 +1211,8 @@ print(first_unique_sorted("swiss"), first_unique_count("swiss"))
 i w
 ```
 <!-- /output -->
+
+</details>
 
 `"i"` 在字母順序上比 `"w"` 前面，但在原字串裡比較後面。同樣的錯也會發生在走訪 set 的時候，而且 set 的順序每次執行可能不同，更難發現。
 
@@ -1222,11 +1302,16 @@ w v
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 大寫母音算嗎？ | `"Apple"` 的答案不同 | 算 |
 | `y` 算母音嗎？ | 英文裡有時算 | 不算 |
 | 只有英文嗎？ | 其他語言的母音不只這五個 | 只有英文 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1280,6 +1365,9 @@ for s in ["hello", "Hello World", "AEIOU", "rhythm", ""]:
 
 **錯誤 1：`ch == "a" or "e" or ...`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def count_vowels_or_wrong(s):
     count = 0
@@ -1297,9 +1385,14 @@ print(count_vowels_or_wrong("rhythm"), count_vowels_loop("rhythm"))
 ```
 <!-- /output -->
 
+</details>
+
 這行的意思是 `(ch == "a") or "e" or ...`，而 `"e"` 是非空字串，永遠是真，所以每個字元都被算進去。要寫 `ch == "a" or ch == "e" or ...`，或直接用 `ch in "aeiou"`。
 
 **錯誤 2：忘了大寫**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def count_vowels_lower_only(s):
@@ -1317,6 +1410,8 @@ print(count_vowels_lower_only("Apple"), count_vowels_loop("Apple"))
 1 2
 ```
 <!-- /output -->
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1419,6 +1514,9 @@ Hll Wrld
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 反轉的是**單字的順序**，每個單字裡的字母順序不變。`"the sky"` 是 `"sky the"`，不是 `"yks eht"`。
@@ -1431,6 +1529,8 @@ Hll Wrld
 | 多個空白、前後空白要保留嗎？ | 決定用 `split()` 還是要自己保留空白 | 不保留，單字間一個空白 |
 | 標點算單字的一部分嗎？ | `"hello, world"` | 算（只用空白切） |
 | 可以用 `split()` 嗎？ | 不行就要自己掃字元 | 兩種都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1493,6 +1593,9 @@ for s in ["the sky is blue", "  hello world  ", "a good   example", ""]:
 
 **錯誤 1：用 `split(" ")`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def reverse_words_split_space(s):
     return " ".join(s.split(" ")[::-1])
@@ -1510,9 +1613,14 @@ print(repr(reverse_words_split_space("  hello world  ")))
 ```
 <!-- /output -->
 
+</details>
+
 `split(" ")` 每遇到一個空白就切一刀，連續空白之間會切出空字串，前後的空白也被保留下來。不給參數的 `split()` 才會把連續空白當成一個。
 
 **錯誤 2：直接反轉整個字串**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 print("the sky is blue"[::-1])
@@ -1526,9 +1634,14 @@ blue is sky the
 ```
 <!-- /output -->
 
+</details>
+
 `[::-1]` 連單字裡的字母都反過來了。
 
 **錯誤 3：自己切單字時，忘了最後一個單字**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def reverse_words_forget_last(s):
@@ -1551,6 +1664,8 @@ print(repr(reverse_words_forget_last("the sky is blue")))
 'is sky the'
 ```
 <!-- /output -->
+
+</details>
 
 最後一個單字後面沒有空白，迴圈裡不會觸發「放進去」，要在迴圈結束後補一次。
 
@@ -1641,11 +1756,16 @@ blue is sky the
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 是數「連續」的，還是整串總共幾個？ | `"aabaa"` 是 `a2b1a2` 還是 `a4b1` | 連續的 |
 | 只出現 1 次要不要寫 1？ | `"abc"` 是 `a1b1c1` 還是 `abc` | 要寫 |
 | 壓縮完沒有比較短，要回傳原字串嗎？ | 《Cracking the Coding Interview》的版本會這樣要求 | 不用（見追問 1） |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1715,6 +1835,9 @@ for s in ["aaabb", "aabcccccaaa", "abc", ""]:
 
 **錯誤 1：忘了最後一段**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def compress_forget_last(s):
     result = ""
@@ -1738,9 +1861,14 @@ a3 a3b2
 ```
 <!-- /output -->
 
+</details>
+
 最後一段後面沒有「不一樣的字元」來觸發寫出，要在迴圈後補。解法二沒有這個問題。
 
 **錯誤 2：用 `Counter` 數總數**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 from collections import Counter
@@ -1757,6 +1885,8 @@ print(compress_counter("aabaa"), compress_list("aabaa"))
 a4b1 a2b1a2
 ```
 <!-- /output -->
+
+</details>
 
 `Counter` 數的是整串的總數，不管是不是連續。
 
