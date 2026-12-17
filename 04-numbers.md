@@ -187,9 +187,9 @@ Fizz FizzBuzz
 ```
 <!-- /output -->
 
-</details>
-
 15 在第一個 `if` 就被攔下來了，`FizzBuzz` 那一支永遠不會執行。
+
+</details>
 
 **錯誤 2：`range(n)` 從 0 開始**
 
@@ -221,9 +221,9 @@ print(fizzbuzz_if(5))
 ```
 <!-- /output -->
 
-</details>
-
 0 是任何數的倍數，所以第一個變成 `"FizzBuzz"`，而且少了 n 本身。要寫 `range(1, n + 1)`。
+
+</details>
 
 **錯誤 3：數字沒有轉成字串**
 
@@ -255,9 +255,9 @@ False
 ```
 <!-- /output -->
 
-</details>
-
 印出來看起來差不多，但 `1` 和 `"1"` 不相等，測試會失敗。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -455,9 +455,9 @@ True True True
 ```
 <!-- /output -->
 
-</details>
-
 質數的平方全部被判成質數。
+
+</details>
 
 **錯誤 2：沒有處理 n < 2**
 
@@ -480,9 +480,9 @@ True True True
 ```
 <!-- /output -->
 
-</details>
-
 `range(2, 1)` 是空的，迴圈不跑，直接走到 `return True`。
+
+</details>
 
 **錯誤 3：在迴圈裡太早回傳 True**
 
@@ -509,9 +509,9 @@ print([k for k in range(2, 20) if is_prime_early_return(k)])
 ```
 <!-- /output -->
 
-</details>
-
 只試了 2 就下結論，所以所有奇數都變成質數。「是質數」要**全部試完**才能確定，`return True` 要放在迴圈外面。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -685,9 +685,9 @@ print(primes_sieve(25))
 ```
 <!-- /output -->
 
-</details>
-
 劃倍數時用 `range(i * i, n, i)`，n 本身永遠不會被劃掉，25 就變成質數了。
+
+</details>
 
 **錯誤 2：list 只開 n 格**
 
@@ -716,9 +716,9 @@ IndexError: list assignment index out of range
 ```
 <!-- /output -->
 
-</details>
-
 `[True] * n` 的索引是 0 到 n-1，要用到 `prime[n]` 就要開 `n + 1` 格。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -906,9 +906,9 @@ print(lcm_wrong(4, 6), lcm(4, 6))
 ```
 <!-- /output -->
 
-</details>
-
 a × b 是公倍數，但不一定是**最小的**；只有兩數互質（gcd 是 1）時才剛好相等。
+
+</details>
 
 **錯誤 2：往下試時沒有試到 1**
 
@@ -931,9 +931,9 @@ print(gcd_loop_wrong(7, 5), gcd_loop(7, 5))
 ```
 <!-- /output -->
 
-</details>
-
 `range(..., 1, -1)` 停在 2，互質的兩個數找不到答案，掉到最後的 `return max(a, b)`。倒著數的 `range` 終點要寫 0 才會包含 1。
+
+</details>
 
 **錯誤 3：迴圈條件裡先算 `a % b`**
 
@@ -959,9 +959,9 @@ ZeroDivisionError: integer modulo by zero
 ```
 <!-- /output -->
 
-</details>
-
 一般情況是對的，但 b 是 0 時 `a % b` 直接報錯。條件寫 `while b != 0` 就不會有這個問題。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1134,9 +1134,9 @@ ValueError: invalid literal for int() with base 10: '321-'
 ```
 <!-- /output -->
 
-</details>
-
 `str(-123)` 反轉是 `"321-"`，負號跑到最後面，`int()` 認不得。
+
+</details>
 
 **錯誤 2：數學版沒有取絕對值**
 
@@ -1160,9 +1160,9 @@ print(reverse_int_no_abs(-123), reverse_int_math(-123))
 ```
 <!-- /output -->
 
-</details>
-
 負數時 `x > 0` 一開始就是 False，直接回傳 0。條件改成 `x != 0` 也不行，負數用 `//` 永遠不會到 0（見[第 3 章 3.7](03-recursion.md#37-數字各位數加總必考)），會變成無窮迴圈。
+
+</details>
 
 **錯誤 3：忘了乘 10**
 
@@ -1186,9 +1186,9 @@ print(reverse_int_no_shift(123))
 ```
 <!-- /output -->
 
-</details>
-
 只有加沒有乘 10，算出來的是各位數字的和，不是反轉。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1352,9 +1352,9 @@ False True
 ```
 <!-- /output -->
 
-</details>
-
 迴圈結束時 x 已經是 0，等於拿反轉後的數字跟 0 比，只有 0 本身會是 True。
+
+</details>
 
 **錯誤 2：用 `reversed()` 當成反轉後的字串**
 
@@ -1377,9 +1377,9 @@ False
 ```
 <!-- /output -->
 
-</details>
-
 `reversed()` 回傳的是迭代器，不是字串，跟字串比較永遠是 False。要用 `s[::-1]` 或 `"".join(reversed(s))`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1540,9 +1540,9 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 1900 在第一個 `if` 就回傳 True，後面「100 的倍數不是」那條永遠沒機會執行。跟 FizzBuzz 一樣：**先判斷最特殊的情況**。
+
+</details>
 
 **錯誤 2：忘了 400 那條**
 
@@ -1734,9 +1734,9 @@ False
 ```
 <!-- /output -->
 
-</details>
-
 `/` 一定回傳 float：小的 n 只是多了 `.0`，很大的 n 會因為 float 的精度不夠而算錯。整數除法要用 `//`。
+
+</details>
 
 **錯誤 2：奇數的個數用 `n // 2`**
 
@@ -1759,9 +1759,9 @@ print([odd_even_sums_formula(n)[0] for n in range(1, 6)])
 ```
 <!-- /output -->
 
-</details>
-
 n 是偶數時剛好對，n 是奇數時少算了 n 本身。拿 n = 1 代進去最快發現：1 到 1 有 1 個奇數，`1 // 2` 卻是 0。
+
+</details>
 
 ### 7. 追問與變化題
 
