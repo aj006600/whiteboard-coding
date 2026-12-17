@@ -23,11 +23,10 @@ What is checked:
        A section right after a block is that block's output. A section inside <details> belongs
        to the blocks above the <details> that print something, in order.
     5. Regions between <!-- gen: ... --> and <!-- /gen --> are exactly what scripts/docgen.py
-       produces (line traces, call trees, shape tables).
+       produces (line traces, call trees, printed output, tables).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
-    7. Problem sections (a ## section with "### 1. 題目") have the eight parts in order; the spoken
-       part has no lists, headings, bold or code; 【必考】 problems get a full script
-       ("### 10. 邊寫邊講的講稿"), the others three opening sentences ("### 10. 開場三句").
+    7. Problem sections (a ## section with "### 1. 題目") carry 【必考】, 【常考】 or 【加分】 and
+       have the seven parts in order.
 
 Markers on the line before a ```python block:
     <!-- verify: error IndexError -->  the block must stop with this exception; its output ends
@@ -65,8 +64,6 @@ OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
 PARTS = ["題目", "開口先確認", "規律與做法", "程式", "複雜度", "常見錯誤", "追問與變化題"]
-SCRIPT_FULL = "邊寫邊講的講稿"
-SCRIPT_SHORT = "開場三句"
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
 NUMBERED_PART = re.compile(r"^###\s+(\d+)\.\s+(.+?)\s*$")
@@ -346,7 +343,7 @@ def parse(lines: list[str], rel: str, sols: Solutions, failures: list[str]) -> l
 
 
 def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
-    """Problem sections have the eight parts; spoken parts read like speech."""
+    """Problem sections have a priority tag and the seven parts in order."""
     ticks = ""
     fence_line = [False] * len(lines)
     for i, line in enumerate(lines):
@@ -378,28 +375,10 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
         if not prio:
             failures.append(f"{where}: problem heading needs 【必考】, 【常考】 or 【加分】")
             continue
-        script = SCRIPT_FULL if prio.group(1) == "必考" else SCRIPT_SHORT
-        want = [f"{k}. {t}" for k, t in enumerate(PARTS + [script], 1)]
+        want = [f"{k}. {t}" for k, t in enumerate(PARTS, 1)]
         have = [f"{m.group(1)}. {m.group(2)}" for _, m in parts]
         if have != want:
             failures.append(f"{where}: parts should be {want}, found {have}")
-            continue
-        last = parts[-1][0]
-        end = e
-        for k in range(last + 1, e):
-            if lines[k].startswith("### ") or lines[k].strip() == "---":
-                end = k
-                break
-        speech = [ln for ln in lines[last + 1 : end] if ln.strip()]
-        bad = [ln for ln in speech if "**" in ln or "`" in ln or "|" in ln
-               or re.match(r"^\s*([-*>#]|\d+\.)\s", ln)]
-        if bad:
-            failures.append(f"{where}: the spoken part has lists, bold, tables or code: {bad[0][:40]}…")
-        if script == SCRIPT_SHORT:
-            n = len(re.findall(r"[。？！]", "".join(speech)))
-            if n != 3:
-                failures.append(f"{where}: '{SCRIPT_SHORT}' should be three sentences, found {n}")
-
 
 
 # --------------------------------------------------------------------------- links
