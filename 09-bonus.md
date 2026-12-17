@@ -4,7 +4,7 @@
 
 這章的題目在入門白板題比較少見。真的出現時，主管通常是想看你懂不懂**指標**和**遞迴**這兩個觀念，不會要求最佳解。準備方式：
 
-1. 每題讀過一次，能用自己的話講出第 4 部分「規律與做法」。
+1. 每題讀過一次，能用自己的話講出第 3 部分「規律與做法」。
 2. 每題的程式自己寫一次，跑過 `python3 scripts/check.py ch09`。
 3. 追問看過就好，不用背。
 
@@ -72,35 +72,7 @@ print(head.val, head.next.val, head.next.next.val, head.next.next.next)
 | 可以直接改原本的節點，還是要建一條新的？ | 決定能不能原地反轉 | 可以原地改 |
 | 空的 list 怎麼表示？ | `head` 是 `None` 時不能去拿 `.next` | `None`，回傳 `None` |
 
-### 3. 小數字手算
-
-手算時畫兩段：`prev` 是**已經反轉好**的部分，`curr` 是**還沒處理**的部分。每一次從 `curr` 的最前面拿一個節點，接到 `prev` 的最前面：
-
-```python
-head = ListNode(1, ListNode(2, ListNode(3)))
-prev, curr = None, head
-print("開始    prev =", prev, "   curr =", curr)
-step = 1
-while curr:
-    nxt = curr.next
-    curr.next = prev
-    prev, curr = curr, nxt
-    print(f"第 {step} 次  prev = {prev}   curr = {curr}")
-    step += 1
-```
-
-<!-- output -->
-```text
-開始    prev = None    curr = 1 → 2 → 3
-第 1 次  prev = 1   curr = 2 → 3
-第 2 次  prev = 2 → 1   curr = 3
-第 3 次  prev = 3 → 2 → 1   curr = None
-```
-<!-- /output -->
-
-節點數 = 搬幾次。`curr` 變成 `None` 時全部搬完，`prev` 就是答案。
-
-### 4. 規律與做法
+### 3. 規律與做法
 
 每一步固定四個動作，**順序不能換**：
 
@@ -114,7 +86,7 @@ while curr:
 - **最直覺的做法**：把值全部倒進 Python list，再倒著建一條新的 linked list。好懂，但要 O(n) 額外空間，而且建了新節點；如果面試官要求原地反轉就不行。
 - **遞迴的想法**：先把 `head` 後面那段反轉好，這時 `head.next` 變成那段的尾巴，再讓它指回 `head`（`head.next.next = head`），最後把 `head.next` 設成 `None`。
 
-### 5. 程式
+### 4. 程式
 
 **最直覺：倒進 list 再重建**
 
@@ -188,39 +160,7 @@ None 7
 ```
 <!-- /output -->
 
-### 6. 逐行追蹤
-
-`reverse_list_iterative(1 → 2 → 3)`。每一欄顯示從那個指標開始往後看到的整段 list：
-
-<!-- gen: trace(reverse_list_iterative(ListNode(1, ListNode(2, ListNode(3)))), show=["prev", "curr", "nxt"]) -->
-
-| 步驟 | 行 | 這一行 | 結果 | prev | curr | nxt |
-|---|---|---|---|---|---|---|
-| 1 | 2 | `prev = None` |  | None |  |  |
-| 2 | 3 | `curr = head` |  | None | 1 → 2 → 3 |  |
-| 3 | 4 | `while curr:` | True | None | 1 → 2 → 3 |  |
-| 4 | 5 | `nxt = curr.next` |  | None | 1 → 2 → 3 | 2 → 3 |
-| 5 | 6 | `curr.next = prev` |  | None | 1 | 2 → 3 |
-| 6 | 7 | `prev = curr` |  | 1 | 1 | 2 → 3 |
-| 7 | 8 | `curr = nxt` |  | 1 | 2 → 3 | 2 → 3 |
-| 8 | 4 | `while curr:` | True | 1 | 2 → 3 | 2 → 3 |
-| 9 | 5 | `nxt = curr.next` |  | 1 | 2 → 3 | 3 |
-| 10 | 6 | `curr.next = prev` |  | 1 | 2 → 1 | 3 |
-| 11 | 7 | `prev = curr` |  | 2 → 1 | 2 → 1 | 3 |
-| 12 | 8 | `curr = nxt` |  | 2 → 1 | 3 | 3 |
-| 13 | 4 | `while curr:` | True | 2 → 1 | 3 | 3 |
-| 14 | 5 | `nxt = curr.next` |  | 2 → 1 | 3 | None |
-| 15 | 6 | `curr.next = prev` |  | 2 → 1 | 3 → 2 → 1 | None |
-| 16 | 7 | `prev = curr` |  | 3 → 2 → 1 | 3 → 2 → 1 | None |
-| 17 | 8 | `curr = nxt` |  | 3 → 2 → 1 | None | None |
-| 18 | 4 | `while curr:` | False | 3 → 2 → 1 | None | None |
-| 19 | 9 | `return prev` | 3 → 2 → 1 | 3 → 2 → 1 | None | None |
-
-<!-- /gen -->
-
-看第 5 步：`curr.next = prev` 之後，`curr` 那一欄從 `1 → 2 → 3` 變成 `1`，因為節點 1 的箭頭已經指向 `None`，後面那段只剩 `nxt` 還記得。
-
-### 7. 複雜度
+### 5. 複雜度
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -230,7 +170,7 @@ None 7
 
 **一句話怎麼講**：「每個節點只處理一次，時間 O(n)；迴圈版只用三個指標，空間 O(1)。」
 
-### 8. 常見錯誤
+### 6. 常見錯誤
 
 **錯誤 1：沒先存下一個就改箭頭**
 
@@ -304,7 +244,7 @@ print()
 
 原本的頭（節點 1）還指著 2，2 又指回 1，變成一個環，整條 list 走不完（這裡只走 7 步就停）。直接 `print` 這條 list 會停不下來。
 
-### 9. 追問與變化題
+### 7. 追問與變化題
 
 **追問 1：list 很長時遞迴版會怎樣？**
 
@@ -376,7 +316,7 @@ print(middle_node(ListNode(1, ListNode(2, ListNode(3, ListNode(4))))).val)
 
 </details>
 
-### 10. 開場三句
+### 8. 開場三句
 
 這題我會用三個指標，prev 代表已經反轉好的部分，curr 是現在要處理的節點，每一步先把 curr 的下一個存起來，再把 curr 的箭頭轉向 prev，然後兩個一起往前走。我先確認一下，這是單向的 linked list，可以直接改原本的節點，空的 list 就回傳 None，對嗎？等 curr 走到 None，prev 就是新的頭，時間 O(n)，空間只用三個指標是 O(1)。
 
@@ -428,59 +368,7 @@ class TreeNode:
 | 空樹回傳什麼？ | 遞迴的終止條件 | `[]` |
 | 樹會很深嗎？ | 遞迴深度等於樹的高度 | 不會超過遞迴上限 |
 
-### 3. 小數字手算
-
-把走訪想成「沿著樹的外圍繞一圈」，每個節點會經過三次：剛到的時候、左邊走完回來、右邊也走完。三種順序就是在不同的那一次記下來：
-
-```python
-root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
-first, second, third = [], [], []
-
-def walk(node, depth):
-    if node is None:
-        return
-    pad = "    " * depth
-    print(pad + f"{node.val} 剛到")
-    first.append(node.val)
-    walk(node.left, depth + 1)
-    print(pad + f"{node.val} 左邊走完")
-    second.append(node.val)
-    walk(node.right, depth + 1)
-    print(pad + f"{node.val} 右邊也走完")
-    third.append(node.val)
-
-walk(root, 0)
-print("剛到就記（前序）：", first)
-print("左邊走完才記（中序）：", second)
-print("兩邊都走完才記（後序）：", third)
-```
-
-<!-- output -->
-```text
-1 剛到
-    2 剛到
-        4 剛到
-        4 左邊走完
-        4 右邊也走完
-    2 左邊走完
-        5 剛到
-        5 左邊走完
-        5 右邊也走完
-    2 右邊也走完
-1 左邊走完
-    3 剛到
-    3 左邊走完
-    3 右邊也走完
-1 右邊也走完
-剛到就記（前序）： [1, 2, 4, 5, 3]
-左邊走完才記（中序）： [4, 2, 5, 1, 3]
-兩邊都走完才記（後序）： [4, 5, 2, 3, 1]
-```
-<!-- /output -->
-
-層序不是繞圈，而是**一層一層橫著掃**：第 1 層是 1，第 2 層是 2、3，第 3 層是 4、5。
-
-### 4. 規律與做法
+### 3. 規律與做法
 
 三種深度優先的走訪，遞迴只差 `[root.val]` 放在哪裡，終止條件都是「空節點回傳 `[]`」：
 
@@ -492,7 +380,7 @@ print("兩邊都走完才記（後序）：", third)
 
 層序要「先看到的先處理」，用 queue（先進先出）：從前面拿出一個節點、記下它的值、把它的左右小孩放到 queue 後面，直到 queue 空了。
 
-### 5. 程式
+### 4. 程式
 
 **前序、中序、後序：遞迴**
 
@@ -553,29 +441,7 @@ print(preorder(None), level_order(None))
 ```
 <!-- /output -->
 
-### 6. 逐行追蹤
-
-遞迴的三種走訪，看第 3 部分「繞一圈」的輸出就是它們的執行順序。這裡追蹤 `level_order`，只列出從 queue 拿出節點和放進小孩的那幾行（`queue` 欄只顯示節點的值）：
-
-<!-- gen: trace(level_order(TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))), show=["node.val", "[n.val for n in queue]", "result"], lines=["node = queue.popleft()", "queue.append(node.left)", "queue.append(node.right)"]) -->
-
-| 步驟 | 行 | 這一行 | 結果 | node.val | [n.val for n in queue] | result |
-|---|---|---|---|---|---|---|
-| 1 | 7 | `node = queue.popleft()` |  | 1 | [] | [] |
-| 2 | 10 | `queue.append(node.left)` |  | 1 | [2] | [1] |
-| 3 | 12 | `queue.append(node.right)` |  | 1 | [2, 3] | [1] |
-| 4 | 7 | `node = queue.popleft()` |  | 2 | [3] | [1] |
-| 5 | 10 | `queue.append(node.left)` |  | 2 | [3, 4] | [1, 2] |
-| 6 | 12 | `queue.append(node.right)` |  | 2 | [3, 4, 5] | [1, 2] |
-| 7 | 7 | `node = queue.popleft()` |  | 3 | [4, 5] | [1, 2] |
-| 8 | 7 | `node = queue.popleft()` |  | 4 | [5] | [1, 2, 3] |
-| 9 | 7 | `node = queue.popleft()` |  | 5 | [] | [1, 2, 3, 4] |
-
-<!-- /gen -->
-
-queue 永遠是「上一層剩下的」接著「下一層的」，所以拿出來的順序剛好一層一層。
-
-### 7. 複雜度
+### 5. 複雜度
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -586,7 +452,7 @@ queue 永遠是「上一層剩下的」接著「下一層的」，所以拿出�
 
 > 嚴格說，這裡用 `+` 串接 list 每層都會複製一次，最差會到 O(n × h)。要嚴格 O(n)，就傳同一個 list 進去 `append`（見追問 1 的寫法），面試時提一句就好。
 
-### 8. 常見錯誤
+### 6. 常見錯誤
 
 **錯誤 1：沒處理空節點**
 
@@ -657,7 +523,7 @@ print(level_order_with_stack(root), level_order(root))
 
 後進先出會先往深處鑽，不再是一層一層。層序一定要先進先出。
 
-### 9. 追問與變化題
+### 7. 追問與變化題
 
 **追問 1：前序可以不用遞迴嗎？**
 
@@ -752,7 +618,7 @@ print(inorder(bst))
 
 </details>
 
-### 10. 開場三句
+### 8. 開場三句
 
 前序、中序、後序的差別只在根什麼時候記下來，前序是根左右，中序是左根右，後序是左右根，三種都用遞迴寫，空的節點回傳空的 list。我先確認一下，要回傳的是值的 list，空樹回傳空 list，而且樹不會深到超過遞迴上限，對嗎？如果要一層一層走，我會改用 queue 做 BFS，每次從前面拿出一個節點，再把它的左右小孩放到後面。
 
@@ -785,42 +651,12 @@ print(inorder(bst))
 | 可以用 `itertools` 嗎？ | 可以的話一行就好 | 兩種都寫 |
 | 空的 list 回傳什麼？ | `[[]]` 和 `[]` 意思不同 | `[[]]` |
 
-### 3. 小數字手算
-
-`[1, 2, 3]`：先決定第一個位置放誰，有 3 種選法；剩下兩個數字的排列，各有 2 種。
-
-<!-- gen: table((["第一個放", "剩下的數字", "剩下的所有排列", "接起來"], [[x, [y for y in [1, 2, 3] if y != x], permutations_recursive([y for y in [1, 2, 3] if y != x]), [[x] + p for p in permutations_recursive([y for y in [1, 2, 3] if y != x])]] for x in [1, 2, 3]])) -->
-
-| 第一個放 | 剩下的數字 | 剩下的所有排列 | 接起來 |
-|---|---|---|---|
-| 1 | [2, 3] | [[2, 3], [3, 2]] | [[1, 2, 3], [1, 3, 2]] |
-| 2 | [1, 3] | [[1, 3], [3, 1]] | [[2, 1, 3], [2, 3, 1]] |
-| 3 | [1, 2] | [[1, 2], [2, 1]] | [[3, 1, 2], [3, 2, 1]] |
-
-<!-- /gen -->
-
-3 × 2 = 6 種。一般來說第一格有 n 種選法、第二格 n-1 種……，總共 n! 種，長得非常快：
-
-<!-- gen: table((["n", "排列數"], [[n, len(permutations_builtin(list(range(n))))] for n in range(1, 8)])) -->
-
-| n | 排列數 |
-|---|---|
-| 1 | 1 |
-| 2 | 2 |
-| 3 | 6 |
-| 4 | 24 |
-| 5 | 120 |
-| 6 | 720 |
-| 7 | 5040 |
-
-<!-- /gen -->
-
-### 4. 規律與做法
+### 3. 規律與做法
 
 - **遞迴的想法**：輪流讓每個數字當第一個，剩下的數字交給遞迴排好，再把第一個接在每個結果前面。終止條件：剩 0 或 1 個數字時，只有一種排法。
 - **回溯（backtracking）的想法**：用一個 `path` 一格一格往下放，`used` 記哪些數字用過了。放滿 n 個就記下一個答案；**遞迴回來之後把剛剛放的拿掉**，換下一個數字試。
 
-### 5. 程式
+### 4. 程式
 
 **用內建：`itertools.permutations`**
 
@@ -891,80 +727,13 @@ print(permutations_recursive([]), permutations_backtrack([7]))
 ```
 <!-- /output -->
 
-### 6. 逐行追蹤
-
-解法一的呼叫樹：
-
-<!-- gen: calls(permutations_recursive([1, 2, 3])) -->
-
-```text
-permutations_recursive([1, 2, 3]) → [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
-├── permutations_recursive([2, 3]) → [[2, 3], [3, 2]]
-│   ├── permutations_recursive([3]) → [[3]]
-│   └── permutations_recursive([2]) → [[2]]
-├── permutations_recursive([1, 3]) → [[1, 3], [3, 1]]
-│   ├── permutations_recursive([3]) → [[3]]   ← 重複
-│   └── permutations_recursive([1]) → [[1]]
-└── permutations_recursive([1, 2]) → [[1, 2], [2, 1]]
-    ├── permutations_recursive([2]) → [[2]]   ← 重複
-    └── permutations_recursive([1]) → [[1]]   ← 重複
-
-共呼叫 10 次，其中 3 次的參數之前已經算過
-```
-
-<!-- /gen -->
-
-標「重複」的是同樣的剩下數字被排了不只一次。可以記憶化，但排列的數量本來就是 n!，省不了多少，面試不用優化這裡。
-
-解法二的 `path` 怎麼變，用 `[1, 2]` 把每次放入、拿出都印出來：
-
-```python
-def show_backtrack(nums):
-    path = []
-    used = [False] * len(nums)
-
-    def backtrack(depth):
-        if len(path) == len(nums):
-            print("    " * depth + f"完成 {path}")
-            return
-        for i in range(len(nums)):
-            if used[i]:
-                continue
-            used[i] = True
-            path.append(nums[i])
-            print("    " * depth + f"放入 {nums[i]} → {path}")
-            backtrack(depth + 1)
-            path.pop()
-            used[i] = False
-            print("    " * depth + f"拿出 {nums[i]} → {path}")
-
-    backtrack(0)
-
-show_backtrack([1, 2])
-```
-
-<!-- output -->
-```text
-放入 1 → [1]
-    放入 2 → [1, 2]
-        完成 [1, 2]
-    拿出 2 → [1]
-拿出 1 → []
-放入 2 → [2]
-    放入 1 → [2, 1]
-        完成 [2, 1]
-    拿出 1 → [2]
-拿出 2 → []
-```
-<!-- /output -->
-
-### 7. 複雜度
+### 5. 複雜度
 
 共 n! 個排列，每個長度 n，所以時間 O(n × n!)；除了輸出之外，遞迴深度、`path`、`used` 都是 O(n)。
 
 **一句話怎麼講**：「排列有 n 階乘種、每種長度 n，光輸出就要 O(n 乘 n 階乘)，所以沒辦法更快；額外空間是遞迴深度 O(n)。」
 
-### 8. 常見錯誤
+### 6. 常見錯誤
 
 **錯誤 1：把 `path` 本身放進答案，沒有複製**
 
@@ -1035,7 +804,7 @@ print(permutations_forget_reset([1, 2, 3]))
 
 用過的數字一直被標成用過，第一個排列之後就沒有數字可以放了。回溯的規則是：**進去前做了什麼，回來後就要還原什麼**。
 
-### 9. 追問與變化題
+### 7. 追問與變化題
 
 **追問 1：數字有重複怎麼辦，例如 `[1, 1, 2]`？**
 
@@ -1098,6 +867,6 @@ print(combinations_k([1, 2, 3, 4], 2))
 
 </details>
 
-### 10. 開場三句
+### 8. 開場三句
 
 排列我會用遞迴來想，先決定第一個位置放誰，有 n 種選法，剩下的數字的所有排列交給遞迴，再把第一個數字接到每一個結果前面。我先確認一下，數字不會重複，回傳的順序沒有規定，而且要自己寫、不用 itertools，對嗎？排列總共有 n 階乘種，每一種長度是 n，所以時間是 O(n 乘 n 階乘)，光是輸出就要這麼多，沒辦法再更快。
