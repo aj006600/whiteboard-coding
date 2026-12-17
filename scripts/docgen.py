@@ -9,26 +9,18 @@ Run it by hand to preview one region:
 The first argument is the solutions/ module whose names are available ("-" for none).
 The second is one generator call:
 
-    trace(f(args), show=[...], lines=[...], limit=N, stdout=True, brief=True, labels=[...])
+    trace(f(args), show=[...])
         One row per executed line of that call (recursive calls are not followed):
         the line, what a condition evaluated to (or the return value, or that a for loop
         ended), then each `show` expression right after the line ran.
-        lines: only keep rows for these source lines (exact text, stripped).
-        limit: stop after N rows (for loops that never end).
-        stdout: add a column with everything printed so far.
-        brief: only the `show` values, no step / line / code / result columns, and no row for
-               the final "loop ended" check; with lines=, a plain hand-calculation table.
-        labels: column names to use instead of the `show` expressions.
     calls(f(args), show_args=[...])
         The recursion tree of the call, with return values; a call whose arguments were
         already seen earlier is marked as repeated.
-    shape(f(args), cols=[...])
-        One row per printed line. cols from: i, lead, marks, inner, width, text.
     printed(f(args))
         Exactly what the call prints, in a text block.
     table(expr)
         expr evaluates to (headers, rows). Besides the solution's names, expr can use
-        step_orders(n, steps), by_last_step(n, steps) and call_count(f, *args).
+        call_count(f, *args).
 """
 
 from __future__ import annotations
@@ -44,19 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SHAPE_HEADERS = {
-    "i": "第 i 行",
-    "lead": "前面空格",
-    "marks": "符號數",
-    "inner": "中間空格",
-    "width": "整行長度",
-    "text": "印出（· 是空格）",
-}
 CONDITION_STARTS = ("if ", "elif ", "while ")
-
-
-class _Stop(Exception):
-    pass
 
 
 def cell(value: object) -> str:
@@ -93,40 +73,28 @@ def loop_bodies(func) -> dict[int, tuple[int, int]]:
     return bodies
 
 
-def gen_trace(func, args, kwargs, show=(), lines=None, limit=None, stdout=False, brief=False, labels=None) -> str:
+def gen_trace(func, args, kwargs, show=()) -> str:
     code = func.__code__
     src, first = inspect.getsourcelines(func)
     text = {first + k: line.strip() for k, line in enumerate(src)}
-    if lines is not None:
-        unknown = [ln for ln in lines if ln not in text.values()]
-        if unknown:
-            raise SystemExit(f"lines not found in {func.__name__}: {unknown}")
     loops = loop_bodies(func)
     rows: list[list[str]] = []
     state: dict = {"top": None, "prev": None, "result": ""}
-    buf = io.StringIO()
 
     def snapshot(frame) -> list[str]:
         local = dict(frame.f_locals)
         vals = []
         for expr in show:
             try:
-                value = eval(expr, frame.f_globals, local)
-                vals.append(cell(value if brief else repr(value)))
+                vals.append(cell(repr(eval(expr, frame.f_globals, local))))
             except Exception:
                 vals.append("")
-        if stdout:
-            vals.append(cell(repr(buf.getvalue())))
         return vals
 
     def emit(frame, result: str) -> None:
         lineno = state["prev"]
         state["prev"] = None
-        if lines is not None and text[lineno] not in lines:
-            return
         rows.append([str(len(rows) + 1), str(lineno - first + 1), code_cell(text[lineno]), result, *snapshot(frame)])
-        if limit is not None and len(rows) >= limit:
-            raise _Stop
 
     def local(frame, event, arg):
         if frame is not state["top"]:
@@ -161,25 +129,12 @@ def gen_trace(func, args, kwargs, show=(), lines=None, limit=None, stdout=False,
             return local
         return None
 
-    stopped = False
-    with contextlib.redirect_stdout(buf):
-        sys.settrace(global_trace)
-        try:
-            func(*args, **kwargs)
-        except _Stop:
-            stopped = True
-        finally:
-            sys.settrace(None)
-    if labels is not None and len(labels) != len(show):
-        raise SystemExit("labels must have one name per show expression")
-    names = list(labels or show) + (["已印出"] if stdout else [])
-    if brief:
-        table = md_table(names, [row[4:] for row in rows if row[3] != "迴圈結束"])
-    else:
-        table = md_table(["步驟", "行", "這一行", "結果", *names], rows)
-    if stopped:
-        table += f"\n\n（追蹤到第 {limit} 步就停下來，實際上會一直跑下去）"
-    return table
+    sys.settrace(global_trace)
+    try:
+        func(*args, **kwargs)
+    finally:
+        sys.settrace(None)
+    return md_table(["步驟", "行", "這一行", "結果", *show], rows)
 
 
 # --------------------------------------------------------------------------- calls
@@ -236,35 +191,6 @@ def gen_calls(func, args, kwargs, show_args=None) -> str:
     return "```text\n" + "\n".join(out) + "\n\n" + summary + "\n```"
 
 
-# --------------------------------------------------------------------------- shape
-
-
-def gen_shape(func, args, kwargs, cols=("i", "lead", "marks", "text")) -> str:
-    unknown = [c for c in cols if c not in SHAPE_HEADERS]
-    if unknown:
-        raise SystemExit(f"unknown shape columns: {unknown}")
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        func(*args, **kwargs)
-    printed = buf.getvalue().split("\n")
-    if printed and printed[-1] == "":
-        printed.pop()
-    rows = []
-    for i, line in enumerate(printed, 1):
-        body = line.strip(" ")
-        marks = sum(1 for ch in line if ch != " ")
-        values = {
-            "i": str(i),
-            "lead": str(len(line) - len(line.lstrip(" "))),
-            "marks": str(marks),
-            "inner": str(len(body) - marks),
-            "width": str(len(line)),
-            "text": code_cell(line.replace(" ", "·")),
-        }
-        rows.append([values[c] for c in cols])
-    return md_table([SHAPE_HEADERS[c] for c in cols], rows)
-
-
 # --------------------------------------------------------------------------- printed
 
 
@@ -276,29 +202,6 @@ def gen_printed(func, args, kwargs) -> str:
 
 
 # --------------------------------------------------------------------------- helpers for table(...)
-
-
-def step_orders(n: int, steps=(1, 2)) -> list[str]:
-    """Every way to climb n stairs, written like '1+2+1'."""
-    if n == 0:
-        return [""]
-    out = []
-    for s in steps:
-        if s <= n:
-            out += [f"{s}+{rest}" if rest else f"{s}" for rest in step_orders(n - s, steps)]
-    return out
-
-
-def by_last_step(n: int, steps=(1, 2)):
-    """Group the ways to climb n stairs by their last step."""
-    rows = []
-    for s in steps:
-        if s > n:
-            continue
-        before = [o.rsplit("+", 1)[0] if "+" in o else "（原地）" for o in step_orders(n, steps)
-                  if o == str(s) or o.endswith(f"+{s}")]
-        rows.append([f"跨 {s} 階（從第 {n - s} 階上來）", "、".join(before), len(before)])
-    return ["最後一步", "去掉最後一步之後", "幾種"], rows
 
 
 def call_count(func, *args) -> int:
@@ -320,7 +223,7 @@ def call_count(func, *args) -> int:
     return count
 
 
-HELPERS = {"step_orders": step_orders, "by_last_step": by_last_step, "call_count": call_count}
+HELPERS = {"call_count": call_count}
 
 
 # --------------------------------------------------------------------------- main
@@ -339,9 +242,9 @@ def generate(expr: str, ns: dict) -> str:
     if kind == "table":
         headers, rows = evaluate(node.args[0], ns)
         return md_table([str(h) for h in headers], [[cell(v) for v in row] for row in rows])
-    generators = {"trace": gen_trace, "calls": gen_calls, "shape": gen_shape, "printed": gen_printed}
+    generators = {"trace": gen_trace, "calls": gen_calls, "printed": gen_printed}
     if kind not in generators or len(node.args) != 1 or not isinstance(node.args[0], ast.Call):
-        raise SystemExit(f"use trace, calls, shape or printed with f(...), or table(expr): {expr}")
+        raise SystemExit(f"use trace, calls or printed with f(...), or table(expr): {expr}")
     target = node.args[0]
     func = evaluate(target.func, ns)
     args = [evaluate(a, ns) for a in target.args]

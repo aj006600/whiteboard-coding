@@ -25,7 +25,7 @@ What is checked:
     5. Regions between <!-- gen: ... --> and <!-- /gen --> are exactly what scripts/docgen.py
        produces (line traces, call trees, shape tables).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
-    7. Problem sections (a ## section with "### 1. 題目") have the ten parts in order; the spoken
+    7. Problem sections (a ## section with "### 1. 題目") have the eight parts in order; the spoken
        part has no lists, headings, bold or code; 【必考】 problems get a full script
        ("### 10. 邊寫邊講的講稿"), the others three opening sentences ("### 10. 開場三句").
 
@@ -64,7 +64,7 @@ HEADING = re.compile(r"^(#{1,6})\s")
 OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
-PARTS = ["題目", "開口先確認", "小數字手算", "規律與做法", "程式", "逐行追蹤", "複雜度", "常見錯誤", "追問與變化題"]
+PARTS = ["題目", "開口先確認", "規律與做法", "程式", "複雜度", "常見錯誤", "追問與變化題"]
 SCRIPT_FULL = "邊寫邊講的講稿"
 SCRIPT_SHORT = "開場三句"
 LINK_CACHE: dict = {}
@@ -346,7 +346,7 @@ def parse(lines: list[str], rel: str, sols: Solutions, failures: list[str]) -> l
 
 
 def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
-    """Problem sections have the ten parts; spoken parts read like speech."""
+    """Problem sections have the eight parts; spoken parts read like speech."""
     ticks = ""
     fence_line = [False] * len(lines)
     for i, line in enumerate(lines):
