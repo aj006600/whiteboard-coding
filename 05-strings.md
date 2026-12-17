@@ -204,9 +204,9 @@ olle olleh
 ```
 <!-- /output -->
 
-</details>
-
 `range` 含頭不含尾，結尾寫 0 就不會跑到索引 0，少了第一個字元。倒著數到 0 要寫 `-1`。
+
+</details>
 
 **錯誤 2：起點寫成 `len(s)`**
 
@@ -231,9 +231,9 @@ IndexError: string index out of range
 ```
 <!-- /output -->
 
-</details>
-
 最後一個字元的索引是 `len(s) - 1`。
+
+</details>
 
 **錯誤 3：直接在字串上交換**
 
@@ -260,9 +260,9 @@ TypeError: 'str' object does not support item assignment
 ```
 <!-- /output -->
 
-</details>
-
 字串不能改，要先 `list(s)`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -470,9 +470,9 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 只比了第一組（a 和 a）就下結論。要等所有配對都比完，才能說是回文。
+
+</details>
 
 **錯誤 2：`right` 從 `len(s)` 開始**
 
@@ -707,9 +707,9 @@ KeyError: 'b'
 ```
 <!-- /output -->
 
-</details>
-
 第一次遇到 `"b"` 時表裡還沒有它，讀不到舊值。用 `get(ch, 0)` 或先判斷 `if ch in counts`。
+
+</details>
 
 **錯誤 2：每個字元都用 `s.count(ch)` 重新數**
 
@@ -732,9 +732,9 @@ print(char_count_slow("banana"))
 ```
 <!-- /output -->
 
-</details>
-
 答案是對的，但 `s.count(ch)` 每次都從頭掃到尾，n 個字元就掃 n 次，是 O(n²)。面試官會問「這個 count 的成本是多少？」，要能指出來。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -932,9 +932,9 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 set 會把重複的字元去掉，個數的資訊不見了。
+
+</details>
 
 **錯誤 2：計數版忘了先比長度**
 
@@ -961,9 +961,9 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 `b` 比較短時，扣完了也不會出錯，但 `a` 還有剩。先比長度，或最後檢查所有次數都是 0。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1172,9 +1172,9 @@ a None
 ```
 <!-- /output -->
 
-</details>
-
 看到第一個 `"a"` 時次數是 1，但後面還有另一個 `"a"`。還沒看完整串，不能下結論。
+
+</details>
 
 **錯誤 2：照字母順序找，而不是照原字串的順序**
 
@@ -1200,9 +1200,9 @@ i w
 ```
 <!-- /output -->
 
-</details>
-
 `"i"` 在字母順序上比 `"w"` 前面，但在原字串裡比較後面。同樣的錯也會發生在走訪 set 的時候，而且 set 的順序每次執行可能不同，更難發現。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1369,9 +1369,9 @@ print(count_vowels_or_wrong("rhythm"), count_vowels_loop("rhythm"))
 ```
 <!-- /output -->
 
-</details>
-
 這行的意思是 `(ch == "a") or "e" or ...`，而 `"e"` 是非空字串，永遠是真，所以每個字元都被算進去。要寫 `ch == "a" or ch == "e" or ...`，或直接用 `ch in "aeiou"`。
+
+</details>
 
 **錯誤 2：忘了大寫**
 
@@ -1594,9 +1594,9 @@ print(repr(reverse_words_split_space("  hello world  ")))
 ```
 <!-- /output -->
 
-</details>
-
 `split(" ")` 每遇到一個空白就切一刀，連續空白之間會切出空字串，前後的空白也被保留下來。不給參數的 `split()` 才會把連續空白當成一個。
+
+</details>
 
 **錯誤 2：直接反轉整個字串**
 
@@ -1615,9 +1615,9 @@ blue is sky the
 ```
 <!-- /output -->
 
-</details>
-
 `[::-1]` 連單字裡的字母都反過來了。
+
+</details>
 
 **錯誤 3：自己切單字時，忘了最後一個單字**
 
@@ -1646,9 +1646,9 @@ print(repr(reverse_words_forget_last("the sky is blue")))
 ```
 <!-- /output -->
 
-</details>
-
 最後一個單字後面沒有空白，迴圈裡不會觸發「放進去」，要在迴圈結束後補一次。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1838,9 +1838,9 @@ a3 a3b2
 ```
 <!-- /output -->
 
-</details>
-
 最後一段後面沒有「不一樣的字元」來觸發寫出，要在迴圈後補。解法二沒有這個問題。
+
+</details>
 
 **錯誤 2：用 `Counter` 數總數**
 
@@ -1863,9 +1863,9 @@ a4b1 a2b1a2
 ```
 <!-- /output -->
 
-</details>
-
 `Counter` 數的是整串的總數，不管是不是連續。
+
+</details>
 
 ### 7. 追問與變化題
 
