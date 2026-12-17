@@ -133,9 +133,9 @@ print(linear_search_else_return([4, 2, 7, 2], 2), linear_search_loop([4, 2, 7, 2
 ```
 <!-- /output -->
 
-</details>
-
 第一個不是 2，就直接回傳 -1 了，等於只比了第一個。**「找不到」要看完全部才能下結論**。
+
+</details>
 
 **錯誤 2：直接用 `index()`，沒有先檢查**
 
@@ -179,9 +179,9 @@ None
 ```
 <!-- /output -->
 
-</details>
-
 函式跑到結尾沒有 `return`，會回傳 `None`。呼叫的人如果拿 `-1` 去判斷，就會出錯。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -438,9 +438,9 @@ lo = 4 hi = 5 mid = 4 nums[mid] = 9
 ```
 <!-- /output -->
 
-</details>
-
 範圍縮到 `lo = 4`、`hi = 5` 之後，`mid` 算出來是 4，9 比 10 小，於是 `lo = mid` 又是 4，範圍完全沒變，從此每一圈都一樣。**`mid` 已經看過了就要排除**：`lo = mid + 1`。
+
+</details>
 
 **錯誤 2：閉區間卻寫 `while lo < hi`（漏掉最後一格）**
 
@@ -471,9 +471,9 @@ print(binary_search_lt([5], 5), binary_search_loop([5], 5))
 ```
 <!-- /output -->
 
-</details>
-
 `lo == hi` 時範圍裡還有一格，`lo < hi` 卻已經不成立，那一格沒被看到。不會報錯，只是答案錯，所以測試一定要有「只有一個元素」和「target 在最後一格」的情況。
+
+</details>
 
 **錯誤 3：用 `/` 算 `mid`**
 
@@ -504,9 +504,9 @@ TypeError: list indices must be integers or slices, not float
 ```
 <!-- /output -->
 
-</details>
-
 `/` 一定回傳 float（`5 / 2` 是 2.5），list 的 index 只能是整數，要用 `//`。
+
+</details>
 
 **錯誤 4：輸入沒有排序**
 
@@ -523,9 +523,9 @@ print(binary_search_loop([5, 1, 9, 3], 3), [5, 1, 9, 3].index(3))
 ```
 <!-- /output -->
 
-</details>
-
 3 明明在 index 3，二分搜尋卻回傳 -1：它看到中間的 1 比 3 小，就把左半邊丟掉了，可是沒排序時「左邊都比較小」根本不成立。**用之前先確認已排序**。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -774,9 +774,9 @@ IndexError: list index out of range
 ```
 <!-- /output -->
 
-</details>
-
 `j` 跑到最後一個 index 時，`nums[j + 1]` 超出範圍。內層比的是一對一對，n 個數字只有 n - 1 對。
+
+</details>
 
 **錯誤 2：交換拆成兩行**
 
@@ -802,9 +802,9 @@ print(bubble_sort_bad_swap([3, 1, 2]))
 ```
 <!-- /output -->
 
-</details>
-
 第一行把 `nums[j]` 蓋掉之後，原本的值就不見了，第二行只是把同一個值抄回去，數字被複製、另一個消失。用 `a, b = b, a` 同時交換，或先用暫存變數 `temp`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -997,9 +997,9 @@ print(selection_sort_wrong_compare([3, 1, 2]), selection_sort_in_place([3, 1, 2]
 ```
 <!-- /output -->
 
-</details>
-
 `nums[j] < nums[i]` 只是「比第一格小」，最後記到的是**最後一個**比 `nums[i]` 小的，不是最小的。要跟 `nums[min_i]` 比。
+
+</details>
 
 **錯誤 2：直覺版忘了複製**
 
@@ -1029,9 +1029,9 @@ print(selection_sort_no_copy(nums), nums)
 ```
 <!-- /output -->
 
-</details>
-
 `rest = nums` 沒有複製，只是讓 `rest` 也指向同一個 list，`remove` 把呼叫者的 `nums` 清空了。要寫 `nums[:]` 或 `list(nums)`。
+
+</details>
 
 ### 7. 追問與變化題
 
