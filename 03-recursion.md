@@ -40,6 +40,9 @@
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - **順序不同就算不同走法**：1+2 和 2+1 是兩種。當成「組合」來數，答案會完全不一樣。
@@ -53,6 +56,8 @@
 | n 最大到多少？ | n 很大時，純遞迴會慢到跑不完，記憶化遞迴會超過 Python 的遞迴深度上限 | n <= 45（LeetCode 的範圍） |
 | 一次只能走 1 或 2 階嗎？ | 變化題最常改這裡（見 [3.2](#32-爬樓梯變化一次可以走-123-階必考)） | 只有 1、2 |
 | 回傳數量就好，還是要列出每一種走法？ | 列出走法是另一題，複雜度完全不同 | 只要數量 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -219,6 +224,9 @@ for n in range(1, 8):
 
 **錯誤 1：終止條件只寫 `n == 1`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 <!-- verify: error RecursionError -->
 
 ```python
@@ -236,9 +244,14 @@ RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
 
+</details>
+
 `climb_wrong_base(2)` 會去算 `climb_wrong_base(0)`，0 再往下變成 -1、-2……永遠碰不到 `n == 1`，直到超過遞迴深度上限。**終止條件要擋住所有會往下走到的值**，這題是 1 和 2。
 
 **錯誤 2：迴圈少跑一圈（差一錯誤）**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def climb_off_by_one(n):
@@ -258,9 +271,14 @@ print(climb_off_by_one(5), climb_two_vars(5))
 ```
 <!-- /output -->
 
+</details>
+
 `range(3, n)` 不包含 n，少算了最後一階，回傳的是 f(4)。
 
 **錯誤 3：把同時更新拆成兩行**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def climb_split_update(n):
@@ -280,6 +298,8 @@ print(climb_split_update(5), climb_two_vars(5))
 16 8
 ```
 <!-- /output -->
+
+</details>
 
 `a = b` 之後，第二行的 `a + b` 用到的已經是新的 `a`，等於 `b + b`，每一圈都只是翻倍。要嘛用 `a, b = b, a + b` 同時更新，要嘛先用暫存變數：`total = a + b`、`a = b`、`b = total`。
 
@@ -478,6 +498,9 @@ print(list_ways(4))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 照抄 3.1 的終止條件 `if n <= 2: return n` 會錯：f(3) 要用到 f(0)，而 f(0) 不是 0（見常見錯誤 1）。
@@ -489,6 +512,8 @@ print(list_ways(4))
 |---|---|---|
 | n 最小是多少？ | 決定終止條件 | n >= 1 |
 | 能走的步數會不會再變？例如 1、3、5？ | 如果會變，直接寫通用版（步數當參數） | 先寫 1、2、3，再提通用版 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -576,6 +601,9 @@ for n in range(1, 8):
 
 **錯誤 1：照抄 3.1 的終止條件**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def climb3_wrong_base(n):
     if n <= 2:
@@ -591,9 +619,14 @@ print(climb3_wrong_base(3), climb3_recursive(3))
 ```
 <!-- /output -->
 
+</details>
+
 f(3) = f(2) + f(1) + f(0)，這個寫法的 f(0) 回傳 0，少算了「直接跨 3 階」那一種。
 
 **錯誤 2：忘了檢查 `i - step >= 0`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def climb3_no_check(n):
@@ -614,6 +647,8 @@ print([climb3_list(n) for n in range(1, 6)])
 [1, 2, 4, 7, 13]
 ```
 <!-- /output -->
+
+</details>
 
 `i - step` 變成負數時，Python 不會報錯，而是**從 list 的尾巴倒著取**（`ways[-1]` 是最後一格）。n 小的時候會讀到已經填好的格子，答案變大；n 大一點時尾巴剛好都還是 0，答案又「碰巧」是對的。沒有錯誤訊息、有時對有時錯，這種錯最難抓，所以測試一定要包含 n = 1、2 這種邊界。
 
@@ -707,11 +742,16 @@ n 每多 5，呼叫次數就變成 20 倍左右，n = 30 已經等不到結果�
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 頂端是最後一階，還是最後一階再上去？ | 差一格，答案就不同 | 最後一階再上去（位置 n） |
 | 起點可以選第 0 或第 1 階嗎？起點要付錢嗎？ | LeetCode 的版本是可以選、踩上去就要付 | 可以選，踩上去才付 |
 | 成本會有負數嗎？ | 有負數時「最小」的意義會變 | 都 >= 0 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -767,6 +807,9 @@ print(min_cost_list([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), min_cost_two_vars([1,
 
 **錯誤：把頂端當成最後一階**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def min_cost_wrong_top(cost):
     n = len(cost)
@@ -783,6 +826,8 @@ print(min_cost_wrong_top([10, 15, 20]), min_cost_list([10, 15, 20]))
 10 15
 ```
 <!-- /output -->
+
+</details>
 
 `best[n - 1]` 是「站上最後一階、還沒付它的錢」的花費，不是走到頂端。這種錯都是因為一開始沒問清楚頂端在哪。
 
@@ -847,11 +892,16 @@ print(min_cost_route([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 從 F(0) = 0 開始，還是 F(1) = 1、F(2) = 1 開始？ | 有些題目從 1 開始編號，整個數列會差一格 | F(0) = 0、F(1) = 1 |
 | 回傳第 n 個，還是印出前 n 個？ | 輸出格式不同 | 回傳第 n 個 |
 | n 最大多少？ | 決定能不能用遞迴 | n 可能很大，用迴圈 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -913,6 +963,9 @@ def fib_loop(n):
 
 **錯誤 1：回傳 `b` 而不是 `a`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def fib_return_b(n):
     a, b = 0, 1
@@ -931,9 +984,14 @@ print([fib_loop(n) for n in range(7)])
 ```
 <!-- /output -->
 
+</details>
+
 整個數列往前錯了一格。寫完拿 n = 0、1 代進去檢查最快：F(0) 應該是 0。
 
 **錯誤 2：終止條件只寫 `n == 0`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error RecursionError -->
 
@@ -951,6 +1009,8 @@ print(fib_wrong_base(2))
 RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
+
+</details>
 
 `fib_wrong_base(1)` 會去算 `fib_wrong_base(-1)`，從此一路往負數走，停不下來。
 
@@ -1046,11 +1106,16 @@ print(fib_first(0))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 0! 要回傳多少？ | 很多人寫成 0 | 0! = 1（數學定義） |
 | 會給負數嗎？ | 負數沒有階乘，要決定回傳什麼或丟錯誤 | n >= 0 |
 | n 最大多少？ | 遞迴版深度是 n | 不大；很大時用迴圈 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1110,6 +1175,9 @@ def factorial_loop(n):
 
 **錯誤 1：`result` 從 0 開始**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def factorial_start_zero(n):
     result = 0
@@ -1126,9 +1194,14 @@ print(factorial_start_zero(5), factorial_loop(5))
 ```
 <!-- /output -->
 
+</details>
+
 乘法的起點是 1，加法的起點才是 0。
 
 **錯誤 2：`range(1, n)` 少乘了 n**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def factorial_off_by_one(n):
@@ -1146,9 +1219,14 @@ print(factorial_off_by_one(5), factorial_loop(5))
 ```
 <!-- /output -->
 
+</details>
+
 算出來的是 4!。
 
 **錯誤 3：沒有終止條件**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error RecursionError -->
 
@@ -1164,6 +1242,8 @@ print(factorial_no_base(3))
 RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1261,11 +1341,16 @@ ValueError: factorial() not defined for negative values
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以用 `**` 嗎？ | 可以的話一行就好，題目就沒意義了，通常是不行 | 不行 |
 | `exp` 會是負數嗎？小數呢？ | 負次方要變成倒數，回傳 float | `exp` 是 >= 0 的整數 |
 | `exp` 會很大嗎？ | 很大時要用快速冪 | 可能很大 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1330,6 +1415,9 @@ print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
 
 **錯誤 1：一半算了兩次**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 calls = 0
 
@@ -1361,7 +1449,12 @@ print(power_twice(2, 10), "呼叫", calls, "次")
 
 <!-- /gen -->
 
+</details>
+
 **錯誤 2：用 `/` 而不是 `//`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error RecursionError -->
 
@@ -1383,9 +1476,14 @@ RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
 
+</details>
+
 `exp / 2` 會得到小數（10 → 5.0 → 2.5 → 1.25 …），永遠不會剛好等於 0，遞迴停不下來。整數除法要用 `//`。
 
 **錯誤 3：奇數忘了多乘一個 `base`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def power_forget_odd(base, exp):
@@ -1402,6 +1500,8 @@ print(power_forget_odd(2, 10), power_fast(2, 10))
 1 1024
 ```
 <!-- /output -->
+
+</details>
 
 `exp // 2` 會把奇數的那個 1 丟掉，要補回來。
 
@@ -1495,11 +1595,16 @@ print(power_fast_loop(2, 10), power_fast_loop(3, 5), power_fast_loop(5, 0))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以轉成字串嗎？ | 轉字串最簡單，面試官常要你用數學做 | 兩種都寫 |
 | 會給負數嗎？ | 負數用 `%`、`//` 會出現意外的結果（見常見錯誤 1） | 會，忽略負號 |
 | 輸入是 int 還是字串？ | 字串的話直接走訪每個字元 | int |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1565,6 +1670,9 @@ for n in (1234, 0, -507, 9):
 
 Python 的 `%` 和 `//` 遇到負數，結果跟直覺不一樣：
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 print(-507 % 10, -507 // 10)
 print(-1 % 10, -1 // 10)
@@ -1592,9 +1700,14 @@ def digit_sum_no_abs(n):
 print(digit_sum_no_abs(-507))
 ```
 
+</details>
+
 寫成 `while n > 0` 不會無窮迴圈，但負數會直接回傳 0。兩種都要先 `abs()`。
 
 **錯誤 2：字串版沒有處理負號**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error ValueError -->
 
@@ -1610,6 +1723,8 @@ print(digit_sum_str_no_abs(-507))
 ValueError: invalid literal for int() with base 10: '-'
 ```
 <!-- /output -->
+
+</details>
 
 `str(-507)` 是 `"-507"`，第一個字元 `"-"` 不能轉成數字。
 
