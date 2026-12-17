@@ -37,6 +37,9 @@
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - 有重複時要回傳**第一個**，所以找到就立刻 `return`，不能繼續往後找。
@@ -50,6 +53,8 @@
 | 有重複時回傳哪一個？ | 第一個、最後一個、全部，寫法不同 | 第一個 |
 | 可以用 `in`、`index()` 嗎？ | 這題本身就是在考它們底層怎麼做 | 兩種都寫 |
 | `nums` 有排序嗎？ | 有排序的話可以用二分搜尋（7.2） | 沒排序 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -106,6 +111,9 @@ print(linear_search_builtin([], 1), linear_search_loop([], 1))
 
 **錯誤 1：把 `return -1` 寫在迴圈裡面的 `else`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def linear_search_else_return(nums, target):
     for i, x in enumerate(nums):
@@ -124,9 +132,14 @@ print(linear_search_else_return([4, 2, 7, 2], 2), linear_search_loop([4, 2, 7, 2
 ```
 <!-- /output -->
 
+</details>
+
 第一個不是 2，就直接回傳 -1 了，等於只比了第一個。**「找不到」要看完全部才能下結論**。
 
 **錯誤 2：直接用 `index()`，沒有先檢查**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error ValueError -->
 
@@ -143,7 +156,12 @@ ValueError: 5 is not in list
 ```
 <!-- /output -->
 
+</details>
+
 **錯誤 3：忘了最後的 `return -1`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def linear_search_no_default(nums, target):
@@ -159,6 +177,8 @@ print(linear_search_no_default([4, 2, 7, 2], 5))
 None
 ```
 <!-- /output -->
+
+</details>
 
 函式跑到結尾沒有 `return`，會回傳 `None`。呼叫的人如果拿 `-1` 去判斷，就會出錯。
 
@@ -250,6 +270,9 @@ print(find_last([4, 2, 7, 2], 2), find_last([4, 2, 7, 2], 5))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - **一定要已經排序**才能用二分搜尋。沒排序的話答案會錯，而且不會報錯（見常見錯誤 4）。
@@ -263,6 +286,8 @@ print(find_last([4, 2, 7, 2], 2), find_last([4, 2, 7, 2], 5))
 | 有重複的數字嗎？要回傳哪一個？ | 有重複時，普通版本回傳的不一定是第一個（追問 1） | 沒有重複 |
 | 找不到回傳什麼？ | 有時候要回傳「應該插入的位置」（追問 2） | -1 |
 | 可以用 `bisect` 嗎？ | 內建一行就好 | 兩種都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -361,6 +386,9 @@ print(binary_search_loop([], 1), binary_search_loop([5], 5))
 
 **錯誤 1：`lo = mid`，沒有 `+ 1`（無窮迴圈）**
 
+<details>
+<summary>程式和執行結果</summary>
+
 <!-- verify: skip 無窮迴圈：lo 卡在 4 不動 -->
 
 ```python
@@ -412,9 +440,14 @@ lo = 4 hi = 5 mid = 4 nums[mid] = 9
 ```
 <!-- /output -->
 
+</details>
+
 範圍縮到 `lo = 4`、`hi = 5` 之後，`mid` 算出來是 4，9 比 10 小，於是 `lo = mid` 又是 4，範圍完全沒變，從此每一圈都一樣。**`mid` 已經看過了就要排除**：`lo = mid + 1`。
 
 **錯誤 2：閉區間卻寫 `while lo < hi`（漏掉最後一格）**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def binary_search_lt(nums, target):
@@ -440,9 +473,14 @@ print(binary_search_lt([5], 5), binary_search_loop([5], 5))
 ```
 <!-- /output -->
 
+</details>
+
 `lo == hi` 時範圍裡還有一格，`lo < hi` 卻已經不成立，那一格沒被看到。不會報錯，只是答案錯，所以測試一定要有「只有一個元素」和「target 在最後一格」的情況。
 
 **錯誤 3：用 `/` 算 `mid`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error TypeError -->
 
@@ -468,9 +506,14 @@ TypeError: list indices must be integers or slices, not float
 ```
 <!-- /output -->
 
+</details>
+
 `/` 一定回傳 float（`5 / 2` 是 2.5），list 的 index 只能是整數，要用 `//`。
 
 **錯誤 4：輸入沒有排序**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 print(binary_search_loop([5, 1, 9, 3], 3), [5, 1, 9, 3].index(3))
@@ -481,6 +524,8 @@ print(binary_search_loop([5, 1, 9, 3], 3), [5, 1, 9, 3].index(3))
 -1 3
 ```
 <!-- /output -->
+
+</details>
 
 3 明明在 index 3，二分搜尋卻回傳 -1：它看到中間的 1 比 3 小，就把左半邊丟掉了，可是沒排序時「左邊都比較小」根本不成立。**用之前先確認已排序**。
 
@@ -627,12 +672,17 @@ print([binary_search_half_open(nums, x) for x in (1, 7, 11, 4, 12)])
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 原地修改，還是回傳新的 list？ | 原地修改就不能先複製；回傳新的就不能動到輸入 | 原地修改，順便回傳 |
 | 由小到大還是由大到小？ | 只差比較的方向 | 由小到大 |
 | 可以用 `sorted()` 嗎？ | 可以的話一行解決，通常這題就是不行 | 不行，但會提一下 |
 | 會有重複、負數、空 list 嗎？ | 測試要涵蓋 | 都可能 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -707,6 +757,9 @@ print(nums, result is nums)
 
 **錯誤 1：內層跑到 `range(n)`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 <!-- verify: error IndexError -->
 
 ```python
@@ -727,9 +780,14 @@ IndexError: list index out of range
 ```
 <!-- /output -->
 
+</details>
+
 `j` 跑到最後一個 index 時，`nums[j + 1]` 超出範圍。內層比的是一對一對，n 個數字只有 n - 1 對。
 
 **錯誤 2：交換拆成兩行**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def bubble_sort_bad_swap(nums):
@@ -749,6 +807,8 @@ print(bubble_sort_bad_swap([3, 1, 2]))
 [1, 1, 2]
 ```
 <!-- /output -->
+
+</details>
 
 第一行把 `nums[j]` 蓋掉之後，原本的值就不見了，第二行只是把同一個值抄回去，數字被複製、另一個消失。用 `a, b = b, a` 同時交換，或先用暫存變數 `temp`。
 
@@ -841,11 +901,16 @@ print(bubble_sort_no_shrink([5, 1, 4, 2, 8]))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以開一個新的 list 嗎？還是要原地排序？ | 決定用哪一種寫法；新 list 版不能改到輸入 | 兩種都寫 |
 | 可以用 `min()` 嗎？ | 不行的話要自己用迴圈找最小值 | 不行 |
 | 會有重複的數字嗎？ | 重複時要確認不會漏掉或多放 | 會 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -919,6 +984,9 @@ print(selection_sort_in_place([2, 1, 2]), selection_sort_new_list([]))
 
 **錯誤 1：拿 `nums[i]` 比，不是拿目前最小的比**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def selection_sort_wrong_compare(nums):
     n = len(nums)
@@ -939,9 +1007,14 @@ print(selection_sort_wrong_compare([3, 1, 2]), selection_sort_in_place([3, 1, 2]
 ```
 <!-- /output -->
 
+</details>
+
 `nums[j] < nums[i]` 只是「比第一格小」，最後記到的是**最後一個**比 `nums[i]` 小的，不是最小的。要跟 `nums[min_i]` 比。
 
 **錯誤 2：直覺版忘了複製**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def selection_sort_no_copy(nums):
@@ -965,6 +1038,8 @@ print(selection_sort_no_copy(nums), nums)
 [1, 2, 3] []
 ```
 <!-- /output -->
+
+</details>
 
 `rest = nums` 沒有複製，只是讓 `rest` 也指向同一個 list，`remove` 把呼叫者的 `nums` 清空了。要寫 `nums[:]` 或 `list(nums)`。
 
