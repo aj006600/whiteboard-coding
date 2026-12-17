@@ -208,9 +208,9 @@ print("---")
 ```
 <!-- /output -->
 
-</details>
-
 第一行印 0 個星號（空行），最後一行只有 3 個。要嘛 `range(1, n + 1)`，要嘛保留 `range(n)` 但改成 `"*" * (i + 1)`，**不要混用**。
+
+</details>
 
 **錯誤 2：忘了 `end=""`**
 
@@ -236,9 +236,9 @@ right_triangle_no_end(2)
 ```
 <!-- /output -->
 
-</details>
-
 每個星號都自己一行，中間還夾著 `print()` 印出的空行。
+
+</details>
 
 **錯誤 3：忘了換行的 `print()`**
 
@@ -261,9 +261,9 @@ print()
 ```
 <!-- /output -->
 
-</details>
-
 所有星號擠在同一行（1 + 2 + 3 = 6 個）。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -488,9 +488,9 @@ print("---")
 ```
 <!-- /output -->
 
-</details>
-
 第一行只有 3 個，最後一行是 0 個（空行）。代 i = 1 和 i = n 驗算就會發現。
+
+</details>
 
 **錯誤 2：倒著跑卻忘了 step**
 
@@ -512,9 +512,9 @@ print("---")
 ```
 <!-- /output -->
 
-</details>
-
 `range(4, 0)` 是空的：step 預設是 +1，從 4 往上數永遠到不了 0，所以什麼都沒印。倒著數一定要寫 `range(n, 0, -1)`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -700,9 +700,9 @@ right_aligned_comma(4)
 ```
 <!-- /output -->
 
-</details>
-
 `print(a, b)` 會在 a 和 b **之間自動多印一個空格**，所以每一行都多了一格，最後一行也被推到右邊。要接字串用 `+`，或寫 `print(a, b, sep="")`。
+
+</details>
 
 **錯誤 2：空格數寫成 `n - i + 1`**
 
@@ -731,9 +731,9 @@ right_aligned_mul(3)
 ```
 <!-- /output -->
 
-</details>
-
 形狀看起來一樣，但整個往右偏了一格，最後一行前面多了一個空格。印圖形時肉眼很難看出來，要用「每行總寬度 = n」去檢查。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -917,9 +917,9 @@ pyramid_even(4)
 ```
 <!-- /output -->
 
-</details>
-
 每行都是偶數個，沒有正中間那一顆，頂端是兩個星號，整個圖歪向右邊。
+
+</details>
 
 **錯誤 2：行尾也補了空格**
 
@@ -943,9 +943,9 @@ pyramid_trailing(3)
 ```
 <!-- /output -->
 
-</details>
-
 這裡為了看見空格，印的是 `repr(line)`。直接 `print(line)` 時看起來和正確答案一模一樣，但每行尾巴多了空格。自動測試逐字比對時會判錯；面試官看共用編輯器的輸出也可能發現。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1167,9 +1167,9 @@ print("---")
 ```
 <!-- /output -->
 
-</details>
-
 變成偶數個，而且最後一行是 0 個星號（空行）。
+
+</details>
 
 **錯誤 2：空格沿用金字塔的 `n - i`**
 
@@ -1193,9 +1193,9 @@ inverted_pyramid_wrong_spaces(4)
 ```
 <!-- /output -->
 
-</details>
-
 空格和星號同時變少，右邊界一路往左縮，整個圖歪向左下，不是置中。圖形換了方向，兩個公式都要重新推。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1413,9 +1413,9 @@ diamond_no_step(3)
 ```
 <!-- /output -->
 
-</details>
-
 `range(2, 0)` 是空的，下半部完全沒印，只剩一個金字塔。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1659,9 +1659,9 @@ hollow_triangle_no_first(4)
 ```
 <!-- /output -->
 
-</details>
-
 i = 1 時 `" " * (1 - 2)` 是 `" " * -1`，Python 不會報錯，而是得到空字串，所以第一行變成兩顆星。**字串乘上負數會得到空字串**，這種錯不會有錯誤訊息。
+
+</details>
 
 **錯誤 2：巢狀迴圈版漏了底邊的條件**
 
@@ -1690,9 +1690,9 @@ hollow_triangle_no_bottom(4)
 ```
 <!-- /output -->
 
-</details>
-
 底邊也變成空心的。寫完要對著圖檢查三條邊：左邊、斜邊、底邊各對應一個條件。
+
+</details>
 
 **錯誤 3：中間空格寫成 `i - 1`**
 
@@ -1721,9 +1721,9 @@ hollow_triangle_wide(4)
 ```
 <!-- /output -->
 
-</details>
-
 中間的行比該有的寬了一格，斜邊和底邊接不起來。中間空格 = 這一行的寬度 i - 頭尾 2 顆 = i - 2。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1925,9 +1925,9 @@ number_triangle_print_i(4)
 ```
 <!-- /output -->
 
-</details>
-
 印出的是「i 重複 i 次」。這也是一種常考的圖形（追問 1），但不是這題。內層要印的是**內層的變數 j**。
+
+</details>
 
 **錯誤 2：字串直接加整數**
 
@@ -1952,9 +1952,9 @@ TypeError: can only concatenate str (not "int") to str
 ```
 <!-- /output -->
 
-</details>
-
 `print` 會自動把整數轉成文字，但 `+` 不會，字串只能加字串。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -2181,9 +2181,9 @@ print(pascal_shared_row(4))
 ```
 <!-- /output -->
 
-</details>
-
 每一行的數字其實算對了，但 `rows` 裡放的四個都是**同一個 list 物件**，最後一次修改讓每一行都變成最後一行的樣子。要放進去時用 `rows.append(row[:])` 複製一份，或每一行都建新的 list。
+
+</details>
 
 **錯誤 2：內層 range 跑到 i，超出上一行的長度**
 
@@ -2211,9 +2211,9 @@ IndexError: list index out of range
 ```
 <!-- /output -->
 
-</details>
-
 上一行只有 i 個數字（index 0 到 i - 1），`rows[i - 1][i]` 越界。最後一個 1 是頭尾，不用算，所以 j 只跑到 i - 1。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -2465,9 +2465,9 @@ hollow_square_and(4)
 ```
 <!-- /output -->
 
-</details>
-
 `and` 要「行在邊上**而且**列在邊上」，只剩四個角。在任何一條邊上就要印，所以是 `or`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -2705,9 +2705,9 @@ for line in buf.getvalue().splitlines():
 ```
 <!-- /output -->
 
-</details>
-
 （下半段只是把印出來的東西抓下來、用 `repr` 顯示，好讓你看到行尾的空格。）每一行尾巴都多一個空格，肉眼看不出來，逐字比對的測試會判錯。
+
+</details>
 
 **錯誤 2：內層寫成 `range(1, i)`**
 
@@ -2734,9 +2734,9 @@ multiplication_table_short(4)
 ```
 <!-- /output -->
 
-</details>
-
 每一行都少了最後一項（i × i），第一行整個是空的。
+
+</details>
 
 **錯誤 3：用逗號隔開，被自動加了空格**
 
@@ -2760,9 +2760,9 @@ multiplication_table_commas(2)
 ```
 <!-- /output -->
 
-</details>
-
 `print` 的每個參數之間都會插入一個空格，格式就散掉了。要組合成一個字串時，用 f-string。
+
+</details>
 
 ### 7. 追問與變化題
 
