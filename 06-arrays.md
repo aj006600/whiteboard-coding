@@ -44,11 +44,16 @@
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以用 `max`、`min` 嗎？ | 可以的話一行就好，通常是不行 | 兩版都寫 |
 | 空 list 要回傳什麼？ | `max([])` 會報錯，`nums[0]` 也會 | 回傳 `None` |
 | 會有負數嗎？ | 初始值如果設成 0，全負數就錯了 | 會 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -109,6 +114,9 @@ for nums in ([3, 7, 1, 9, 4], [-5], [-3, -8, -1], []):
 
 **錯誤 1：初始值用 0**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def max_min_zero_wrong(nums):
     biggest = 0
@@ -131,9 +139,14 @@ print(max_min_zero_wrong([5, 2, 8]), max_min_loop([5, 2, 8]))
 ```
 <!-- /output -->
 
+</details>
+
 全負數時最大值變成 0，全正數時最小值變成 0，兩個都是 list 裡根本沒有的數字。
 
 **錯誤 2：沒擋空 list**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -170,6 +183,8 @@ print(max([]))
 ValueError: max() iterable argument is empty
 ```
 <!-- /output -->
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -265,6 +280,9 @@ print(max_min_inf([3, 7, 1]), max_min_inf([]))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**：`[5, 5, 3]` 的第二大是 5 還是 3？兩種解讀都有人出，**一定要問**。
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
@@ -272,6 +290,8 @@ print(max_min_inf([3, 7, 1]), max_min_inf([]))
 | 重複的值算不算？ | 決定 `[5, 5, 3]` 回傳 5 還是 3 | 以不同的值算，回傳 3 |
 | 不存在時回傳什麼？ | 空 list、`[4]`、`[5, 5]` 都沒有第二大 | `None` |
 | 可以排序嗎？ | 排序最簡單，但是 O(n log n) | 兩版都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -338,6 +358,9 @@ for nums in ([3, 7, 1, 9, 4], [5, 5, 3], [5, 9, 9, 7], [-3, -8, -1], [5, 5], [])
 
 **錯誤 1：沒有跳過和最大值一樣的數**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def second_largest_dup_wrong(nums):
     first = None
@@ -359,9 +382,14 @@ print(second_largest_dup_wrong([5, 9, 9, 7]), second_largest_one_pass([5, 9, 9, 
 ```
 <!-- /output -->
 
+</details>
+
 第二個 9 跑進了 `elif`，把 `second` 也設成 9。
 
 **錯誤 2：排序但沒去重複**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def second_largest_no_set(nums):
@@ -375,6 +403,8 @@ print(second_largest_no_set([5, 5, 3]), second_largest_sort([5, 5, 3]))
 5 3
 ```
 <!-- /output -->
+
+</details>
 
 如果面試官要的是「不同的值」，這就錯了；而且只有一個元素時會 `IndexError`。
 
@@ -455,12 +485,17 @@ print(second_largest_with_dup([5, 5, 3]), second_largest_with_dup([4]))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 順序要保留嗎？ | 不用的話 `list(set(nums))` 就好 | 要保留 |
 | 留第一次還是最後一次出現的？ | 兩種結果順序不同 | 第一次 |
 | 回傳新的，還是原地修改？ | 原地刪除比較難寫，也容易寫錯 | 回傳新的 |
 | 元素是數字、字串，還是 list？ | list 不能放進 set（unhashable） | 數字或字串 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -530,6 +565,9 @@ for nums in ([3, 1, 3, 2, 1], ["b", "a", "b", "c"], [2, 2, 2], []):
 
 **錯誤 1：`list(set(nums))` 不保證順序**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 print(list(set([3, 1, 3, 2, 1])), dedupe_set([3, 1, 3, 2, 1]))
 ```
@@ -540,9 +578,14 @@ print(list(set([3, 1, 3, 2, 1])), dedupe_set([3, 1, 3, 2, 1]))
 ```
 <!-- /output -->
 
+</details>
+
 set 沒有順序，轉回 list 的順序跟原本無關。這裡看起來剛好排好了，換成字串時每次執行的順序甚至可能不同。
 
 **錯誤 2：一邊走一邊刪**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def dedupe_remove_wrong(nums):
@@ -559,6 +602,8 @@ print(dedupe_remove_wrong([2, 2, 2, 2]))
 [2, 2]
 ```
 <!-- /output -->
+
+</details>
 
 刪掉一個元素，後面的元素會往前補，迴圈的位置卻繼續往後走，所以會跳過元素。**不要在 `for` 走訪 list 的時候刪它的元素**；而且這還會改到呼叫者的 list。
 
@@ -645,6 +690,9 @@ TypeError: unhashable type: 'list'
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**：`[3, 2, 4]`、`target = 6`，不能回傳 `[0, 0]`（3 + 3），同一個位置不能用兩次。
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
@@ -652,6 +700,8 @@ TypeError: unhashable type: 'list'
 | 回傳索引還是數值？ | 索引的話就不能先排序（排序會打亂位置） | 索引 |
 | 一定有答案嗎？有多組怎麼辦？ | 決定找不到時回傳什麼 | 找不到回傳 `None`，多組回傳任一組 |
 | list 有排序嗎？ | 有排序可以用雙指標，空間 O(1) | 沒有 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -715,6 +765,9 @@ for nums, target in cases:
 
 **錯誤 1：先放自己再查**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def two_sum_put_first(nums, target):
     seen = {}
@@ -734,9 +787,14 @@ print(two_sum_put_first([3, 2, 4], 6), two_sum_dict([3, 2, 4], 6))
 ```
 <!-- /output -->
 
+</details>
+
 3 先放進 dict，再查 6 - 3 = 3，查到的是自己。
 
 **錯誤 2：排序之後回傳索引**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def two_sum_sorted_wrong(nums, target):
@@ -760,6 +818,8 @@ print(two_sum_sorted_wrong([3, 2, 4], 6), two_sum_dict([3, 2, 4], 6))
 [0, 2] [1, 2]
 ```
 <!-- /output -->
+
+</details>
 
 排序後的索引是排好的 list 的位置，不是原本的位置。題目要索引時，不能直接排序。
 
@@ -848,11 +908,16 @@ True False
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以用 `sorted` 嗎？ | 可以的話一行，但沒有用到「已經排好」這個條件 | 兩版都寫 |
 | 回傳新 list，還是合併進 `a`？ | LeetCode 88 是 `a` 後面留空位、原地合併，寫法不同 | 回傳新的 |
 | 長度可以不一樣、可以是空的嗎？ | 迴圈結束後要處理剩下的 | 可以 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -918,6 +983,9 @@ for a, b in (([1, 3, 5], [2, 4, 6, 8]), ([1, 2, 2], [2, 3]), ([], [1, 2]), ([], 
 
 **錯誤 1：忘了接剩下的**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def merge_forget_rest(a, b):
     result = []
@@ -940,9 +1008,14 @@ print(merge_forget_rest([1, 3, 5], [2, 4, 6, 8]))
 ```
 <!-- /output -->
 
+</details>
+
 `a` 拿完時 `b` 還剩 6 和 8，被丟掉了。
 
 **錯誤 2：迴圈條件寫成 `or`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -967,6 +1040,8 @@ print(merge_or_wrong([1, 3, 5], [2, 4, 6, 8]))
 IndexError: list index out of range
 ```
 <!-- /output -->
+
+</details>
 
 `a` 拿完之後迴圈還在跑，`a[i]` 就超出範圍了。
 
@@ -1053,6 +1128,9 @@ print(list(heapq.merge([1, 4, 7], [2, 5], [0, 3, 6])))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**：n 不是 `len(nums)`，是 `len(nums) + 1`（因為少了一個）。
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
@@ -1060,6 +1138,8 @@ print(list(heapq.merge([1, 4, 7], [2, 5], [0, 3, 6])))
 | 範圍是 1 到 n，還是 0 到 n？ | LeetCode 268 是 0 到 n，公式要跟著改 | 1 到 n |
 | 一定剛好少一個嗎？會有重複嗎？ | 有重複的話總和法就不能用 | 剛好少一個、沒有重複 |
 | 有排序嗎？ | 有排序可以二分搜尋 | 沒有 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1117,6 +1197,9 @@ for nums in ([3, 1, 5, 2], [2, 3], [1, 2], []):
 
 **錯誤 1：n 寫成 `len(nums)`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def missing_wrong_n(nums):
     n = len(nums)
@@ -1133,9 +1216,14 @@ print(missing_wrong_n([1, 2]), missing_sum([1, 2]))
 ```
 <!-- /output -->
 
+</details>
+
 少算了 n 本身，答案整個錯；少掉的剛好是 n 時還會算出 0。
 
 **錯誤 2：用 `/` 做除法**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def missing_float(nums):
@@ -1150,6 +1238,8 @@ print(missing_float([3, 1, 5, 2]))
 4.0
 ```
 <!-- /output -->
+
+</details>
 
 `/` 一定回傳 float，答案變成 `4.0`。數值上相等，但型別不對，測試用 `==` 會過、印出來卻不一樣，面試時很容易被挑出來。
 
@@ -1232,10 +1322,15 @@ print(missing_zero_to_n([3, 0, 1]), missing_zero_to_n([0, 1]))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 原地修改，還是回傳新 list？ | 原地修改要用雙指標，難度不同 | 兩版都寫，原地修改回傳 `None` |
 | 非零數字的順序要保留嗎？ | 不用保留的話，左右交換就好 | 要保留 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1295,6 +1390,9 @@ None [1, 3, 12, 0, 0]
 
 **錯誤 1：覆寫但忘了補 0**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def move_zeros_overwrite_wrong(nums):
     slow = 0
@@ -1314,9 +1412,14 @@ print(nums)
 ```
 <!-- /output -->
 
+</details>
+
 用覆寫的話，非零的都搬到前面了，但後面還是舊的值。要在迴圈後面再補一段：把 `slow` 之後全部設成 0。
 
 **錯誤 2：以為原地修改的函式會回傳結果**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 nums = [0, 1, 0, 3, 12]
@@ -1329,6 +1432,8 @@ print(result)
 None
 ```
 <!-- /output -->
+
+</details>
 
 跟 `list.sort()` 一樣，原地修改的慣例是回傳 `None`。要結果就看 `nums`。
 
@@ -1408,11 +1513,16 @@ print(nums)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 同樣多次時回傳哪一個？ | 不同寫法同票時的結果不同 | 最先出現的 |
 | 空 list 回傳什麼？ | | `None` |
 | 可以用 `Counter` 嗎？ | 可以的話兩行就好 | 兩版都寫 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1493,6 +1603,9 @@ for nums in ([1, 3, 2, 3, 1, 3], [2, 1, 1, 2], ["a", "b", "b"], []):
 
 **錯誤 1：同票時用 `>=`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def most_frequent_ge_wrong(nums):
     counts = {}
@@ -1515,9 +1628,14 @@ print(most_frequent_ge_wrong([2, 1, 1, 2]), most_frequent_dict([2, 1, 1, 2]))
 ```
 <!-- /output -->
 
+</details>
+
 `>=` 讓後面同票的蓋掉前面的。沒有對錯，但要跟面試官說好的規則一致。
 
 **錯誤 2：直接 `+= 1`，沒有初始值**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error KeyError -->
 
@@ -1536,6 +1654,8 @@ print(count_no_default([1, 3, 1]))
 KeyError: 1
 ```
 <!-- /output -->
+
+</details>
 
 第一次看到的 key 還不在 dict 裡。用 `counts.get(x, 0) + 1`，或是先 `if x not in counts: counts[x] = 0`。
 
@@ -1617,6 +1737,9 @@ print(max(counts, key=counts.get))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以用 `[::-1]`、`reverse()`、`reversed()` 嗎？ | 可以的話一行就好 | 兩版都寫 |
@@ -1629,6 +1752,8 @@ print(max(counts, key=counts.get))
 | `nums[::-1]` | 不變 | 新的 list |
 | `nums.reverse()` | 被反轉 | `None` |
 | `reversed(nums)` | 不變 | iterator，要 `list(...)` 才是 list |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1682,6 +1807,9 @@ None [5, 4, 3, 2, 1]
 
 **錯誤 1：走完整個 list**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def reverse_full_wrong(nums):
     n = len(nums)
@@ -1699,9 +1827,14 @@ print(nums)
 ```
 <!-- /output -->
 
+</details>
+
 前半段換過去，後半段又換回來，等於反轉了兩次，回到原樣。`range(n // 2)` 才對。
 
 **錯誤 2：接 `reverse()` 的回傳值**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 nums = [1, 2, 3]
@@ -1714,6 +1847,8 @@ print(result, nums)
 None [3, 2, 1]
 ```
 <!-- /output -->
+
+</details>
 
 `reverse()` 原地修改、回傳 `None`。
 
@@ -1805,10 +1940,15 @@ print(nums)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以一個都不選（答案是 0）嗎？ | 全負數時答案不同 | 至少選一個 |
 | 回傳總和，還是那一段的位置？ | 要位置的話要多記起點 | 總和 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1869,6 +2009,9 @@ for nums in ([-2, 1, -3, 4, -1, 2, 1, -5, 4], [5, 4, -1, 7, 8], [-3, -1, -2]):
 
 **錯誤：`best` 從 0 開始**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def max_subarray_zero_wrong(nums):
     best = 0
@@ -1886,6 +2029,8 @@ print(max_subarray_zero_wrong([-3, -1, -2]), max_subarray_kadane([-3, -1, -2]))
 0 -1
 ```
 <!-- /output -->
+
+</details>
 
 全負數時回傳 0，等於「一個都不選」，跟題目的「至少選一個」不符。
 
