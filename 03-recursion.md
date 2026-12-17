@@ -245,9 +245,9 @@ RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
 
-</details>
-
 `climb_wrong_base(2)` 會去算 `climb_wrong_base(0)`，0 再往下變成 -1、-2……永遠碰不到 `n == 1`，直到超過遞迴深度上限。**終止條件要擋住所有會往下走到的值**，這題是 1 和 2。
+
+</details>
 
 **錯誤 2：迴圈少跑一圈（差一錯誤）**
 
@@ -272,9 +272,9 @@ print(climb_off_by_one(5), climb_two_vars(5))
 ```
 <!-- /output -->
 
-</details>
-
 `range(3, n)` 不包含 n，少算了最後一階，回傳的是 f(4)。
+
+</details>
 
 **錯誤 3：把同時更新拆成兩行**
 
@@ -300,13 +300,18 @@ print(climb_split_update(5), climb_two_vars(5))
 ```
 <!-- /output -->
 
-</details>
-
 `a = b` 之後，第二行的 `a + b` 用到的已經是新的 `a`，等於 `b + b`，每一圈都只是翻倍。要嘛用 `a, b = b, a + b` 同時更新，要嘛先用暫存變數：`total = a + b`、`a = b`、`b = total`。
+
+</details>
 
 **錯誤 4：n 很大還用純遞迴**
 
+<details>
+<summary>說明</summary>
+
 答案沒錯，但呼叫次數是指數成長（見第 4 部分的表），n = 45 時要好幾十億次，面試現場等不到結果。寫完遞迴一定要主動講「這會重複計算」，再改成迴圈。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -603,9 +608,9 @@ print(climb3_wrong_base(3), climb3_recursive(3))
 ```
 <!-- /output -->
 
-</details>
-
 f(3) = f(2) + f(1) + f(0)，這個寫法的 f(0) 回傳 0，少算了「直接跨 3 階」那一種。
+
+</details>
 
 **錯誤 2：忘了檢查 `i - step >= 0`**
 
@@ -632,9 +637,9 @@ print([climb3_list(n) for n in range(1, 6)])
 ```
 <!-- /output -->
 
-</details>
-
 `i - step` 變成負數時，Python 不會報錯，而是**從 list 的尾巴倒著取**（`ways[-1]` 是最後一格）。n 小的時候會讀到已經填好的格子，答案變大；n 大一點時尾巴剛好都還是 0，答案又「碰巧」是對的。沒有錯誤訊息、有時對有時錯，這種錯最難抓，所以測試一定要包含 n = 1、2 這種邊界。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -793,9 +798,9 @@ print(min_cost_wrong_top([10, 15, 20]), min_cost_list([10, 15, 20]))
 ```
 <!-- /output -->
 
-</details>
-
 `best[n - 1]` 是「站上最後一階、還沒付它的錢」的花費，不是走到頂端。這種錯都是因為一開始沒問清楚頂端在哪。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -946,9 +951,9 @@ print([fib_loop(n) for n in range(7)])
 ```
 <!-- /output -->
 
-</details>
-
 整個數列往前錯了一格。寫完拿 n = 0、1 代進去檢查最快：F(0) 應該是 0。
+
+</details>
 
 **錯誤 2：終止條件只寫 `n == 0`**
 
@@ -972,9 +977,9 @@ RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
 
-</details>
-
 `fib_wrong_base(1)` 會去算 `fib_wrong_base(-1)`，從此一路往負數走，停不下來。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1142,9 +1147,9 @@ print(factorial_start_zero(5), factorial_loop(5))
 ```
 <!-- /output -->
 
-</details>
-
 乘法的起點是 1，加法的起點才是 0。
+
+</details>
 
 **錯誤 2：`range(1, n)` 少乘了 n**
 
@@ -1167,9 +1172,9 @@ print(factorial_off_by_one(5), factorial_loop(5))
 ```
 <!-- /output -->
 
-</details>
-
 算出來的是 4!。
+
+</details>
 
 **錯誤 3：沒有終止條件**
 
@@ -1410,9 +1415,9 @@ RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
 
-</details>
-
 `exp / 2` 會得到小數（10 → 5.0 → 2.5 → 1.25 …），永遠不會剛好等於 0，遞迴停不下來。整數除法要用 `//`。
+
+</details>
 
 **錯誤 3：奇數忘了多乘一個 `base`**
 
@@ -1435,9 +1440,9 @@ print(power_forget_odd(2, 10), power_fast(2, 10))
 ```
 <!-- /output -->
 
-</details>
-
 `exp // 2` 會把奇數的那個 1 丟掉，要補回來。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1588,10 +1593,10 @@ for n in (1234, 0, -507, 9):
 
 **錯誤 1：負數沒有先取絕對值**
 
-Python 的 `%` 和 `//` 遇到負數，結果跟直覺不一樣：
-
 <details>
 <summary>程式和執行結果</summary>
+
+Python 的 `%` 和 `//` 遇到負數，結果跟直覺不一樣：
 
 ```python
 print(-507 % 10, -507 // 10)
@@ -1620,9 +1625,9 @@ def digit_sum_no_abs(n):
 print(digit_sum_no_abs(-507))
 ```
 
-</details>
-
 寫成 `while n > 0` 不會無窮迴圈，但負數會直接回傳 0。兩種都要先 `abs()`。
+
+</details>
 
 **錯誤 2：字串版沒有處理負號**
 
@@ -1644,9 +1649,9 @@ ValueError: invalid literal for int() with base 10: '-'
 ```
 <!-- /output -->
 
-</details>
-
 `str(-507)` 是 `"-507"`，第一個字元 `"-"` 不能轉成數字。
+
+</details>
 
 ### 7. 追問與變化題
 
