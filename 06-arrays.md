@@ -139,9 +139,9 @@ print(max_min_zero_wrong([5, 2, 8]), max_min_loop([5, 2, 8]))
 ```
 <!-- /output -->
 
-</details>
-
 全負數時最大值變成 0，全正數時最小值變成 0，兩個都是 list 裡根本沒有的數字。
+
+</details>
 
 **錯誤 2：沒擋空 list**
 
@@ -383,9 +383,9 @@ print(second_largest_dup_wrong([5, 9, 9, 7]), second_largest_one_pass([5, 9, 9, 
 ```
 <!-- /output -->
 
-</details>
-
 第二個 9 跑進了 `elif`，把 `second` 也設成 9。
+
+</details>
 
 **錯誤 2：排序但沒去重複**
 
@@ -405,9 +405,9 @@ print(second_largest_no_set([5, 5, 3]), second_largest_sort([5, 5, 3]))
 ```
 <!-- /output -->
 
-</details>
-
 如果面試官要的是「不同的值」，這就錯了；而且只有一個元素時會 `IndexError`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -575,9 +575,9 @@ print(list(set([3, 1, 3, 2, 1])), dedupe_set([3, 1, 3, 2, 1]))
 ```
 <!-- /output -->
 
-</details>
-
 set 沒有順序，轉回 list 的順序跟原本無關。這裡看起來剛好排好了，換成字串時每次執行的順序甚至可能不同。
+
+</details>
 
 **錯誤 2：一邊走一邊刪**
 
@@ -600,9 +600,9 @@ print(dedupe_remove_wrong([2, 2, 2, 2]))
 ```
 <!-- /output -->
 
-</details>
-
 刪掉一個元素，後面的元素會往前補，迴圈的位置卻繼續往後走，所以會跳過元素。**不要在 `for` 走訪 list 的時候刪它的元素**；而且這還會改到呼叫者的 list。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -785,9 +785,9 @@ print(two_sum_put_first([3, 2, 4], 6), two_sum_dict([3, 2, 4], 6))
 ```
 <!-- /output -->
 
-</details>
-
 3 先放進 dict，再查 6 - 3 = 3，查到的是自己。
+
+</details>
 
 **錯誤 2：排序之後回傳索引**
 
@@ -817,9 +817,9 @@ print(two_sum_sorted_wrong([3, 2, 4], 6), two_sum_dict([3, 2, 4], 6))
 ```
 <!-- /output -->
 
-</details>
-
 排序後的索引是排好的 list 的位置，不是原本的位置。題目要索引時，不能直接排序。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1002,9 +1002,9 @@ print(merge_forget_rest([1, 3, 5], [2, 4, 6, 8]))
 ```
 <!-- /output -->
 
-</details>
-
 `a` 拿完時 `b` 還剩 6 和 8，被丟掉了。
+
+</details>
 
 **錯誤 2：迴圈條件寫成 `or`**
 
@@ -1035,9 +1035,9 @@ IndexError: list index out of range
 ```
 <!-- /output -->
 
-</details>
-
 `a` 拿完之後迴圈還在跑，`a[i]` 就超出範圍了。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1211,9 +1211,9 @@ print(missing_wrong_n([1, 2]), missing_sum([1, 2]))
 ```
 <!-- /output -->
 
-</details>
-
 少算了 n 本身，答案整個錯；少掉的剛好是 n 時還會算出 0。
+
+</details>
 
 **錯誤 2：用 `/` 做除法**
 
@@ -1234,9 +1234,9 @@ print(missing_float([3, 1, 5, 2]))
 ```
 <!-- /output -->
 
-</details>
-
 `/` 一定回傳 float，答案變成 `4.0`。數值上相等，但型別不對，測試用 `==` 會過、印出來卻不一樣，面試時很容易被挑出來。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1403,9 +1403,9 @@ print(nums)
 ```
 <!-- /output -->
 
-</details>
-
 用覆寫的話，非零的都搬到前面了，但後面還是舊的值。要在迴圈後面再補一段：把 `slow` 之後全部設成 0。
+
+</details>
 
 **錯誤 2：以為原地修改的函式會回傳結果**
 
@@ -1424,9 +1424,9 @@ None
 ```
 <!-- /output -->
 
-</details>
-
 跟 `list.sort()` 一樣，原地修改的慣例是回傳 `None`。要結果就看 `nums`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1615,9 +1615,9 @@ print(most_frequent_ge_wrong([2, 1, 1, 2]), most_frequent_dict([2, 1, 1, 2]))
 ```
 <!-- /output -->
 
-</details>
-
 `>=` 讓後面同票的蓋掉前面的。沒有對錯，但要跟面試官說好的規則一致。
+
+</details>
 
 **錯誤 2：直接 `+= 1`，沒有初始值**
 
@@ -1642,9 +1642,9 @@ KeyError: 1
 ```
 <!-- /output -->
 
-</details>
-
 第一次看到的 key 還不在 dict 裡。用 `counts.get(x, 0) + 1`，或是先 `if x not in counts: counts[x] = 0`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1810,9 +1810,9 @@ print(nums)
 ```
 <!-- /output -->
 
-</details>
-
 前半段換過去，後半段又換回來，等於反轉了兩次，回到原樣。`range(n // 2)` 才對。
+
+</details>
 
 **錯誤 2：接 `reverse()` 的回傳值**
 
@@ -1831,9 +1831,9 @@ None [3, 2, 1]
 ```
 <!-- /output -->
 
-</details>
-
 `reverse()` 原地修改、回傳 `None`。
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -2009,9 +2009,9 @@ print(max_subarray_zero_wrong([-3, -1, -2]), max_subarray_kadane([-3, -1, -2]))
 ```
 <!-- /output -->
 
-</details>
-
 全負數時回傳 0，等於「一個都不選」，跟題目的「至少選一個」不符。
+
+</details>
 
 ### 7. 追問與變化題
 
