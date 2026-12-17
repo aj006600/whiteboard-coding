@@ -64,6 +64,9 @@ print(head.val, head.next.val, head.next.next.val, head.next.next.next)
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**：要回傳的是**新的頭**（原本的尾巴），不是原本的 `head`。
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
@@ -71,6 +74,8 @@ print(head.val, head.next.val, head.next.next.val, head.next.next.next)
 | 單向還是雙向？ | 雙向的每個節點還有 `prev` 要改 | 單向 |
 | 可以直接改原本的節點，還是要建一條新的？ | 決定能不能原地反轉 | 可以原地改 |
 | 空的 list 怎麼表示？ | `head` 是 `None` 時不能去拿 `.next` | `None`，回傳 `None` |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -174,6 +179,9 @@ None 7
 
 **錯誤 1：沒先存下一個就改箭頭**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def reverse_lost_next(head):
     prev = None
@@ -193,9 +201,14 @@ print(reverse_lost_next(ListNode(1, ListNode(2, ListNode(3)))))
 ```
 <!-- /output -->
 
+</details>
+
 `curr.next = prev` 之後，`curr.next` 已經是 `None`，後面的 2、3 找不回來，迴圈只跑一圈。
 
 **錯誤 2：回傳 `curr` 而不是 `prev`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def reverse_return_curr(head):
@@ -217,9 +230,14 @@ None
 ```
 <!-- /output -->
 
+</details>
+
 迴圈結束的條件就是 `curr` 變成 `None`，所以它一定是 `None`。
 
 **錯誤 3：遞迴版忘了 `head.next = None`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def reverse_keep_old_next(head):
@@ -241,6 +259,8 @@ print()
 3 2 1 2 1 2 1
 ```
 <!-- /output -->
+
+</details>
 
 原本的頭（節點 1）還指著 2，2 又指回 1，變成一個環，整條 list 走不完（這裡只走 7 步就停）。直接 `print` 這條 list 會停不下來。
 
@@ -359,6 +379,9 @@ class TreeNode:
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**：「前、中、後」指的是**根**在什麼時候記下來，左子樹永遠在右子樹前面。
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
@@ -367,6 +390,8 @@ class TreeNode:
 | 回傳 list 還是印出來？ | 輸出格式不同 | 回傳 list |
 | 空樹回傳什麼？ | 遞迴的終止條件 | `[]` |
 | 樹會很深嗎？ | 遞迴深度等於樹的高度 | 不會超過遞迴上限 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -456,6 +481,9 @@ print(preorder(None), level_order(None))
 
 **錯誤 1：沒處理空節點**
 
+<details>
+<summary>程式和執行結果</summary>
+
 <!-- verify: error AttributeError -->
 
 ```python
@@ -471,9 +499,14 @@ AttributeError: 'NoneType' object has no attribute 'val'
 ```
 <!-- /output -->
 
+</details>
+
 葉子節點的 `left` 是 `None`，遞迴下去就會對 `None` 拿 `.val`。
 
 **錯誤 2：遞迴的回傳值沒有接起來**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def preorder_lost(root):
@@ -494,9 +527,14 @@ print(preorder_lost(root), preorder(root))
 ```
 <!-- /output -->
 
+</details>
+
 子樹算出來的 list 被丟掉了，只剩根。
 
 **錯誤 3：層序用 stack（從後面拿）**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def level_order_with_stack(root):
@@ -520,6 +558,8 @@ print(level_order_with_stack(root), level_order(root))
 [1, 3, 2, 5, 4] [1, 2, 3, 4, 5]
 ```
 <!-- /output -->
+
+</details>
 
 後進先出會先往深處鑽，不再是一層一層。層序一定要先進先出。
 
@@ -642,6 +682,9 @@ print(inorder(bst))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**：排列是「順序不同算不同」（12 和 21 是兩種）；組合是「只看選了哪些」（12 和 21 是同一種）。
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
@@ -650,6 +693,8 @@ print(inorder(bst))
 | 回傳的順序有規定嗎？ | 決定要不要排序 | 沒有規定 |
 | 可以用 `itertools` 嗎？ | 可以的話一行就好 | 兩種都寫 |
 | 空的 list 回傳什麼？ | `[[]]` 和 `[]` 意思不同 | `[[]]` |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -737,6 +782,9 @@ print(permutations_recursive([]), permutations_backtrack([7]))
 
 **錯誤 1：把 `path` 本身放進答案，沒有複製**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def permutations_no_copy(nums):
     result = []
@@ -768,9 +816,14 @@ print(permutations_no_copy([1, 2, 3]))
 ```
 <!-- /output -->
 
+</details>
+
 `result` 裡的 6 個元素都是**同一個** `path` 物件，最後 `path` 被 `pop` 到空，所以全部都是 `[]`。要放 `path[:]`。
 
 **錯誤 2：回來之後忘了把 `used[i]` 改回 `False`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def permutations_forget_reset(nums):
@@ -801,6 +854,8 @@ print(permutations_forget_reset([1, 2, 3]))
 [[1, 2, 3]]
 ```
 <!-- /output -->
+
+</details>
 
 用過的數字一直被標成用過，第一個排列之後就沒有數字可以放了。回溯的規則是：**進去前做了什麼，回來後就要還原什麼**。
 
