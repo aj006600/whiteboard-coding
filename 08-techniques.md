@@ -387,9 +387,9 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 只有左括號時，迴圈裡完全沒有回傳 False 的機會。最後一定要確認全部都關起來了。
+
+</details>
 
 **錯誤 2：沒檢查 stack 是空的就 `pop()`**
 
@@ -421,9 +421,9 @@ IndexError: pop from empty list
 ```
 <!-- /output -->
 
-</details>
-
 字串以右括號開頭時，stack 還是空的。測試一定要有 `")"`、`"]"` 這種邊界。
+
+</details>
 
 **錯誤 3：三種括號各自用計數器**
 
@@ -452,9 +452,9 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 計數器只知道「數量」，不知道「順序」。`"([)]"` 每種都一左一右，計數器說 True，其實是錯的。
+
+</details>
 
 ### 7. 追問與變化題
 
