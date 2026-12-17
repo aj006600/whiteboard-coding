@@ -267,6 +267,9 @@ set 和 dict 的 key 都要是**不可變**的（可以 hash）。要記「看�
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - **數量對不代表配對對**：`"([)]"` 每種括號都是一左一右，但順序交錯，是 False。所以不能只數數量。
@@ -279,6 +282,8 @@ set 和 dict 的 key 都要是**不可變**的（可以 hash）。要記「看�
 | 只有一種括號，還是三種？ | 只有 `()` 時用計數器就夠 | 三種 |
 | 字串裡會有括號以外的字元嗎？ | 有的話要跳過（追問 1） | 只有括號 |
 | 空字串算 True 嗎？ | 邊界 | True |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -357,6 +362,9 @@ True False False
 
 **錯誤 1：最後忘了檢查 stack 是不是空的**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def is_valid_no_final_check(s):
     pairs = {")": "(", "]": "[", "}": "{"}
@@ -378,9 +386,14 @@ True False
 ```
 <!-- /output -->
 
+</details>
+
 只有左括號時，迴圈裡完全沒有回傳 False 的機會。最後一定要確認全部都關起來了。
 
 **錯誤 2：沒檢查 stack 是空的就 `pop()`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -407,9 +420,14 @@ IndexError: pop from empty list
 ```
 <!-- /output -->
 
+</details>
+
 字串以右括號開頭時，stack 還是空的。測試一定要有 `")"`、`"]"` 這種邊界。
 
 **錯誤 3：三種括號各自用計數器**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def is_valid_three_counters(s):
@@ -432,6 +450,8 @@ print(is_valid_three_counters("([)]"), is_valid_stack("([)]"))
 True False
 ```
 <!-- /output -->
+
+</details>
 
 計數器只知道「數量」，不知道「順序」。`"([)]"` 每種都一左一右，計數器說 True，其實是錯的。
 
