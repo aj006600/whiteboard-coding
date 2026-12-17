@@ -60,6 +60,9 @@ True False
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - **15 的倍數要先判斷**。如果先檢查 3 的倍數，15 會被當成 `"Fizz"` 就結束了。
@@ -72,6 +75,8 @@ True False
 | 要回傳 list，還是直接印出來？ | 回傳和 print 寫法不同 | 回傳字串 list，要印再一行一行 print |
 | 數字要轉成字串嗎？ | list 裡混著 int 和 str，比對時會不相等 | 全部是字串 |
 | n 是 0 時回傳什麼？ | 邊界 | 空 list |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -155,6 +160,9 @@ Buzz
 
 **錯誤 1：先判斷 3 的倍數**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def fizzbuzz_wrong_order(n):
     result = []
@@ -178,9 +186,14 @@ Fizz FizzBuzz
 ```
 <!-- /output -->
 
+</details>
+
 15 在第一個 `if` 就被攔下來了，`FizzBuzz` 那一支永遠不會執行。
 
 **錯誤 2：`range(n)` 從 0 開始**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def fizzbuzz_from_zero(n):
@@ -207,9 +220,14 @@ print(fizzbuzz_if(5))
 ```
 <!-- /output -->
 
+</details>
+
 0 是任何數的倍數，所以第一個變成 `"FizzBuzz"`，而且少了 n 本身。要寫 `range(1, n + 1)`。
 
 **錯誤 3：數字沒有轉成字串**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def fizzbuzz_no_str(n):
@@ -235,6 +253,8 @@ print(fizzbuzz_no_str(5) == fizzbuzz_if(5))
 False
 ```
 <!-- /output -->
+
+</details>
 
 印出來看起來差不多，但 `1` 和 `"1"` 不相等，測試會失敗。
 
@@ -337,6 +357,9 @@ True
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 **容易看錯的地方**
 
 - **1 不是質數**，0 和負數也不是。忘了處理的話，迴圈一次都不跑，會直接回傳 True。
@@ -349,6 +372,8 @@ True
 | 會給 0、1、負數嗎？ | 要先擋掉 | 會，都回傳 False |
 | n 最大多少？ | 很大時要用根號 n 的版本 | 可能很大 |
 | 只判斷一個數，還是很多個？ | 很多個時改用篩法（見 [4.3](#43-列出-n-以內的質數常考)） | 只判斷一個 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -409,6 +434,9 @@ True True False
 
 **錯誤 1：條件寫成 `i * i < n`，漏了等號**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def is_prime_lt(n):
     if n < 2:
@@ -429,9 +457,14 @@ True True True
 ```
 <!-- /output -->
 
+</details>
+
 質數的平方全部被判成質數。
 
 **錯誤 2：沒有處理 n < 2**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def is_prime_no_guard(n):
@@ -449,9 +482,14 @@ True True True
 ```
 <!-- /output -->
 
+</details>
+
 `range(2, 1)` 是空的，迴圈不跑，直接走到 `return True`。
 
 **錯誤 3：在迴圈裡太早回傳 True**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def is_prime_early_return(n):
@@ -472,6 +510,8 @@ print([k for k in range(2, 20) if is_prime_early_return(k)])
 [2, 3, 5, 7, 9, 11, 13, 15, 17, 19]
 ```
 <!-- /output -->
+
+</details>
 
 只試了 2 就下結論，所以所有奇數都變成質數。「是質數」要**全部試完**才能確定，`return True` 要放在迴圈外面。
 
@@ -541,11 +581,16 @@ print([k for k in range(30) if is_prime_odd(k)])
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 包不包含 n？ | n 剛好是質數時答案差一個 | 包含 |
 | n < 2 回傳什麼？ | 邊界 | 空 list |
 | n 最大多少？ | n 大時一個一個判斷太慢，要用篩法 | 可能到百萬 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -621,6 +666,9 @@ print(primes_sieve(2), primes_sieve(1), len(primes_sieve(1000)))
 
 **錯誤 1：`range` 的終點少了 n**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def primes_sieve_wrong_end(n):
     prime = [True] * (n + 1)
@@ -643,9 +691,14 @@ print(primes_sieve(25))
 ```
 <!-- /output -->
 
+</details>
+
 劃倍數時用 `range(i * i, n, i)`，n 本身永遠不會被劃掉，25 就變成質數了。
 
 **錯誤 2：list 只開 n 格**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -668,6 +721,8 @@ print(primes_sieve_short_list(10))
 IndexError: list assignment index out of range
 ```
 <!-- /output -->
+
+</details>
 
 `[True] * n` 的索引是 0 到 n-1，要用到 `prime[n]` 就要開 `n + 1` 格。
 
@@ -758,11 +813,16 @@ print(first_k_primes(10))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以用 `math.gcd` 嗎？ | 可以的話一行就好 | 不行，要自己寫 |
 | 會有 0 嗎？ | gcd(0, 5) 是 5、gcd(0, 0) 是 0；lcm 有 0 時是 0 | 會 |
 | 會有負數嗎？ | 負數要先取絕對值 | 都 >= 0 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -840,6 +900,9 @@ for a, b in [(12, 18), (7, 5), (0, 5), (48, 180)]:
 
 **錯誤 1：lcm 忘了除以 gcd**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def lcm_wrong(a, b):
     return a * b
@@ -853,9 +916,14 @@ print(lcm_wrong(4, 6), lcm(4, 6))
 ```
 <!-- /output -->
 
+</details>
+
 a × b 是公倍數，但不一定是**最小的**；只有兩數互質（gcd 是 1）時才剛好相等。
 
 **錯誤 2：往下試時沒有試到 1**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def gcd_loop_wrong(a, b):
@@ -873,9 +941,14 @@ print(gcd_loop_wrong(7, 5), gcd_loop(7, 5))
 ```
 <!-- /output -->
 
+</details>
+
 `range(..., 1, -1)` 停在 2，互質的兩個數找不到答案，掉到最後的 `return max(a, b)`。倒著數的 `range` 終點要寫 0 才會包含 1。
 
 **錯誤 3：迴圈條件裡先算 `a % b`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 <!-- verify: error ZeroDivisionError -->
 
@@ -895,6 +968,8 @@ print(gcd_check_mod_first(5, 0))
 ZeroDivisionError: integer modulo by zero
 ```
 <!-- /output -->
+
+</details>
 
 一般情況是對的，但 b 是 0 時 `a % b` 直接報錯。條件寫 `while b != 0` 就不會有這個問題。
 
@@ -985,12 +1060,17 @@ print(gcd_recursive(48, 180))
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 可以轉成字串嗎？ | 轉字串最簡單，面試官常要用數學做 | 兩種都寫 |
 | 負數怎麼處理？ | 負號不是數字，要另外處理 | 保留負號 |
 | 結尾的 0 呢？ | 120 反轉是 021，也就是 21 | 消失 |
 | 有範圍限制嗎？ | LeetCode 7 規定超出 32 位元範圍要回傳 0 | 沒有（見追問 1） |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1048,6 +1128,9 @@ for x in [123, -123, 120, 0, 1000]:
 
 **錯誤 1：字串版沒有處理負號**
 
+<details>
+<summary>程式和執行結果</summary>
+
 <!-- verify: error ValueError -->
 
 ```python
@@ -1065,9 +1148,14 @@ ValueError: invalid literal for int() with base 10: '321-'
 ```
 <!-- /output -->
 
+</details>
+
 `str(-123)` 反轉是 `"321-"`，負號跑到最後面，`int()` 認不得。
 
 **錯誤 2：數學版沒有取絕對值**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def reverse_int_no_abs(x):
@@ -1086,9 +1174,14 @@ print(reverse_int_no_abs(-123), reverse_int_math(-123))
 ```
 <!-- /output -->
 
+</details>
+
 負數時 `x > 0` 一開始就是 False，直接回傳 0。條件改成 `x != 0` 也不行，負數用 `//` 永遠不會到 0（見[第 3 章 3.7](03-recursion.md#37-數字各位數加總必考)），會變成無窮迴圈。
 
 **錯誤 3：忘了乘 10**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def reverse_int_no_shift(x):
@@ -1106,6 +1199,8 @@ print(reverse_int_no_shift(123))
 6
 ```
 <!-- /output -->
+
+</details>
 
 只有加沒有乘 10，算出來的是各位數字的和，不是反轉。
 
@@ -1185,11 +1280,16 @@ print(str(120)[::-1], str(1000)[::-1])
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 負數算不算？ | 負號只在前面，倒過來不一樣 | 不是回文 |
 | 可以轉成字串嗎？ | LeetCode 9 的進階要求是不轉字串 | 兩種都寫 |
 | 個位數呢？ | 一位數一定是回文，包括 0 | 是 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1248,6 +1348,9 @@ for x in [121, 123, -121, 10, 0, 1221]:
 
 **錯誤 1：沒有先存原本的 x**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def is_palindrome_num_lost(x):
     if x < 0:
@@ -1267,9 +1370,14 @@ False True
 ```
 <!-- /output -->
 
+</details>
+
 迴圈結束時 x 已經是 0，等於拿反轉後的數字跟 0 比，只有 0 本身會是 True。
 
 **錯誤 2：用 `reversed()` 當成反轉後的字串**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def is_palindrome_num_reversed(x):
@@ -1286,6 +1394,8 @@ False
 <class 'reversed'>
 ```
 <!-- /output -->
+
+</details>
 
 `reversed()` 回傳的是迭代器，不是字串，跟字串比較永遠是 False。要用 `s[::-1]` 或 `"".join(reversed(s))`。
 
@@ -1361,11 +1471,16 @@ print([is_palindrome_num_half(x) for x in (121, 1221, 123, 10, 0, 7)])
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | 規則是 4、100、400 這三條嗎？ | 很多人只記得「4 年一閏」 | 是 |
 | 可以用 `calendar.isleap` 嗎？ | 標準函式庫就有 | 不行，要自己寫 |
 | 年份會是 0 或負數嗎？ | 西元前的曆法不同 | 正整數 |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1425,6 +1540,9 @@ for year in [2024, 2023, 1900, 2000, 2100]:
 
 **錯誤 1：先判斷 4 的倍數**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def is_leap_wrong_order(year):
     if year % 4 == 0:
@@ -1444,9 +1562,14 @@ True False
 ```
 <!-- /output -->
 
+</details>
+
 1900 在第一個 `if` 就回傳 True，後面「100 的倍數不是」那條永遠沒機會執行。跟 FizzBuzz 一樣：**先判斷最特殊的情況**。
 
 **錯誤 2：忘了 400 那條**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def is_leap_no_400(year):
@@ -1460,6 +1583,8 @@ print(is_leap_no_400(2000), is_leap_bool(2000))
 False True
 ```
 <!-- /output -->
+
+</details>
 
 ### 7. 追問與變化題
 
@@ -1539,11 +1664,16 @@ print([y for y in range(1896, 1913) if is_leap_bool(y)])
 
 ### 2. 開口先確認
 
+<details>
+<summary>要先確認的事</summary>
+
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
 | n 會是 0 或負數嗎？ | 0 的總和是 0；負數沒有定義 | n >= 0 |
 | n 會很大嗎？ | 很大時用公式，O(1) | 可能很大 |
 | 奇偶數和要用什麼格式回傳？ | tuple 的順序要講好 | (奇數和, 偶數和) |
+
+</details>
 
 ### 3. 規律與做法
 
@@ -1611,6 +1741,9 @@ for n in [10, 5, 1, 0, 100]:
 
 **錯誤 1：公式用 `/`**
 
+<details>
+<summary>程式和執行結果</summary>
+
 ```python
 def sum_formula_float(n):
     return n * (n + 1) / 2
@@ -1627,9 +1760,14 @@ False
 ```
 <!-- /output -->
 
+</details>
+
 `/` 一定回傳 float：小的 n 只是多了 `.0`，很大的 n 會因為 float 的精度不夠而算錯。整數除法要用 `//`。
 
 **錯誤 2：奇數的個數用 `n // 2`**
+
+<details>
+<summary>程式和執行結果</summary>
 
 ```python
 def odd_sum_wrong_count(n):
@@ -1646,6 +1784,8 @@ print([odd_even_sums_formula(n)[0] for n in range(1, 6)])
 [1, 1, 4, 4, 9]
 ```
 <!-- /output -->
+
+</details>
 
 n 是偶數時剛好對，n 是奇數時少算了 n 本身。拿 n = 1 代進去最快發現：1 到 1 有 1 個奇數，`1 // 2` 卻是 0。
 
