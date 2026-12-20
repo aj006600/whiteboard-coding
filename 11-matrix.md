@@ -1,52 +1,6 @@
 # 第 11 章 二維陣列和矩陣【常考】
 
-> **一句話重點**：二維陣列就是「list 裡面裝 list」，`matrix[r][c]` 是第 r 列第 c 欄，列數是 `len(matrix)`、欄數是 `len(matrix[0])`。開新的矩陣一定寫 `[[0] * cols for _ in range(rows)]`，不能寫 `[[0] * cols] * rows`。轉置是 `[r][c]` 換成 `[c][r]`；順時針轉 90 度是轉置再左右反轉；螺旋走訪靠四個邊界往內縮；矩陣乘法是三層迴圈。
-
-外層 list 的每一個元素是一列（row），`matrix[r]` 拿到第 r 列，`matrix[r][c]` 再拿那一列的第 c 個。走過每一格就是兩層迴圈，外層走列、內層走欄：
-
-```python
-matrix = [[1, 2, 3],
-          [4, 5, 6]]
-print(len(matrix), len(matrix[0]), matrix[1][2])
-for r in range(len(matrix)):
-    for c in range(len(matrix[0])):
-        print(matrix[r][c], end=" ")
-    print()
-```
-
-<!-- output -->
-```text
-2 3 6
-1 2 3
-4 5 6
-```
-<!-- /output -->
-
-空矩陣 `[]` 沒有第 0 列，`len(matrix[0])` 會直接出錯，每一題都要先想空矩陣怎麼辦：
-
-<!-- verify: error IndexError -->
-
-```python
-matrix = []
-print(len(matrix))
-print(len(matrix[0]))
-```
-
-<!-- output -->
-```text
-0
-IndexError: list index out of range
-```
-<!-- /output -->
-
-這章每一題開口前幾乎都要問同一組問題：
-
-| 問什麼 | 為什麼 |
-|---|---|
-| 一定是正方形（n × n）嗎？ | 轉 90 度、原地轉置只適用正方形；m × n 轉置之後形狀會變 |
-| 要原地改，還是回傳新的？ | 原地改的慣例是回傳 `None`；回傳新的要自己開好新矩陣 |
-| 空矩陣 `[]` 要怎麼處理？ | `len(matrix[0])` 在空矩陣會 `IndexError` |
-| 每一列的長度都一樣嗎？ | 長短不一（jagged）的話，欄數不能只看第一列；通常可以假設都一樣 |
+> **一句話重點**：二維陣列是「list 裡面裝 list」，`matrix[r][c]` 是第 r 列第 c 欄，列數 `len(matrix)`、欄數 `len(matrix[0])`（空矩陣 `[]` 時這行會 `IndexError`，每題先想空矩陣）。開新矩陣寫 `[[0] * cols for _ in range(rows)]`，不能寫 `[[0] * cols] * rows`。轉置是 `[r][c]` 換成 `[c][r]`；順時針轉 90 度是轉置再左右反轉；螺旋走訪靠四個邊界往內縮；矩陣乘法是三層迴圈。
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|

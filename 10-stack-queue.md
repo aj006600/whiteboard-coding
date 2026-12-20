@@ -1,23 +1,6 @@
 # 第 10 章 Stack 和 Queue【常考】
 
-> **一句話重點**：stack 是**後進先出**（疊盤子，只能從最上面拿），queue 是**先進先出**（排隊，後面進、前面出）。Python 用 list 當 stack（`append`、`pop()`），用 `collections.deque` 當 queue（`append`、`popleft()`），放和拿都是 O(1)。看到「配對、最近一個還沒處理的、復原上一步」想 stack；看到「先來先處理、一層一層往外」想 queue。
-
-| | stack | queue |
-|---|---|---|
-| 順序 | 後進先出（LIFO, last in first out） | 先進先出（FIFO, first in first out） |
-| 生活的例子 | 疊盤子、瀏覽器的上一頁、編輯器的復原 | 排隊、印表機的列印工作 |
-| Python | list：`append` 放、`pop()` 拿 | `collections.deque`：`append` 放、`popleft()` 拿 |
-| 放、拿的時間 | O(1) | O(1) |
-| 這份講義裡的題目 | 10.1–10.5 | 10.1、10.4，還有二元樹的層序走訪（12.1） |
-
-這章每一題開口前幾乎都要問同一組問題：
-
-| 問什麼 | 為什麼 |
-|---|---|
-| 可以直接用 list、deque，還是要自己實作？ | 有的題目考的就是實作本身（10.1、10.4） |
-| 空的時候 pop、peek 要怎樣？ | 回傳 `None`、raise 錯誤，還是題目保證不會發生 |
-| `pop` 要回傳拿掉的值嗎？ | LeetCode 有些題目的 `pop` 不回傳；自己寫的話回傳比較好用 |
-| 每個操作都要 O(1) 嗎？ | 決定能不能接受偶爾 O(n) 的操作（10.3、10.4 的重點） |
+> **一句話重點**：stack **後進先出**（疊盤子），queue **先進先出**（排隊）。Python 用 list 當 stack（`append`、`pop()`），用 `collections.deque` 當 queue（`append`、`popleft()`），放和拿都是 O(1)。看到「配對、最近一個還沒處理的、復原上一步」想 stack；看到「先來先處理、一層一層往外」想 queue。
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|
