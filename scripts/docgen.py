@@ -4,15 +4,11 @@
 verify.py runs this for every region, so the numbers in the material come from real runs.
 Run it by hand to preview one region:
 
-    python3 scripts/docgen.py ch03_01_climb_stairs 'trace(climb_two_vars(5), show=["i", "a", "b"])'
+    python3 scripts/docgen.py ch03_01_climb_stairs 'calls(climb_recursive(5))'
 
 The first argument is the solutions/ module whose names are available ("-" for none).
 The second is one generator call:
 
-    trace(f(args), show=[...])
-        One row per executed line of that call (recursive calls are not followed):
-        the line, what a condition evaluated to (or the return value, or that a for loop
-        ended), then each `show` expression right after the line ran.
     calls(f(args), show_args=[...])
         The recursion tree of the call, with return values; a call whose arguments were
         already seen earlier is marked as repeated.
@@ -27,114 +23,21 @@ from __future__ import annotations
 
 import ast
 import contextlib
-import copy
-import inspect
 import io
 import sys
-import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-
-CONDITION_STARTS = ("if ", "elif ", "while ")
-
 
 def cell(value: object) -> str:
     text = value if isinstance(value, str) else repr(value)
     return text.replace("|", "\\|")
 
 
-def code_cell(text: str) -> str:
-    return "`" + text.replace("|", "\\|") + "`"
-
-
 def md_table(headers: list[str], rows: list[list[str]]) -> str:
     out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     out += ["| " + " | ".join(row) + " |" for row in rows]
     return "\n".join(out)
-
-
-# --------------------------------------------------------------------------- trace
-
-
-def condition_of(line: str) -> str | None:
-    if line.startswith(CONDITION_STARTS) and line.endswith(":"):
-        return line.split(" ", 1)[1][:-1]
-    return None
-
-
-def loop_bodies(func) -> dict[int, tuple[int, int]]:
-    src, first = inspect.getsourcelines(func)
-    tree = ast.parse(textwrap.dedent("".join(src)))
-    bodies = {}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.For):
-            bodies[node.lineno + first - 1] = (node.body[0].lineno + first - 1, node.body[-1].end_lineno + first - 1)
-    return bodies
-
-
-def gen_trace(func, args, kwargs, show=()) -> str:
-    code = func.__code__
-    src, first = inspect.getsourcelines(func)
-    text = {first + k: line.strip() for k, line in enumerate(src)}
-    loops = loop_bodies(func)
-    rows: list[list[str]] = []
-    state: dict = {"top": None, "prev": None, "result": ""}
-
-    def snapshot(frame) -> list[str]:
-        local = dict(frame.f_locals)
-        vals = []
-        for expr in show:
-            try:
-                vals.append(cell(repr(eval(expr, frame.f_globals, local))))
-            except Exception:
-                vals.append("")
-        return vals
-
-    def emit(frame, result: str) -> None:
-        lineno = state["prev"]
-        state["prev"] = None
-        rows.append([str(len(rows) + 1), str(lineno - first + 1), code_cell(text[lineno]), result, *snapshot(frame)])
-
-    def local(frame, event, arg):
-        if frame is not state["top"]:
-            return local
-        if state["prev"] is not None:
-            result = state["result"]
-            prev = state["prev"]
-            if prev in loops and event == "line":
-                lo, hi = loops[prev]
-                if not lo <= frame.f_lineno <= hi:
-                    result = "迴圈結束"
-            elif prev in loops and event == "return":
-                result = "迴圈結束"
-            if event == "return" and text[prev].startswith("return"):
-                result = cell(repr(arg))
-            emit(frame, result)
-        if event == "line":
-            state["prev"] = frame.f_lineno
-            state["result"] = ""
-            cond = condition_of(text[frame.f_lineno])
-            if cond is not None:
-                try:
-                    local_copy = copy.deepcopy(dict(frame.f_locals))
-                    state["result"] = repr(bool(eval(cond, frame.f_globals, local_copy)))
-                except Exception:
-                    state["result"] = ""
-        return local
-
-    def global_trace(frame, event, arg):
-        if frame.f_code is code and state["top"] is None:
-            state["top"] = frame
-            return local
-        return None
-
-    sys.settrace(global_trace)
-    try:
-        func(*args, **kwargs)
-    finally:
-        sys.settrace(None)
-    return md_table(["步驟", "行", "這一行", "結果", *show], rows)
 
 
 # --------------------------------------------------------------------------- calls
@@ -242,9 +145,9 @@ def generate(expr: str, ns: dict) -> str:
     if kind == "table":
         headers, rows = evaluate(node.args[0], ns)
         return md_table([str(h) for h in headers], [[cell(v) for v in row] for row in rows])
-    generators = {"trace": gen_trace, "calls": gen_calls, "printed": gen_printed}
+    generators = {"calls": gen_calls, "printed": gen_printed}
     if kind not in generators or len(node.args) != 1 or not isinstance(node.args[0], ast.Call):
-        raise SystemExit(f"use trace, calls or printed with f(...), or table(expr): {expr}")
+        raise SystemExit(f"use calls or printed with f(...), or table(expr): {expr}")
     target = node.args[0]
     func = evaluate(target.func, ns)
     args = [evaluate(a, ns) for a in target.args]

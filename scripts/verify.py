@@ -23,7 +23,7 @@ What is checked:
        A section right after a block is that block's output. A section inside <details> belongs
        to the blocks above the <details> that print something, in order.
     5. Regions between <!-- gen: ... --> and <!-- /gen --> are exactly what scripts/docgen.py
-       produces (line traces, call trees, printed output, tables).
+       produces (call trees, printed output, tables).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
     7. Problem sections (a ## section with "### 1. 題目") carry 【必考】, 【常考】 or 【加分】 and
        have the seven parts in order.

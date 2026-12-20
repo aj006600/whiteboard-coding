@@ -8,11 +8,26 @@
     n = 5 → 總和 15，奇偶數和 (9, 6)
     n = 0 → 總和 0，奇偶數和 (0, 0)
 
-假設 n >= 0。迴圈版的 1 加到 n 見第 0 章（ch00_01_sum_to_n.py）。
+假設 n >= 0。
 """
 
 
-# 總和公式：n × (n + 1) ÷ 2
+# 總和，解法一：迴圈，目前的總和從 0 開始，依序加上 1 到 n
+def sum_loop(n):
+    total = 0
+    for i in range(1, n + 1):
+        total += i
+    return total
+
+
+# 總和，解法二：遞迴，1 加到 n =（1 加到 n - 1）+ n
+def sum_recursive(n):
+    if n == 0:
+        return 0
+    return n + sum_recursive(n - 1)
+
+
+# 總和，解法三：公式 n × (n + 1) ÷ 2
 def sum_formula(n):
     return n * (n + 1) // 2
 

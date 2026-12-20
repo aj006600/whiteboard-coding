@@ -1043,9 +1043,9 @@ print(fib_first(0))
 
 ## 3.5 階乘【必考】
 
-<!-- solution: ch00_02_factorial -->
+<!-- solution: ch03_05_factorial -->
 
-> 這題的程式和[第 0 章](00-basics.md)用來示範遞迴的是同一份。練習：[`practice/ch00_02_factorial.py`](practice/ch00_02_factorial.py) · 自我檢查：`python3 scripts/check.py ch00_02`
+> 練習：[`practice/ch03_05_factorial.py`](practice/ch03_05_factorial.py) · 自我檢查：`python3 scripts/check.py ch03_05`
 
 ### 1. 題目
 

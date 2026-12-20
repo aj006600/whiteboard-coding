@@ -1,4 +1,4 @@
-"""0.2 / 3.5 階乘【必考】
+"""3.5 階乘【必考】
 
 回傳 n! = 1 × 2 × ... × n，規定 0! = 1。
 
@@ -9,8 +9,8 @@
 
 假設 n >= 0。
 
-講義：00-basics.md
-自我檢查：python3 scripts/check.py ch00_02
+講義：03-recursion.md
+自我檢查：python3 scripts/check.py ch03_05
 """
 
 

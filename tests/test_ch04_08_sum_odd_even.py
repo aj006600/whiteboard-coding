@@ -3,14 +3,16 @@ import unittest
 from tests.support import load
 
 m = load("ch04_08_sum_odd_even")
+SUM_FUNCS = ["sum_loop", "sum_recursive", "sum_formula"]
 PAIR_FUNCS = ["odd_even_sums_loop", "odd_even_sums_formula"]
 
 
-class TestSumFormula(unittest.TestCase):
+class TestSum(unittest.TestCase):
     def test_values(self):
-        for n, want in {0: 0, 1: 1, 4: 10, 10: 55, 100: 5050}.items():
-            with self.subTest(func="sum_formula", n=n):
-                self.assertEqual(m.sum_formula(n), want)
+        for name in SUM_FUNCS:
+            for n, want in {0: 0, 1: 1, 4: 10, 10: 55, 100: 5050}.items():
+                with self.subTest(func=name, n=n):
+                    self.assertEqual(getattr(m, name)(n), want)
 
     def test_returns_int(self):
         with self.subTest(func="sum_formula"):

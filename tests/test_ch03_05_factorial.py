@@ -2,20 +2,20 @@ import unittest
 
 from tests.support import load
 
-m = load("ch00_01_sum_to_n")
-FUNCS = ["sum_loop", "sum_recursive"]
+m = load("ch03_05_factorial")
+FUNCS = ["factorial_recursive", "factorial_loop"]
 
 
-class TestSumToN(unittest.TestCase):
+class TestFactorial(unittest.TestCase):
     def test_normal(self):
         for name in FUNCS:
-            for n, want in {4: 10, 10: 55, 100: 5050}.items():
+            for n, want in {3: 6, 4: 24, 5: 120, 10: 3628800}.items():
                 with self.subTest(func=name, n=n):
                     self.assertEqual(getattr(m, name)(n), want)
 
     def test_edges(self):
         for name in FUNCS:
-            for n, want in {0: 0, 1: 1}.items():
+            for n, want in {0: 1, 1: 1}.items():
                 with self.subTest(func=name, n=n):
                     self.assertEqual(getattr(m, name)(n), want)
 
