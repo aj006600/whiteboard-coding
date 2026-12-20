@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch10_02_permutations")
+m = load("ch12_04_permutations")
 FUNCS = ["permutations_builtin", "permutations_recursive", "permutations_backtrack"]
 
 

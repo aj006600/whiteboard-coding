@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch10_01_tree_traversal")
+m = load("ch12_01_tree_traversal")
 T = m.TreeNode
 
 
