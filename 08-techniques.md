@@ -442,7 +442,7 @@ print(sums)
 
 > 練習：[`practice/ch08_05_max_sum_subarray.py`](practice/ch08_05_max_sum_subarray.py) · 自我檢查：`python3 scripts/check.py ch08_05`
 
-### 1. 題目
+### 題目
 
 給一個整數 list `nums` 和整數 `k`，回傳「長度剛好是 k 的**連續**子陣列」裡最大的和。`k` 小於等於 0，或比 `nums` 的長度大時，回傳 `None`。
 
@@ -453,35 +453,7 @@ print(sums)
 | `[1, 2]`，`k = 3` | `None` |
 | `[]`，`k = 1` | `None` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 要的是**連續**的 k 個，不是隨便挑 k 個最大的。挑 k 個最大的是排序或 heap 的題目。
-- 回傳的是**和**，不是那一段本身（要回傳那一段見追問 1）。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| `k` 比長度大、`k` 是 0 或負數怎麼辦？ | 根本沒有長度 k 的子陣列 | 回傳 `None` |
-| 會有負數嗎？ | 全部是負數時，答案是負的，初始值不能用 0 | 會 |
-| 可以用 `sum()` 嗎？ | 不行的話第一個視窗要自己用迴圈加 | 可以 |
-
-</details>
-
-### 3. 規律與做法
-
-- **最直覺**：每個起點 `start` 都算一次 `sum(nums[start:start + k])`，共 n − k + 1 個視窗，每個要加 k 個數，O(n·k)。
-- **滑動視窗**：相鄰的兩個視窗只差頭尾各一個數。視窗往右滑一格時，加上右邊新進來的 `nums[right]`、減掉左邊剛離開的 `nums[right - k]`，每次 O(1)。
-- 先算第一個視窗 `sum(nums[:k])` 當作目前最好的答案，`right` 從 `k` 開始往右滑。
-- 初始值用**第一個視窗的和**，不要用 0：全部是負數時，答案比 0 還小。
-
-### 4. 程式
+### 解法
 
 **最直覺：每個視窗重新加一次**
 
@@ -523,7 +495,37 @@ None None None
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要的是**連續**的 k 個，不是隨便挑 k 個最大的。挑 k 個最大的是排序或 heap 的題目。
+- 回傳的是**和**，不是那一段本身（要回傳那一段見追問 1）。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| `k` 比長度大、`k` 是 0 或負數怎麼辦？ | 根本沒有長度 k 的子陣列 | 回傳 `None` |
+| 會有負數嗎？ | 全部是負數時，答案是負的，初始值不能用 0 | 會 |
+| 可以用 `sum()` 嗎？ | 不行的話第一個視窗要自己用迴圈加 | 可以 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **最直覺**：每個起點 `start` 都算一次 `sum(nums[start:start + k])`，共 n − k + 1 個視窗，每個要加 k 個數，O(n·k)。
+- **滑動視窗**：相鄰的兩個視窗只差頭尾各一個數。視窗往右滑一格時，加上右邊新進來的 `nums[right]`、減掉左邊剛離開的 `nums[right - k]`，每次 O(1)。
+- 先算第一個視窗 `sum(nums[:k])` 當作目前最好的答案，`right` 從 `k` 開始往右滑。
+- 初始值用**第一個視窗的和**，不要用 0：全部是負數時，答案比 0 還小。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -532,12 +534,12 @@ None None None
 
 **一句話怎麼講**：「每次往右滑只加一個、減一個，每個數字進出視窗各一次，時間 O(n)；只記目前視窗的和跟最大值，空間 O(1)。重新加的寫法每個視窗要 O(k)，總共 O(n·k)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：最大值的初始值用 0**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：最大值的初始值用 0**
 
 ```python
 def max_sum_zero_init(nums, k):
@@ -561,12 +563,7 @@ print(max_sum_zero_init([-3, -1, -2], 2), max_sum_window([-3, -1, -2], 2))
 
 兩個視窗的和是 -4 和 -3，都比 0 小，`best` 一直停在 0，回傳了一個根本不存在的和。而且第一個視窗從來沒被拿來比過。初始值要用第一個視窗的和。
 
-</details>
-
 **錯誤 2：起點的範圍少了最後一個視窗**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def max_sum_brute_short(nums, k):
@@ -588,12 +585,7 @@ print(max_sum_brute_short([1, 2, 9], 2), max_sum_brute([1, 2, 9], 2))
 
 長度 n 的 list，長度 k 的視窗有 n − k + 1 個，最後一個的起點是 n − k。`range(1, n - k)` 不包含 n − k，最後一個視窗 `[2, 9]` 沒算到。
 
-</details>
-
 **錯誤 3：沒檢查 `k` 比長度大**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def max_sum_no_check(nums, k):
@@ -617,12 +609,10 @@ print(max_sum_no_check([1, 2], 3))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：要回傳是哪一段，不只是和？**
-
-<details>
-<summary>答案</summary>
 
 多記一個 `best_start`，和變大時更新：
 
@@ -649,12 +639,7 @@ print(max_sum_window_where([2, 1, 5, 1, 3, 2], 3))
 
 用 `>` 而不是 `>=`：一樣大時留下比較前面的那一段。
 
-</details>
-
 **追問 2：改成「和至少是 `target` 的最短連續子陣列」有多長？**（LeetCode 209）
-
-<details>
-<summary>答案</summary>
 
 長度不固定了，換成長度會變的視窗：`right` 一直加進來，和夠大的時候就記下長度，然後從左邊縮，看能不能更短。這個做法要求數字都是正的，縮左邊時和才一定會變小。
 
@@ -694,7 +679,7 @@ print(min_len_at_least([2, 3, 1, 2, 4, 3], 7), min_len_at_least([1, 1, 1], 5))
 
 > 練習：[`practice/ch08_06_longest_unique_substring.py`](practice/ch08_06_longest_unique_substring.py) · 自我檢查：`python3 scripts/check.py ch08_06`
 
-### 1. 題目
+### 題目
 
 給一個字串 `s`，回傳「沒有重複字元的**連續**子字串」最長有多長。（LeetCode 3）
 
@@ -705,35 +690,7 @@ print(min_len_at_least([2, 3, 1, 2, 4, 3], 7), min_len_at_least([1, 1, 1], 5))
 | `"pwwkew"` | `3`（`"wke"`；`"pwke"` 不連續，不算） |
 | `""` | `0` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 要的是**子字串**（連續的一段），不是子序列。`"pwwkew"` 的 `"pwke"` 是跳著挑的，不算。
-- 回傳的是**長度**，不是子字串本身（要回傳子字串見追問 1）。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 大小寫算不算同一個字元？ | 決定要不要先 `lower()` | 算不同字元（`"Aa"` 是 2） |
-| 空白、標點也算字元嗎？ | 決定要不要先過濾 | 算 |
-| 空字串回傳什麼？ | 迴圈一次都不會跑 | 0 |
-
-</details>
-
-### 3. 規律與做法
-
-- **最直覺**：從每個起點往右延伸，用 set 記住看過的字元，遇到重複就停，記下這段的長度。每個起點最多往右走 n 步，O(n²)。
-- **滑動視窗 + set**：視窗 `s[left:right + 1]` 裡的字元都不重複，set 記著視窗裡有哪些字元。`right` 每往右一格，如果 `s[right]` 已經在視窗裡，就從左邊一個一個移出（`remove(s[left])`、`left += 1`），**直到**它不在裡面為止，再把它加進來。這時視窗一定不重複，用 `right - left + 1` 更新答案。
-- **滑動視窗 + dict**：不用一個一個移出，dict 記每個字元**最後一次出現的位置**。遇到重複的字元，`left` 直接跳到它上一次出現位置的下一格：`last[ch] + 1`。
-- dict 版要寫 `left = max(left, last[ch] + 1)`：那個字元上一次出現的位置，可能已經在視窗左邊外面了，這時 `left` 不能往回跳（錯誤 2）。
-
-### 4. 程式
+### 解法
 
 **最直覺：每個起點往右延伸**
 
@@ -796,7 +753,37 @@ for s in ("abcabcbb", "bbbbb", "pwwkew", "", "abba"):
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要的是**子字串**（連續的一段），不是子序列。`"pwwkew"` 的 `"pwke"` 是跳著挑的，不算。
+- 回傳的是**長度**，不是子字串本身（要回傳子字串見追問 1）。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 大小寫算不算同一個字元？ | 決定要不要先 `lower()` | 算不同字元（`"Aa"` 是 2） |
+| 空白、標點也算字元嗎？ | 決定要不要先過濾 | 算 |
+| 空字串回傳什麼？ | 迴圈一次都不會跑 | 0 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **最直覺**：從每個起點往右延伸，用 set 記住看過的字元，遇到重複就停，記下這段的長度。每個起點最多往右走 n 步，O(n²)。
+- **滑動視窗 + set**：視窗 `s[left:right + 1]` 裡的字元都不重複，set 記著視窗裡有哪些字元。`right` 每往右一格，如果 `s[right]` 已經在視窗裡，就從左邊一個一個移出（`remove(s[left])`、`left += 1`），**直到**它不在裡面為止，再把它加進來。這時視窗一定不重複，用 `right - left + 1` 更新答案。
+- **滑動視窗 + dict**：不用一個一個移出，dict 記每個字元**最後一次出現的位置**。遇到重複的字元，`left` 直接跳到它上一次出現位置的下一格：`last[ch] + 1`。
+- dict 版要寫 `left = max(left, last[ch] + 1)`：那個字元上一次出現的位置，可能已經在視窗左邊外面了，這時 `left` 不能往回跳（錯誤 2）。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -806,12 +793,12 @@ for s in ("abcabcbb", "bbbbb", "pwwkew", "", "abba"):
 
 **一句話怎麼講**：「`right` 走一次，`left` 也只會往右走，每個字元最多進出視窗各一次，所以時間 O(n)；set 或 dict 裡最多放所有不同的字元，空間 O(k)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：set 版把 `while` 寫成 `if`**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：set 版把 `while` 寫成 `if`**
 
 ```python
 def longest_unique_if(s):
@@ -837,12 +824,7 @@ print(longest_unique_if("pwwkew"), longest_unique_set("pwwkew"))
 
 第二個 `w` 進來時，只移出了最左邊的 `p`，前一個 `w` 還在視窗裡，視窗變成 `"ww"`，已經重複了卻還是拿來算長度，後面就一路算錯。重複的字元不一定在最左邊，要一直移到它不在視窗裡為止。
 
-</details>
-
 **錯誤 2：dict 版少了 `max`，`left` 往回跳**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def longest_unique_no_max(s):
@@ -869,12 +851,10 @@ print(longest_unique_no_max("abba"), longest_unique_dict("abba"))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：要回傳最長的那個子字串本身？**
-
-<details>
-<summary>答案</summary>
 
 長度變大時，順便記下這段的起點：
 
@@ -901,12 +881,7 @@ abc wke ''
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：改成「最多只能有 k 種不同字元」的最長子字串？**（LeetCode 340）
-
-<details>
-<summary>答案</summary>
 
 一樣是長度會變的視窗，「不合規定」的條件換成「不同的字元超過 k 種」。視窗裡要知道每個字元有幾個，才知道移出一個之後那種字元還在不在，所以用 dict 計數（8.1）：
 

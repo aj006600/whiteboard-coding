@@ -21,7 +21,7 @@
 
 > 練習：[`practice/ch09_01_linked_list_basics.py`](practice/ch09_01_linked_list_basics.py) · 自我檢查：`python3 scripts/check.py ch09_01`
 
-### 1. 題目
+### 題目
 
 寫三個函式：
 
@@ -63,41 +63,7 @@ print(head.val, head.next.val, head.next.next.val, head.next.next.next)
 ```
 <!-- /output -->
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- `build_list` 回傳的是**頭節點**，不是最後一個節點，也不是 Python list。
-- 空的 Python list 要回傳 `None`，不是一個值是 0 的節點。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 節點的定義會給我嗎？ | 沒給就要自己寫 `ListNode` | 自己寫，只要 `val` 和 `next` |
-| 空的 list 怎麼表示？ | 決定 `build_list([])` 回傳什麼、長度從哪裡開始算 | `None` |
-| 寫成函式還是 class？ | 有的面試官會要你寫一個 `LinkedList` class（見追問 1） | 函式，傳進來、傳回去的都是頭節點 |
-
-</details>
-
-### 3. 規律與做法
-
-- **走訪**：另外用一個變數 `node` 從 `head` 開始，`while node:` 一直做 `node = node.next`，走到 `None` 就停。`head` 本身不要動，不然就找不到頭了。
-- **`while node:` 和 `while node.next:` 不一樣**：前者每個節點都會處理到；後者會停在最後一個節點上（要在尾巴接東西時才用），而且 `node` 是 `None` 時直接出錯。
-- **建立**：`tail` 永遠指著目前最後一個節點，每來一個值就 `tail.next = ListNode(v)`、`tail = tail.next`。
-- **dummy 節點**：一開始一個節點都沒有，`tail` 沒東西可以指，所以第一個節點要特別處理。先放一個假的節點 `dummy` 當起點，第一個節點就跟其他節點一樣接在 `tail` 後面，最後回傳 `dummy.next`。這招在 9.2、9.5、9.8 都會再用到。
-
-```text
-dummy → 1 → 2 → 3 → None
-        ↑       ↑
-   dummy.next  tail
-```
-
-### 4. 程式
+### 解法
 
 **最直覺：第一個節點特別處理**
 
@@ -124,8 +90,6 @@ def build_list(values):
         tail = tail.next
     return dummy.next
 ```
-
-dummy 的值是多少不重要，它不會出現在答案裡。`values` 是空的時候迴圈不會跑，`dummy.next` 還是 `None`，空的情況不用另外寫。
 
 **走訪：轉回 Python list**
 
@@ -160,19 +124,6 @@ def list_length_recursive(head):
     return 1 + list_length_recursive(head.next)
 ```
 
-<!-- gen: calls(list_length_recursive(build_list([1, 2, 3]))) -->
-
-```text
-list_length_recursive(1 → 2 → 3) → 3
-└── list_length_recursive(2 → 3) → 2
-    └── list_length_recursive(3) → 1
-        └── list_length_recursive(None) → 0
-
-共呼叫 4 次
-```
-
-<!-- /gen -->
-
 ```python
 head = build_list([1, 2, 3])
 print(head)
@@ -190,7 +141,62 @@ None [] 0
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- `build_list` 回傳的是**頭節點**，不是最後一個節點，也不是 Python list。
+- 空的 Python list 要回傳 `None`，不是一個值是 0 的節點。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 節點的定義會給我嗎？ | 沒給就要自己寫 `ListNode` | 自己寫，只要 `val` 和 `next` |
+| 空的 list 怎麼表示？ | 決定 `build_list([])` 回傳什麼、長度從哪裡開始算 | `None` |
+| 寫成函式還是 class？ | 有的面試官會要你寫一個 `LinkedList` class（見追問 1） | 函式，傳進來、傳回去的都是頭節點 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **走訪**：另外用一個變數 `node` 從 `head` 開始，`while node:` 一直做 `node = node.next`，走到 `None` 就停。`head` 本身不要動，不然就找不到頭了。
+- **`while node:` 和 `while node.next:` 不一樣**：前者每個節點都會處理到；後者會停在最後一個節點上（要在尾巴接東西時才用），而且 `node` 是 `None` 時直接出錯。
+- **建立**：`tail` 永遠指著目前最後一個節點，每來一個值就 `tail.next = ListNode(v)`、`tail = tail.next`。
+- **dummy 節點**：一開始一個節點都沒有，`tail` 沒東西可以指，所以第一個節點要特別處理。先放一個假的節點 `dummy` 當起點，第一個節點就跟其他節點一樣接在 `tail` 後面，最後回傳 `dummy.next`。這招在 9.2、9.5、9.8 都會再用到。
+
+```text
+dummy → 1 → 2 → 3 → None
+        ↑       ↑
+   dummy.next  tail
+```
+
+**解法：dummy 節點**（面試的主解）
+
+dummy 的值是多少不重要，它不會出現在答案裡。`values` 是空的時候迴圈不會跑，`dummy.next` 還是 `None`，空的情況不用另外寫。
+
+**算長度，解法二：遞迴**
+
+<!-- gen: calls(list_length_recursive(build_list([1, 2, 3]))) -->
+
+```text
+list_length_recursive(1 → 2 → 3) → 3
+└── list_length_recursive(2 → 3) → 2
+    └── list_length_recursive(3) → 1
+        └── list_length_recursive(None) → 0
+
+共呼叫 4 次
+```
+
+<!-- /gen -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 函式 | 時間 | 空間 |
 |---|---|---|
@@ -201,12 +207,12 @@ None [] 0
 
 **一句話怎麼講**：「linked list 沒辦法直接跳到第 k 個，每個操作都要從頭走一次，所以是 O(n)；迴圈算長度只用一個計數器，空間 O(1)，遞迴版要多 O(n) 的呼叫堆疊。」
 
-### 6. 常見錯誤
-
-**錯誤 1：直接拿 `head` 往前走**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：直接拿 `head` 往前走**
 
 ```python
 def build_move_head(values):
@@ -227,12 +233,7 @@ print(build_move_head([1, 2, 3]))
 
 `head` 一路被移到最後一個節點，回傳的是尾巴，前面的 1、2 再也找不回來。要另外用一個 `tail` 往前走，`head` 留著不動。
 
-</details>
-
 **錯誤 2：走訪寫成 `while node.next:`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error AttributeError -->
 
@@ -258,12 +259,7 @@ AttributeError: 'NoneType' object has no attribute 'next'
 
 走到最後一個節點時 `node.next` 是 `None`，迴圈就結束了，最後一個節點沒算到，少 1；空的 list 時 `node` 本身就是 `None`，`None.next` 直接出錯。
 
-</details>
-
 **錯誤 3：每次放在最前面，順序反了**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def build_prepend(values):
@@ -285,12 +281,10 @@ print(build_prepend([1, 2, 3]))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：要你寫成一個 `LinkedList` class，有 `append` 和 `prepend`？**
-
-<details>
-<summary>答案</summary>
 
 多存一個 `tail`，接在尾巴才是 O(1)；沒有 `tail` 的話，每次 `append` 都要從頭走到尾，是 O(n)。
 
@@ -331,12 +325,7 @@ print(ll.head, ll.size)
 
 空的時候 `head` 和 `tail` 都是 `None`，第一個節點要同時設成 `head` 和 `tail`。
 
-</details>
-
 **追問 2：linked list 和 Python 的 list 差在哪？**
-
-<details>
-<summary>答案</summary>
 
 Python 的 list 底層是一塊連續的陣列，可以直接用位置算出第 k 個在哪；linked list 只能從頭一個一個走。
 
@@ -359,7 +348,7 @@ Python 的 list 底層是一塊連續的陣列，可以直接用位置算出第 
 
 > 練習：[`practice/ch09_02_remove_value.py`](practice/ch09_02_remove_value.py) · 自我檢查：`python3 scripts/check.py ch09_02`
 
-### 1. 題目
+### 題目
 
 給一條 linked list 的頭節點 `head` 和一個值 `val`，刪掉**所有**值等於 `val` 的節點，回傳新的頭節點。（LeetCode 203）
 
@@ -370,40 +359,7 @@ Python 的 list 底層是一塊連續的陣列，可以直接用位置算出第 
 | `7 → 7`，`val = 7` | `None` |
 | `None`，`val = 1` | `None` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 要刪的是**所有**等於 `val` 的節點，不是只刪第一個。
-- 頭也可能被刪掉，甚至全部被刪光，所以回傳的頭不一定是原本的 `head`。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 刪全部，還是只刪第一個？ | 只刪第一個的話，刪完就可以停（見追問 1） | 全部 |
-| 頭被刪掉、全部刪光要回傳什麼？ | 回傳的頭會變 | 回傳新的頭；全部刪光回傳 `None` |
-| 可以直接改原本的 list 嗎？ | 決定是改箭頭還是建新的 | 可以 |
-
-</details>
-
-### 3. 規律與做法
-
-- 單向 linked list 只能往後看。要刪一個節點，得站在它的**前一個**節點，讓前一個直接跳過它：`curr.next = curr.next.next`。
-- 所以迴圈每次看的是 `curr.next`（下一個要不要刪），不是 `curr` 自己。
-- 刪掉之後 `curr` **不要往前走**：新的 `curr.next` 還沒檢查過，可能也要刪（`6 → 6` 連續兩個）。沒刪才往前走。
-- 頭沒有前一個節點，所以頭要另外處理：`remove_value_no_dummy` 先用一個 `while` 把開頭要刪的跳過。在頭前面接一個 **dummy 節點**，頭就有「前一個」了，跟其他節點一樣處理，最後回傳 `dummy.next`。
-
-```text
-刪之前：2 → 6 → 3    curr 在 2，curr.next 是 6
-刪之後：2 → 3        curr.next = curr.next.next，6 沒有節點指到它了
-```
-
-### 4. 程式
+### 解法
 
 **最直覺：先跳過開頭要刪的節點**
 
@@ -434,8 +390,6 @@ def remove_value(head, val):
     return dummy.next
 ```
 
-`ListNode(0, head)` 是一個 `next` 指向 `head` 的假節點。`curr` 從 dummy 開始，所以永遠不會是 `None`，迴圈條件只要檢查 `curr.next`。
-
 ```python
 print(remove_value(build_list([1, 2, 6, 3, 6]), 6))
 print(remove_value(build_list([6, 6, 1]), 6))
@@ -452,7 +406,46 @@ None None
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要刪的是**所有**等於 `val` 的節點，不是只刪第一個。
+- 頭也可能被刪掉，甚至全部被刪光，所以回傳的頭不一定是原本的 `head`。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 刪全部，還是只刪第一個？ | 只刪第一個的話，刪完就可以停（見追問 1） | 全部 |
+| 頭被刪掉、全部刪光要回傳什麼？ | 回傳的頭會變 | 回傳新的頭；全部刪光回傳 `None` |
+| 可以直接改原本的 list 嗎？ | 決定是改箭頭還是建新的 | 可以 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 單向 linked list 只能往後看。要刪一個節點，得站在它的**前一個**節點，讓前一個直接跳過它：`curr.next = curr.next.next`。
+- 所以迴圈每次看的是 `curr.next`（下一個要不要刪），不是 `curr` 自己。
+- 刪掉之後 `curr` **不要往前走**：新的 `curr.next` 還沒檢查過，可能也要刪（`6 → 6` 連續兩個）。沒刪才往前走。
+- 頭沒有前一個節點，所以頭要另外處理：`remove_value_no_dummy` 先用一個 `while` 把開頭要刪的跳過。在頭前面接一個 **dummy 節點**，頭就有「前一個」了，跟其他節點一樣處理，最後回傳 `dummy.next`。
+
+```text
+刪之前：2 → 6 → 3    curr 在 2，curr.next 是 6
+刪之後：2 → 3        curr.next = curr.next.next，6 沒有節點指到它了
+```
+
+**解法：dummy 節點**（面試的主解）
+
+`ListNode(0, head)` 是一個 `next` 指向 `head` 的假節點。`curr` 從 dummy 開始，所以永遠不會是 `None`，迴圈條件只要檢查 `curr.next`。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -461,12 +454,12 @@ None None
 
 **一句話怎麼講**：「每個節點只看一次，時間 O(n)；只多了一個 dummy 和一個指標，空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：沒處理頭**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：沒處理頭**
 
 ```python
 def remove_skip_head(head, val):
@@ -489,12 +482,7 @@ print(remove_skip_head(build_list([6, 1, 6]), 6))
 
 迴圈只檢查 `curr.next`，頭從來沒被檢查過，第一個 6 留了下來。
 
-</details>
-
 **錯誤 2：刪完也往前走**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error AttributeError -->
 
@@ -521,12 +509,7 @@ AttributeError: 'NoneType' object has no attribute 'next'
 
 刪掉第一個 6 之後，`curr` 直接走到第二個 6 **上面**，第二個 6 變成「自己」而不是「下一個」，就沒被檢查到。刪的是最後一個節點時更糟：`curr` 走到 `None`，下一圈的 `curr.next` 直接出錯。
 
-</details>
-
 **錯誤 3：回傳 `head` 而不是 `dummy.next`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def remove_return_head(head, val):
@@ -552,12 +535,10 @@ print(remove_return_head(build_list([6, 1, 2]), 6))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：只刪第一個等於 `val` 的節點？**
-
-<details>
-<summary>答案</summary>
 
 刪完就 `break`：
 
@@ -581,12 +562,7 @@ print(remove_first(build_list([1, 6, 2, 6]), 6))
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：只給你要刪的那個節點，沒有給 `head`？**（LeetCode 237）
-
-<details>
-<summary>答案</summary>
 
 拿不到前一個節點，就把**下一個節點的值抄過來**，再刪掉下一個。前提是要刪的不是最後一個節點（題目會保證）。
 
@@ -618,7 +594,7 @@ print(head)
 
 > 練習：[`practice/ch09_03_remove_duplicates.py`](practice/ch09_03_remove_duplicates.py) · 自我檢查：`python3 scripts/check.py ch09_03`
 
-### 1. 題目
+### 題目
 
 給一條已經**由小到大排好**的 linked list，刪掉重複的值，讓每個值只留一個，回傳頭節點。（LeetCode 83）
 
@@ -629,35 +605,7 @@ print(head)
 | `2 → 2 → 2` | `2` |
 | `None` | `None` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 重複的值要**留一個**，不是全部刪掉（全部刪掉是另一題，見追問 1）。
-- 「排好序」是關鍵條件：重複的值一定排在一起。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 一定有排序嗎？ | 有排序才能只比相鄰的；沒排序要用 set 記住看過的 | 有排序 |
-| 重複的要留一個，還是全部刪掉？ | 兩種寫法不同 | 留一個 |
-| 可以用額外的空間嗎？ | 不行的話不能用 set | 可以，但主解只用 O(1) |
-
-</details>
-
-### 3. 規律與做法
-
-- **最直覺**：用 set 記住看過的值，遇到看過的就刪掉（讓 `prev.next` 跳過它）。有沒有排序都能用，但要 O(n) 的空間。
-- **用上「排好序」**：重複的值一定相鄰，所以只要比 `curr` 和 `curr.next`：一樣就跳過下一個（`curr.next = curr.next.next`），不一樣才往前走。
-- 跟 9.2 一樣，刪掉之後 `curr` 不動，因為新的下一個可能還是同一個值（`2 → 2 → 2`）。
-- 每個值第一次出現的節點都會留下來，頭一定不會被刪，所以這題不需要 dummy。
-
-### 4. 程式
+### 解法
 
 **最直覺：用 set 記住看過的值**
 
@@ -675,8 +623,6 @@ def remove_duplicates_seen(head):
         curr = curr.next
     return head
 ```
-
-`prev` 是上一個**留下來**的節點。第一個節點一定沒看過，所以 `prev` 還是 `None` 的時候，不會走到 `prev.next = ...` 那一行。
 
 **解法：只比相鄰的**（面試的主解）
 
@@ -709,7 +655,41 @@ None
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 重複的值要**留一個**，不是全部刪掉（全部刪掉是另一題，見追問 1）。
+- 「排好序」是關鍵條件：重複的值一定排在一起。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 一定有排序嗎？ | 有排序才能只比相鄰的；沒排序要用 set 記住看過的 | 有排序 |
+| 重複的要留一個，還是全部刪掉？ | 兩種寫法不同 | 留一個 |
+| 可以用額外的空間嗎？ | 不行的話不能用 set | 可以，但主解只用 O(1) |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **最直覺**：用 set 記住看過的值，遇到看過的就刪掉（讓 `prev.next` 跳過它）。有沒有排序都能用，但要 O(n) 的空間。
+- **用上「排好序」**：重複的值一定相鄰，所以只要比 `curr` 和 `curr.next`：一樣就跳過下一個（`curr.next = curr.next.next`），不一樣才往前走。
+- 跟 9.2 一樣，刪掉之後 `curr` 不動，因為新的下一個可能還是同一個值（`2 → 2 → 2`）。
+- 每個值第一次出現的節點都會留下來，頭一定不會被刪，所以這題不需要 dummy。
+
+**最直覺：用 set 記住看過的值**
+
+`prev` 是上一個**留下來**的節點。第一個節點一定沒看過，所以 `prev` 還是 `None` 的時候，不會走到 `prev.next = ...` 那一行。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -718,12 +698,12 @@ None
 
 **一句話怎麼講**：「每個節點只看一次，時間 O(n)；因為排好序，只要跟下一個比，不用 set，空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：刪完也往前走**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：刪完也往前走**
 
 ```python
 def remove_dup_always_move(head):
@@ -745,12 +725,7 @@ print(remove_dup_always_move(build_list([1, 1, 1, 2])))
 
 三個 1 連在一起時，刪掉第二個 1 之後 `curr` 直接走到第三個 1 上，第一個和第三個 1 沒有比到。
 
-</details>
-
 **錯誤 2：沒排序也只比相鄰的**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 print(remove_duplicates(build_list([1, 2, 1, 2])))
@@ -766,12 +741,7 @@ print(remove_duplicates_seen(build_list([1, 2, 1, 2])))
 
 只比相鄰的寫法靠的是「重複的值排在一起」。沒排序時兩個 1 不相鄰，一個都刪不掉；要用 set 的版本。所以開口先問有沒有排序。
 
-</details>
-
 **錯誤 3：沒擋空的 list**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error AttributeError -->
 
@@ -800,12 +770,10 @@ AttributeError: 'NoneType' object has no attribute 'next'
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：重複的值一個都不留？**（LeetCode 82）
-
-<details>
-<summary>答案</summary>
 
 `1 → 2 → 3 → 3 → 4 → 4 → 5` 變成 `1 → 2 → 5`。頭也可能被刪掉，所以要 dummy；`prev` 停在最後一個確定留下來的節點，遇到一段重複的就整段跳過：
 
@@ -838,12 +806,7 @@ None
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：沒排序，又不能用額外的空間？**
-
-<details>
-<summary>答案</summary>
 
 每個節點往後掃一次，把後面跟它一樣的值都刪掉，時間變成 O(n²)：
 
@@ -881,7 +844,7 @@ print(remove_duplicates_unsorted(build_list([3, 1, 3, 2, 1])))
 
 > 練習：[`practice/ch09_04_reverse_linked_list.py`](practice/ch09_04_reverse_linked_list.py) · 自我檢查：`python3 scripts/check.py ch09_04`
 
-### 1. 題目
+### 題目
 
 給一條 singly linked list 的頭節點 `head`，把整條 list 反轉，回傳新的頭節點。
 
@@ -893,41 +856,7 @@ print(remove_duplicates_unsorted(build_list([3, 1, 3, 2, 1])))
 
 節點的定義和 `build_list` 見 [9.1](#91-建立和走訪-linked-list常考)。
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 要回傳的是**新的頭**（原本的尾巴），不是原本的 `head`。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 單向還是雙向？ | 雙向的每個節點還有 `prev` 要改 | 單向 |
-| 可以直接改原本的節點，還是要建一條新的？ | 決定能不能原地反轉 | 可以原地改 |
-| 空的 list 怎麼表示？ | `head` 是 `None` 時不能去拿 `.next` | `None`，回傳 `None` |
-
-</details>
-
-### 3. 規律與做法
-
-每一步固定四個動作，**順序不能換**：
-
-| 順序 | 程式 | 白話 |
-|---|---|---|
-| 1 | `nxt = curr.next` | 先記住下一個，不然箭頭一改就找不到後面了 |
-| 2 | `curr.next = prev` | 箭頭轉向，指回前一個 |
-| 3 | `prev = curr` | 「已反轉好」的部分多了 `curr` |
-| 4 | `curr = nxt` | 往下一個走 |
-
-- **最直覺的做法**：把值全部倒進 Python list，再倒著建一條新的 linked list。好懂，但要 O(n) 額外空間，而且建了新節點；如果面試官要求原地反轉就不行。
-- **遞迴的想法**：先把 `head` 後面那段反轉好，這時 `head.next` 變成那段的尾巴，再讓它指回 `head`（`head.next.next = head`），最後把 `head.next` 設成 `None`。
-
-### 4. 程式
+### 解法
 
 **最直覺：倒進 list 再重建**
 
@@ -942,8 +871,6 @@ def reverse_list_copy(head):
         new_head = ListNode(v, new_head)
     return new_head
 ```
-
-每次把新節點放在最前面，照 1、2、3 的順序放，最後就是 3 → 2 → 1。
 
 **解法一：迴圈，原地把箭頭轉向**（面試的主解）
 
@@ -971,20 +898,6 @@ def reverse_list_recursive(head):
     return new_head
 ```
 
-呼叫樹（參數是呼叫當下的樣子，回傳值是最後的樣子）。每一層回傳的都是同一個節點 3，也就是新的頭：
-
-<!-- gen: calls(reverse_list_recursive(build_list([1, 2, 3]))) -->
-
-```text
-reverse_list_recursive(1 → 2 → 3) → 3 → 2 → 1
-└── reverse_list_recursive(2 → 3) → 3 → 2 → 1
-    └── reverse_list_recursive(3) → 3 → 2 → 1
-
-共呼叫 3 次
-```
-
-<!-- /gen -->
-
 ```python
 print(reverse_list_copy(build_list([1, 2, 3])))
 print(reverse_list_iterative(build_list([1, 2, 3])))
@@ -1001,7 +914,63 @@ None 7
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要回傳的是**新的頭**（原本的尾巴），不是原本的 `head`。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 單向還是雙向？ | 雙向的每個節點還有 `prev` 要改 | 單向 |
+| 可以直接改原本的節點，還是要建一條新的？ | 決定能不能原地反轉 | 可以原地改 |
+| 空的 list 怎麼表示？ | `head` 是 `None` 時不能去拿 `.next` | `None`，回傳 `None` |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+每一步固定四個動作，**順序不能換**：
+
+| 順序 | 程式 | 白話 |
+|---|---|---|
+| 1 | `nxt = curr.next` | 先記住下一個，不然箭頭一改就找不到後面了 |
+| 2 | `curr.next = prev` | 箭頭轉向，指回前一個 |
+| 3 | `prev = curr` | 「已反轉好」的部分多了 `curr` |
+| 4 | `curr = nxt` | 往下一個走 |
+
+- **最直覺的做法**：把值全部倒進 Python list，再倒著建一條新的 linked list。好懂，但要 O(n) 額外空間，而且建了新節點；如果面試官要求原地反轉就不行。
+- **遞迴的想法**：先把 `head` 後面那段反轉好，這時 `head.next` 變成那段的尾巴，再讓它指回 `head`（`head.next.next = head`），最後把 `head.next` 設成 `None`。
+
+**最直覺：倒進 list 再重建**
+
+每次把新節點放在最前面，照 1、2、3 的順序放，最後就是 3 → 2 → 1。
+
+**解法二：遞迴**
+
+呼叫樹（參數是呼叫當下的樣子，回傳值是最後的樣子）。每一層回傳的都是同一個節點 3，也就是新的頭：
+
+<!-- gen: calls(reverse_list_recursive(build_list([1, 2, 3]))) -->
+
+```text
+reverse_list_recursive(1 → 2 → 3) → 3 → 2 → 1
+└── reverse_list_recursive(2 → 3) → 3 → 2 → 1
+    └── reverse_list_recursive(3) → 3 → 2 → 1
+
+共呼叫 3 次
+```
+
+<!-- /gen -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1011,12 +980,12 @@ None 7
 
 **一句話怎麼講**：「每個節點只處理一次，時間 O(n)；迴圈版只用三個指標，空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：沒先存下一個就改箭頭**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：沒先存下一個就改箭頭**
 
 ```python
 def reverse_lost_next(head):
@@ -1039,12 +1008,7 @@ print(reverse_lost_next(build_list([1, 2, 3])))
 
 `curr.next = prev` 之後，`curr.next` 已經是 `None`，後面的 2、3 找不回來，迴圈只跑一圈。
 
-</details>
-
 **錯誤 2：回傳 `curr` 而不是 `prev`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def reverse_return_curr(head):
@@ -1068,12 +1032,7 @@ None
 
 迴圈結束的條件就是 `curr` 變成 `None`，所以它一定是 `None`。
 
-</details>
-
 **錯誤 3：遞迴版忘了 `head.next = None`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def reverse_keep_old_next(head):
@@ -1100,12 +1059,10 @@ print()
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：list 很長時遞迴版會怎樣？**
-
-<details>
-<summary>答案</summary>
 
 遞迴深度是 n，超過 Python 的遞迴深度上限（預設 1000）就會報錯：
 
@@ -1136,12 +1093,7 @@ print(new_head.val, new_head.next.val)
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：雙向 linked list 怎麼反轉？**
-
-<details>
-<summary>答案</summary>
 
 雙向的節點多了 `prev`。每個節點把自己的 `prev` 和 `next` 對調就好；對調之後，原本的下一個變成在 `prev` 裡，所以往前走要用 `curr.prev`。
 
@@ -1187,7 +1139,7 @@ while node:
 
 > 練習：[`practice/ch09_05_merge_two_lists.py`](practice/ch09_05_merge_two_lists.py) · 自我檢查：`python3 scripts/check.py ch09_05`
 
-### 1. 題目
+### 題目
 
 `l1` 和 `l2` 都已經由小到大排好，把它們合併成一條一樣由小到大的 linked list，回傳頭節點。（LeetCode 21）
 
@@ -1199,34 +1151,7 @@ while node:
 
 陣列的版本是 [6.5 合併兩個已排序的陣列](06-arrays.md#65-合併兩個已排序的陣列常考)，想法一樣。
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 要回傳的是合併後的**頭節點**；dummy 只是幫忙用的，不能把它一起回傳。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以直接把原本的節點接起來，還是要建新的節點？ | 接原本的節點不用新的空間；建新的要 O(m + n) | 接原本的節點 |
-| 其中一條或兩條是空的？ | 迴圈一開始就結束，要靠最後「接上剩下的」處理 | 可能 |
-| 兩邊有一樣的值時先放哪個？ | 不影響答案；`<=` 會先放 `l1` 的 | 可以有重複 |
-
-</details>
-
-### 3. 規律與做法
-
-- 跟陣列版一樣是雙指標：`l1`、`l2` 分別指著兩邊還沒接的第一個節點，每次把比較小的那個**接到** `tail` 後面，那一邊往前一格，`tail` 也往前一格。
-- 結果的頭還不知道是誰，所以先放一個 dummy，`tail` 從 dummy 開始，最後回傳 `dummy.next`。
-- 一邊接完時，另一邊剩下的**整段**本來就連在一起，而且都比較大，`tail.next = l1 or l2` 接一次就好，不用像陣列一樣一個一個搬。`l1 or l2` 的意思是：`l1` 是 `None` 就拿 `l2`，否則拿 `l1`。
-- **遞迴的想法**：兩個頭比較小的那個一定是答案的頭，它的 `next` 接上「剩下的部分合併的結果」。
-
-### 4. 程式
+### 解法
 
 **最直覺：倒進 list 排序再重建**
 
@@ -1234,8 +1159,6 @@ while node:
 def merge_two_lists_copy(l1, l2):
     return build_list(sorted(to_list(l1) + to_list(l2)))
 ```
-
-用的是 9.1 的 `to_list` 和 `build_list`。好寫，但沒有用到「已經排好」這個條件，而且建了新的節點。
 
 **解法一：dummy + tail**（面試的主解）
 
@@ -1270,21 +1193,6 @@ def merge_two_lists_recursive(l1, l2):
     return l2
 ```
 
-呼叫樹（參數是呼叫當下的樣子，回傳值是最後的樣子）。每一層回傳這一層比較小的那個頭，接上下一層合併好的結果：
-
-<!-- gen: calls(merge_two_lists_recursive(build_list([1, 3]), build_list([2, 4]))) -->
-
-```text
-merge_two_lists_recursive(1 → 3, 2 → 4) → 1 → 2 → 3 → 4
-└── merge_two_lists_recursive(3, 2 → 4) → 2 → 3 → 4
-    └── merge_two_lists_recursive(3, 4) → 3 → 4
-        └── merge_two_lists_recursive(None, 4) → 4
-
-共呼叫 4 次
-```
-
-<!-- /gen -->
-
 ```python
 print(merge_two_lists_copy(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
 print(merge_two_lists(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
@@ -1301,7 +1209,57 @@ print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要回傳的是合併後的**頭節點**；dummy 只是幫忙用的，不能把它一起回傳。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 可以直接把原本的節點接起來，還是要建新的節點？ | 接原本的節點不用新的空間；建新的要 O(m + n) | 接原本的節點 |
+| 其中一條或兩條是空的？ | 迴圈一開始就結束，要靠最後「接上剩下的」處理 | 可能 |
+| 兩邊有一樣的值時先放哪個？ | 不影響答案；`<=` 會先放 `l1` 的 | 可以有重複 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 跟陣列版一樣是雙指標：`l1`、`l2` 分別指著兩邊還沒接的第一個節點，每次把比較小的那個**接到** `tail` 後面，那一邊往前一格，`tail` 也往前一格。
+- 結果的頭還不知道是誰，所以先放一個 dummy，`tail` 從 dummy 開始，最後回傳 `dummy.next`。
+- 一邊接完時，另一邊剩下的**整段**本來就連在一起，而且都比較大，`tail.next = l1 or l2` 接一次就好，不用像陣列一樣一個一個搬。`l1 or l2` 的意思是：`l1` 是 `None` 就拿 `l2`，否則拿 `l1`。
+- **遞迴的想法**：兩個頭比較小的那個一定是答案的頭，它的 `next` 接上「剩下的部分合併的結果」。
+
+**最直覺：倒進 list 排序再重建**
+
+用的是 9.1 的 `to_list` 和 `build_list`。好寫，但沒有用到「已經排好」這個條件，而且建了新的節點。
+
+**解法二：遞迴**
+
+呼叫樹（參數是呼叫當下的樣子，回傳值是最後的樣子）。每一層回傳這一層比較小的那個頭，接上下一層合併好的結果：
+
+<!-- gen: calls(merge_two_lists_recursive(build_list([1, 3]), build_list([2, 4]))) -->
+
+```text
+merge_two_lists_recursive(1 → 3, 2 → 4) → 1 → 2 → 3 → 4
+└── merge_two_lists_recursive(3, 2 → 4) → 2 → 3 → 4
+    └── merge_two_lists_recursive(3, 4) → 3 → 4
+        └── merge_two_lists_recursive(None, 4) → 4
+
+共呼叫 4 次
+```
+
+<!-- /gen -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1311,12 +1269,12 @@ print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 
 **一句話怎麼講**：「每個節點只接一次，時間 O(m + n)；直接改原本節點的 `next`，不用新的空間，O(1)。這是 linked list 比陣列版好的地方：剩下的一整段一次就接上了。」
 
-### 6. 常見錯誤
-
-**錯誤 1：忘了接剩下的**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：忘了接剩下的**
 
 ```python
 def merge_forget_rest(l1, l2):
@@ -1343,12 +1301,7 @@ print(merge_forget_rest(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
 
 `l1` 接完時 `l2` 還剩 6 → 8，沒接上就不見了。
 
-</details>
-
 **錯誤 2：回傳 `dummy` 而不是 `dummy.next`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def merge_return_dummy(l1, l2):
@@ -1376,12 +1329,7 @@ print(merge_return_dummy(build_list([1, 3]), build_list([2, 4])))
 
 dummy 自己的值 0 跑進答案裡了。
 
-</details>
-
 **錯誤 3：忘了 `tail = tail.next`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def merge_forget_tail(l1, l2):
@@ -1410,12 +1358,10 @@ print(merge_forget_tail(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：合併 k 條排好的 linked list？**（LeetCode 23）
-
-<details>
-<summary>答案</summary>
 
 最簡單：拿 `merge_two_lists` 一條一條合併進來。總共 N 個節點時，最壞是 O(kN)。
 
@@ -1463,12 +1409,7 @@ print(merge_k_lists_heap([build_list([1, 4, 5]), build_list([1, 3, 4]), build_li
 
 tuple 裡放 `i`，是為了值一樣時改比 `i`，不會去比兩個 `ListNode`（它們沒有定義大小）。
 
-</details>
-
 **追問 2：跟陣列版（6.5）差在哪？**
-
-<details>
-<summary>答案</summary>
 
 想法一樣是雙指標，每次拿比較小的。差別是 linked list 把**原本的節點**接起來，不用新的空間，剩下的一整段也只要接一次；陣列版要建一個新的 list，剩下的要一個一個複製過去。
 
@@ -1482,7 +1423,7 @@ tuple 裡放 `i`，是為了值一樣時改比 `i`，不會去比兩個 `ListNod
 
 > 練習：[`practice/ch09_06_middle_node.py`](practice/ch09_06_middle_node.py) · 自我檢查：`python3 scripts/check.py ch09_06`
 
-### 1. 題目
+### 題目
 
 給一條 linked list 的頭節點 `head`，回傳**中間的節點**；節點有偶數個時，回傳中間偏右的那一個。（LeetCode 876）
 
@@ -1493,50 +1434,7 @@ tuple 裡放 `i`，是為了值一樣時改比 `i`，不會去比兩個 `ListNod
 | `7` | 節點 7 |
 | `None` | `None` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 回傳的是**節點**，不是值；`print` 出來會是從中間開始的整條 list（`3 → 4 → 5`）。
-- 偶數個時題目要偏右的那個；起點差一格，答案就會變成偏左（見錯誤 2）。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 偶數個時要偏左還是偏右？ | 兩種寫法只差一點點 | 偏右（LeetCode 876） |
-| 空的 list 回傳什麼？ | `None` 進來不能拿 `.next` | `None` |
-| 可以先數長度（走兩次）嗎？ | 只能走一次的話就要用快慢指標 | 可以，但主解只走一次 |
-
-</details>
-
-### 3. 規律與做法
-
-- **最直覺**：先走一次數出 n，再從頭走 `n // 2` 步。n = 5 走 2 步到節點 3；n = 4 也走 2 步到節點 3（偏右）。要走兩次。
-- **快慢指標**：`slow` 一次走一步、`fast` 一次走兩步，`fast` 走過的距離永遠是 `slow` 的兩倍。`fast` 走到底時，`slow` 剛好走了一半。
-- 迴圈條件 `while fast and fast.next`：`fast` 要能再走兩步，`fast` 和 `fast.next` 都不能是 `None`。奇數個時 `fast` 停在最後一個節點上，偶數個時 `fast` 走過頭變成 `None`：
-
-```python
-for values in ([1, 2, 3, 4, 5], [1, 2, 3, 4]):
-    slow = fast = build_list(values)
-    while fast and fast.next:
-        slow = slow.next
-        fast = fast.next.next
-    print(values, "slow 停在", slow.val, "fast 停在", fast.val if fast else None)
-```
-
-<!-- output -->
-```text
-[1, 2, 3, 4, 5] slow 停在 3 fast 停在 5
-[1, 2, 3, 4] slow 停在 3 fast 停在 None
-```
-<!-- /output -->
-
-### 4. 程式
+### 解法
 
 **最直覺：先數長度**
 
@@ -1552,8 +1450,6 @@ def middle_node_count(head):
         node = node.next
     return node
 ```
-
-數完之後 `node` 已經走到 `None`，第二次走之前要記得 `node = head` 從頭開始。
 
 **解法：快慢指標**（面試的主解）
 
@@ -1584,7 +1480,56 @@ print(middle_node(build_list([7])).val, middle_node(None))
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 回傳的是**節點**，不是值；`print` 出來會是從中間開始的整條 list（`3 → 4 → 5`）。
+- 偶數個時題目要偏右的那個；起點差一格，答案就會變成偏左（見錯誤 2）。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 偶數個時要偏左還是偏右？ | 兩種寫法只差一點點 | 偏右（LeetCode 876） |
+| 空的 list 回傳什麼？ | `None` 進來不能拿 `.next` | `None` |
+| 可以先數長度（走兩次）嗎？ | 只能走一次的話就要用快慢指標 | 可以，但主解只走一次 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **最直覺**：先走一次數出 n，再從頭走 `n // 2` 步。n = 5 走 2 步到節點 3；n = 4 也走 2 步到節點 3（偏右）。要走兩次。
+- **快慢指標**：`slow` 一次走一步、`fast` 一次走兩步，`fast` 走過的距離永遠是 `slow` 的兩倍。`fast` 走到底時，`slow` 剛好走了一半。
+- 迴圈條件 `while fast and fast.next`：`fast` 要能再走兩步，`fast` 和 `fast.next` 都不能是 `None`。奇數個時 `fast` 停在最後一個節點上，偶數個時 `fast` 走過頭變成 `None`：
+
+```python
+for values in ([1, 2, 3, 4, 5], [1, 2, 3, 4]):
+    slow = fast = build_list(values)
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    print(values, "slow 停在", slow.val, "fast 停在", fast.val if fast else None)
+```
+
+<!-- output -->
+```text
+[1, 2, 3, 4, 5] slow 停在 3 fast 停在 5
+[1, 2, 3, 4] slow 停在 3 fast 停在 None
+```
+<!-- /output -->
+
+**最直覺：先數長度**
+
+數完之後 `node` 已經走到 `None`，第二次走之前要記得 `node = head` 從頭開始。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1593,12 +1538,12 @@ print(middle_node(build_list([7])).val, middle_node(None))
 
 **一句話怎麼講**：「`fast` 走到底就停，總共走 n 步左右，時間 O(n)；只用兩個指標，空間 O(1)。先數長度也是 O(n)，只是要多走半次。」
 
-### 6. 常見錯誤
-
-**錯誤 1：只檢查 `fast.next`**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：只檢查 `fast.next`**
 
 <!-- verify: error AttributeError -->
 
@@ -1623,12 +1568,7 @@ AttributeError: 'NoneType' object has no attribute 'next'
 
 奇數個剛好沒事；偶數個時 `fast` 走過頭變成 `None`，下一圈檢查 `fast.next` 就出錯。空的 list 也是一進迴圈就出錯。
 
-</details>
-
 **錯誤 2：`fast` 從 `head.next` 開始**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def middle_fast_ahead(head):
@@ -1653,12 +1593,10 @@ print(middle_fast_ahead(build_list([1, 2, 3, 4])).val)
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：偶數個時要中間偏左的？**
-
-<details>
-<summary>答案</summary>
 
 讓 `fast` 少走一步就停：條件改成 `fast.next and fast.next.next`，前面再加 `fast` 擋掉空的 list。
 
@@ -1685,12 +1623,7 @@ print(middle_node_left(build_list([1, 2])).val, middle_node_left(None))
 
 錯誤 2 的 `fast = head.next` 也會得到偏左的那個，但要另外擋 `head` 是 `None` 的情況。
 
-</details>
-
 **追問 2：判斷 linked list 是不是回文？**（LeetCode 234）
-
-<details>
-<summary>答案</summary>
 
 最直覺是倒進 Python list，再比 `vals == vals[::-1]`，空間 O(n)。只用 O(1) 空間的做法分三步：快慢指標找中間 → 把後半段反轉（9.4 的三個指標）→ 前半段和後半段一個一個比。
 
@@ -1739,7 +1672,7 @@ for values in ([1, 2, 2, 1], [1, 2, 3, 2, 1], [1, 2], []):
 
 > 練習：[`practice/ch09_07_linked_list_cycle.py`](practice/ch09_07_linked_list_cycle.py) · 自我檢查：`python3 scripts/check.py ch09_07`
 
-### 1. 題目
+### 題目
 
 給一條 linked list 的頭節點 `head`。最後一個節點的 `next` 可能不是 `None`，而是接回前面的某個節點，形成一個環。有環回傳 `True`，沒有回傳 `False`。（LeetCode 141）
 
@@ -1768,35 +1701,7 @@ print()
 ```
 <!-- /output -->
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 環不一定接回頭，可能接回中間任何一個節點，也可能是最後一個節點自己接自己。
-- 要比的是**是不是同一個節點**，不是值一不一樣；值重複不代表有環。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以用額外的空間嗎？ | 可以的話用 set 最直覺；不行就要快慢指標 | 可以，但主解只用 O(1) |
-| 可以改節點嗎（例如做記號）？ | 做記號會破壞原本的資料 | 不行 |
-| 空的 list、只有一個節點？ | `None` 不能拿 `.next`；一個節點也可能自己接自己 | 都可能 |
-
-</details>
-
-### 3. 規律與做法
-
-- 沒有環的話，一直走一定會走到 `None`；有環的話會在環裡一直繞，`while node:` 永遠不會停。所以不能「走到底再說」。
-- **最直覺**：走的時候把每個**節點**放進 set，走到一個已經在 set 裡的節點，就是繞回來了。`ListNode` 沒有定義 `__eq__`，set 比的是「是不是同一個節點物件」，剛好是我們要的。
-- **快慢指標**：`slow` 一次一步、`fast` 一次兩步。沒有環時 `fast` 會先走到 `None`；有環時兩個最後都會在環裡繞，`fast` 每走一次就比 `slow` 多靠近一格，一定會追上。
-- 比的是同一個節點，所以用 `slow is fast`。
-
-### 4. 程式
+### 解法
 
 **最直覺：set 記住走過的節點**
 
@@ -1844,9 +1749,41 @@ False False
 ```
 <!-- /output -->
 
+<details>
+<summary>容易看錯的地方</summary>
+
+- 環不一定接回頭，可能接回中間任何一個節點，也可能是最後一個節點自己接自己。
+- 要比的是**是不是同一個節點**，不是值一不一樣；值重複不代表有環。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 可以用額外的空間嗎？ | 可以的話用 set 最直覺；不行就要快慢指標 | 可以，但主解只用 O(1) |
+| 可以改節點嗎（例如做記號）？ | 做記號會破壞原本的資料 | 不行 |
+| 空的 list、只有一個節點？ | `None` 不能拿 `.next`；一個節點也可能自己接自己 | 都可能 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 沒有環的話，一直走一定會走到 `None`；有環的話會在環裡一直繞，`while node:` 永遠不會停。所以不能「走到底再說」。
+- **最直覺**：走的時候把每個**節點**放進 set，走到一個已經在 set 裡的節點，就是繞回來了。`ListNode` 沒有定義 `__eq__`，set 比的是「是不是同一個節點物件」，剛好是我們要的。
+- **快慢指標**：`slow` 一次一步、`fast` 一次兩步。沒有環時 `fast` 會先走到 `None`；有環時兩個最後都會在環裡繞，`fast` 每走一次就比 `slow` 多靠近一格，一定會追上。
+- 比的是同一個節點，所以用 `slow is fast`。
+
+**解法：快慢指標**（面試的主解）
+
 前兩個有環（`-4` 接回 2、一個節點自己接自己），後三個沒有。`1 → 2 → 1` 的值有重複，但沒有環。
 
-### 5. 複雜度
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1855,12 +1792,12 @@ False False
 
 **一句話怎麼講**：「沒有環時 `fast` 走 n/2 次就到底；有環時兩個都進環以後，`fast` 每一步追近一格，最多再走一圈就追上，所以時間 O(n)；只用兩個指標，空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：set 存的是值**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：set 存的是值**
 
 ```python
 def has_cycle_by_value(head):
@@ -1884,12 +1821,7 @@ True
 
 沒有環，但值 1 出現了兩次，就被當成繞回來了。
 
-</details>
-
 **錯誤 2：先比再走**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def has_cycle_compare_first(head):
@@ -1914,12 +1846,10 @@ True
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：找出環從哪個節點開始？**（LeetCode 142）
-
-<details>
-<summary>答案</summary>
 
 相遇之後，讓一個指標回到 `head`，兩個都改成一次走一步，再次相遇的地方就是環的起點：
 
@@ -1950,12 +1880,7 @@ print(cycle_start(cyc).val, cycle_start(build_list([1, 2, 3])))
 
 為什麼：設頭到環起點的距離是 a、環起點到相遇點是 b、環的長度是 c。相遇時 `slow` 走了 a + b，`fast` 走了 2(a + b)，`fast` 多走的 a + b 剛好是整數圈 k × c，所以 a = k × c − b：從相遇點再走 a 步，就會回到環的起點，跟從頭走 a 步的指標碰在一起。面試講到「相遇後一個回頭、一起一步一步走」通常就夠了。
 
-</details>
-
 **追問 2：`fast` 一次走兩步，會不會剛好跳過 `slow`？**
-
-<details>
-<summary>答案</summary>
 
 不會。兩個都在環裡之後，看 `fast` 落後 `slow` 幾格：每走一次，`slow` 前進一格、`fast` 前進兩格，落後的格數少 1，例如 3、2、1、0，一格一格減，不會從 1 直接跳過 0。
 
@@ -1969,7 +1894,7 @@ print(cycle_start(cyc).val, cycle_start(build_list([1, 2, 3])))
 
 > 練習：[`practice/ch09_08_remove_nth_from_end.py`](practice/ch09_08_remove_nth_from_end.py) · 自我檢查：`python3 scripts/check.py ch09_08`
 
-### 1. 題目
+### 題目
 
 給一條 linked list 的頭節點 `head` 和 `n`，刪掉**倒數**第 n 個節點，回傳頭節點。`n` 一定介於 1 和節點數之間。（LeetCode 19）
 
@@ -1979,51 +1904,7 @@ print(cycle_start(cyc).val, cycle_start(build_list([1, 2, 3])))
 | `1 → 2 → 3 → 4 → 5`，`n = 5` | `2 → 3 → 4 → 5`（刪的是頭） |
 | `1`，`n = 1` | `None` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 倒數第 1 個是最後一個節點。
-- `n` 等於節點數時，要刪的是頭。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| `n` 會比節點數大嗎？ | 大的話沒東西可以刪，要決定怎麼處理（見追問 2） | 不會 |
-| 只能走一次 list 嗎？ | 只能走一次就要用快慢指標 | 主解只走一次 |
-| 刪的是頭怎麼辦？ | 頭沒有前一個節點 | 用 dummy |
-
-</details>
-
-### 3. 規律與做法
-
-- 要刪一個節點，得站在它的**前一個**（跟 9.2 一樣）；頭也可能被刪，所以接一個 dummy。
-- **最直覺**：先走一次數出長度 L。倒數第 n 個就是正數第 L − n + 1 個，從 dummy 走 L − n 步，剛好停在它的前一個。
-- **快慢指標**：`fast` 先從 dummy 走 n 步，`slow` 留在 dummy，兩個之間就差了 n 步；之後一起走，`fast` 走到最後一個節點時，`slow` 剛好停在倒數第 n 個的前一個：
-
-```python
-dummy = ListNode(0, build_list([1, 2, 3, 4, 5]))
-slow = fast = dummy
-for _ in range(2):
-    fast = fast.next
-while fast.next:
-    slow = slow.next
-    fast = fast.next
-print("fast 停在", fast.val, "slow 停在", slow.val, "要刪的是", slow.next.val)
-```
-
-<!-- output -->
-```text
-fast 停在 5 slow 停在 3 要刪的是 4
-```
-<!-- /output -->
-
-### 4. 程式
+### 解法
 
 **最直覺：先數長度**
 
@@ -2073,7 +1954,53 @@ None
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 倒數第 1 個是最後一個節點。
+- `n` 等於節點數時，要刪的是頭。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| `n` 會比節點數大嗎？ | 大的話沒東西可以刪，要決定怎麼處理（見追問 2） | 不會 |
+| 只能走一次 list 嗎？ | 只能走一次就要用快慢指標 | 主解只走一次 |
+| 刪的是頭怎麼辦？ | 頭沒有前一個節點 | 用 dummy |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 要刪一個節點，得站在它的**前一個**（跟 9.2 一樣）；頭也可能被刪，所以接一個 dummy。
+- **最直覺**：先走一次數出長度 L。倒數第 n 個就是正數第 L − n + 1 個，從 dummy 走 L − n 步，剛好停在它的前一個。
+- **快慢指標**：`fast` 先從 dummy 走 n 步，`slow` 留在 dummy，兩個之間就差了 n 步；之後一起走，`fast` 走到最後一個節點時，`slow` 剛好停在倒數第 n 個的前一個：
+
+```python
+dummy = ListNode(0, build_list([1, 2, 3, 4, 5]))
+slow = fast = dummy
+for _ in range(2):
+    fast = fast.next
+while fast.next:
+    slow = slow.next
+    fast = fast.next
+print("fast 停在", fast.val, "slow 停在", slow.val, "要刪的是", slow.next.val)
+```
+
+<!-- output -->
+```text
+fast 停在 5 slow 停在 3 要刪的是 4
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -2082,12 +2009,12 @@ None
 
 **一句話怎麼講**：「`fast` 從頭走到尾一次，時間 O(L)；只用兩個指標和一個 dummy，空間 O(1)。先數長度也是 O(L)，只是要走兩次。」
 
-### 6. 常見錯誤
-
-**錯誤 1：沒有 dummy，刪頭時出錯**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：沒有 dummy，刪頭時出錯**
 
 <!-- verify: error AttributeError -->
 
@@ -2115,12 +2042,7 @@ AttributeError: 'NoneType' object has no attribute 'next'
 
 `n = 2` 是對的；`n = 5` 時 `fast` 先走 5 步就走出 list 變成 `None`，`fast.next` 出錯。就算不出錯，`slow` 從頭開始，也停不到頭的「前一個」，頭刪不掉。
 
-</details>
-
 **錯誤 2：`while fast:` 多走一步**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def remove_nth_off_by_one(head, n):
@@ -2147,12 +2069,10 @@ print(remove_nth_off_by_one(build_list([1, 2, 3, 4, 5]), 2))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：只要找到倒數第 n 個節點，不刪？**
-
-<details>
-<summary>答案</summary>
 
 不用刪就不需要停在前一個，也不需要 dummy：`fast` 從 `head` 先走 n 步，再一起走到 `fast` 是 `None`，`slow` 就停在倒數第 n 個上。
 
@@ -2179,12 +2099,7 @@ print(nth_from_end(build_list([1, 2, 3, 4, 5]), 5).val)
 
 這裡的 `while fast:` 是對的，因為要停在那個節點**上面**；錯誤 2 錯在要刪除時應該停在前一個。
 
-</details>
-
 **追問 2：`n` 可能比節點數大？**
-
-<details>
-<summary>答案</summary>
 
 先問要怎麼處理，通常是什麼都不刪、原樣回傳。在 `fast` 先走的時候檢查，走不到 n 步就代表 n 太大：
 

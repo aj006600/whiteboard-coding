@@ -18,7 +18,7 @@
 
 > 練習：[`practice/ch10_01_stack_queue.py`](practice/ch10_01_stack_queue.py) · 自我檢查：`python3 scripts/check.py ch10_01`
 
-### 1. 題目
+### 題目
 
 實作兩個 class。從空的 stack 或 queue 拿東西（`pop`、`dequeue`、`peek`）時 raise `IndexError`。
 
@@ -29,57 +29,7 @@
 
 依序放進 1、2、3 之後：stack 的 `pop()` 拿到 3，queue 的 `dequeue()` 拿到 1。`peek()` 只看不拿。
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- `peek` 只看不拿，看完 `size` 不變。
-- Python list 的 `pop()` 是從**尾巴**拿：當 stack 剛好，當 queue 就拿錯一端了（錯誤 1）。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 空的時候 `pop`、`peek` 要怎樣？ | 回傳 `None` 的話，和「放進去的就是 `None`」分不清 | raise `IndexError`，跟 list 的 `pop()` 一樣 |
-| 可以直接用 list、deque 嗎？ | 有的面試官要你用 linked list 自己做（追問 2） | 可以 |
-| 有容量上限嗎？ | 有的話 push 前要檢查滿了沒 | 沒有 |
-
-</details>
-
-### 3. 規律與做法
-
-- **stack** 只在一端放和拿。list 的尾巴放、拿都是 O(1)（`append`、`pop()`），所以把**尾巴當成最上面**。
-- **queue** 一端放、另一端拿。用 list 的話，`append` 放到尾巴沒問題，但從頭拿的 `pop(0)` 要把後面所有元素往前搬一格，是 O(n)。`collections.deque` 兩端放、拿都是 O(1)：`append` 放到尾巴、`popleft()` 從頭拿。
-- 包成 class 的好處是只開放該有的操作，用的人沒辦法從中間插隊；空的時候先檢查，raise 一個看得懂的 `IndexError`。
-
-| 操作 | list | deque |
-|---|---|---|
-| 尾巴放 `append` | O(1) | O(1) |
-| 尾巴拿 `pop()` | O(1) | O(1) |
-| 從頭拿 | `pop(0)`：O(n) | `popleft()`：O(1) |
-| 拿中間的 `[i]` | O(1) | O(n)（兩端是 O(1)） |
-
-```python
-from collections import deque
-
-nums = [1, 2, 3]
-print(nums.pop(), nums)
-d = deque([1, 2, 3])
-print(d.popleft(), d)
-```
-
-<!-- output -->
-```text
-3 [1, 2]
-1 deque([2, 3])
-```
-<!-- /output -->
-
-### 4. 程式
+### 解法
 
 **Stack：用 list**
 
@@ -137,8 +87,6 @@ class Queue:
         return len(self.items)
 ```
 
-`is_empty` 寫 `not self.items`：空的 list 和空的 deque 都是 False，`not` 之後是 True。
-
 ```python
 s = Stack()
 for x in (1, 2, 3):
@@ -157,8 +105,6 @@ print(q.dequeue(), q.peek(), q.size(), q.is_empty())
 ```
 <!-- /output -->
 
-空的時候拿東西，會得到自己寫的錯誤訊息：
-
 <!-- verify: error IndexError -->
 
 ```python
@@ -174,7 +120,65 @@ IndexError: pop from empty stack
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- `peek` 只看不拿，看完 `size` 不變。
+- Python list 的 `pop()` 是從**尾巴**拿：當 stack 剛好，當 queue 就拿錯一端了（錯誤 1）。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 空的時候 `pop`、`peek` 要怎樣？ | 回傳 `None` 的話，和「放進去的就是 `None`」分不清 | raise `IndexError`，跟 list 的 `pop()` 一樣 |
+| 可以直接用 list、deque 嗎？ | 有的面試官要你用 linked list 自己做（追問 2） | 可以 |
+| 有容量上限嗎？ | 有的話 push 前要檢查滿了沒 | 沒有 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **stack** 只在一端放和拿。list 的尾巴放、拿都是 O(1)（`append`、`pop()`），所以把**尾巴當成最上面**。
+- **queue** 一端放、另一端拿。用 list 的話，`append` 放到尾巴沒問題，但從頭拿的 `pop(0)` 要把後面所有元素往前搬一格，是 O(n)。`collections.deque` 兩端放、拿都是 O(1)：`append` 放到尾巴、`popleft()` 從頭拿。
+- 包成 class 的好處是只開放該有的操作，用的人沒辦法從中間插隊；空的時候先檢查，raise 一個看得懂的 `IndexError`。
+
+| 操作 | list | deque |
+|---|---|---|
+| 尾巴放 `append` | O(1) | O(1) |
+| 尾巴拿 `pop()` | O(1) | O(1) |
+| 從頭拿 | `pop(0)`：O(n) | `popleft()`：O(1) |
+| 拿中間的 `[i]` | O(1) | O(n)（兩端是 O(1)） |
+
+```python
+from collections import deque
+
+nums = [1, 2, 3]
+print(nums.pop(), nums)
+d = deque([1, 2, 3])
+print(d.popleft(), d)
+```
+
+<!-- output -->
+```text
+3 [1, 2]
+1 deque([2, 3])
+```
+<!-- /output -->
+
+**Queue：用 deque**
+
+`is_empty` 寫 `not self.items`：空的 list 和空的 deque 都是 False，`not` 之後是 True。
+
+空的時候拿東西，會得到自己寫的錯誤訊息：
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 操作 | `Stack`（list） | `Queue`（deque） |
 |---|---|---|
@@ -187,12 +191,12 @@ IndexError: pop from empty stack
 
 > 細節：list 的 `append` 偶爾要搬到更大的一塊記憶體，嚴格說是「攤銷 O(1)」，意思見 [10.4](#104-用兩個-stack-做-queue常考)。面試時說 O(1) 就可以。
 
-### 6. 常見錯誤
-
-**錯誤 1：queue 用 list 的 `pop()` 拿**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：queue 用 list 的 `pop()` 拿**
 
 ```python
 class QueueFromTail:
@@ -219,12 +223,7 @@ print(q.dequeue(), q.dequeue(), q.dequeue())
 
 放和拿都在尾巴，變成 stack 了，拿出來的順序是反的。要從頭拿：list 的 `pop(0)`（O(n)），或 deque 的 `popleft()`（O(1)）。
 
-</details>
-
 **錯誤 2：`peek` 寫成 `pop`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 class StackPeekPops:
@@ -254,12 +253,7 @@ print(s.peek(), s.peek(), s.size())
 
 每看一次就少一個，看兩次 stack 就空了。`peek` 要用 `self.items[-1]`，只看不拿。
 
-</details>
-
 **錯誤 3：拿 deque 跟 `[]` 比**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 from collections import deque
@@ -285,12 +279,10 @@ deque 和 list 是不同的型別，`==` 永遠是 False，空的 queue 被說�
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：Python 已經有 list 和 deque，為什麼還要自己包一個 class？**
-
-<details>
-<summary>答案</summary>
 
 面試想看的是你懂不懂後進先出、先進先出，以及空的時候怎麼處理。實務上直接用 list、deque 也完全可以；包成 class 的好處是：
 
@@ -298,12 +290,7 @@ deque 和 list 是不同的型別，`==` 永遠是 False，空的 queue 被說�
 - 空的時候錯誤訊息清楚（`pop from empty stack`），不是一個看不出原因的 `list index out of range`。
 - 之後要換底層（例如換成 linked list），呼叫它的程式不用改。
 
-</details>
-
 **追問 2：不用 list、deque，用 linked list 做 queue？**
-
-<details>
-<summary>答案</summary>
 
 跟 [9.1](09-linked-list.md#91-建立和走訪-linked-list常考) 的追問一樣多存一個 `tail`：從 `tail` 放、從 `head` 拿，兩端都是 O(1)。
 
@@ -362,7 +349,7 @@ print(q.dequeue(), q.dequeue(), q.head, q.tail)
 
 > 練習：[`practice/ch10_02_valid_parentheses.py`](practice/ch10_02_valid_parentheses.py) · 自我檢查：`python3 scripts/check.py ch10_02`
 
-### 1. 題目
+### 題目
 
 字串 `s` 只包含 `()[]{}` 這六種字元，判斷括號是不是正確配對：每個左括號都要被**同種類**的右括號關起來，而且**後開的要先關**。（LeetCode 20）
 
@@ -375,37 +362,7 @@ print(q.dequeue(), q.dequeue(), q.head, q.tail)
 | `"(]"` | `False` | 種類不對 |
 | `""` | `True` | 空字串 |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- **數量對不代表配對對**：`"([)]"` 每種括號都是一左一右，但順序交錯，是 False。所以不能只數數量。
-- 右括號出現時，要檢查的是**最近一個還沒關的**左括號，不是第一個。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 只有一種括號，還是三種？ | 只有 `()` 時用計數器就夠 | 三種 |
-| 字串裡會有括號以外的字元嗎？ | 有的話要跳過（追問 1） | 只有括號 |
-| 空字串算 True 嗎？ | 邊界 | True |
-
-</details>
-
-### 3. 規律與做法
-
-「後開的先關」就是**後進先出（LIFO）**，正好是 stack 的特性。Python 用 list 當 stack：`append` 放到最上面、`pop()` 拿走最上面。
-
-- 讀到左括號：`append` 進 stack。
-- 讀到右括號：stack 是空的（沒有可以配的）→ False；`pop()` 出來的不是對應的左括號 → False。
-- 全部讀完：stack 要是空的，不然代表有左括號沒關。
-- 用一個 dict `pairs` 記「右括號 → 對應的左括號」，比寫一串 `if` 乾淨。
-
-### 4. 程式
+### 解法
 
 **解法一（直覺，只能處理圓括號）：計數器**
 
@@ -437,9 +394,6 @@ def is_valid_stack(s):
     return not stack
 ```
 
-- `if not stack or stack.pop() != pairs[ch]`：`or` 是短路運算，stack 空的時候前半就成立，**不會執行後面的 `pop()`**，所以不會對空 list `pop`。
-- 最後 `return not stack`：空 list 是 False，`not` 之後是 True。
-
 ```python
 for s in ["()", "()[]{}", "([]{})", "([)]", "(]", "((", "", "]"]:
     print(repr(s), is_valid_stack(s))
@@ -460,7 +414,44 @@ True False False
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- **數量對不代表配對對**：`"([)]"` 每種括號都是一左一右，但順序交錯，是 False。所以不能只數數量。
+- 右括號出現時，要檢查的是**最近一個還沒關的**左括號，不是第一個。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 只有一種括號，還是三種？ | 只有 `()` 時用計數器就夠 | 三種 |
+| 字串裡會有括號以外的字元嗎？ | 有的話要跳過（追問 1） | 只有括號 |
+| 空字串算 True 嗎？ | 邊界 | True |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+「後開的先關」就是**後進先出（LIFO）**，正好是 stack 的特性。Python 用 list 當 stack：`append` 放到最上面、`pop()` 拿走最上面。
+
+- 讀到左括號：`append` 進 stack。
+- 讀到右括號：stack 是空的（沒有可以配的）→ False；`pop()` 出來的不是對應的左括號 → False。
+- 全部讀完：stack 要是空的，不然代表有左括號沒關。
+- 用一個 dict `pairs` 記「右括號 → 對應的左括號」，比寫一串 `if` 乾淨。
+
+**解法二：堆疊**（三種括號都能處理）
+
+- `if not stack or stack.pop() != pairs[ch]`：`or` 是短路運算，stack 空的時候前半就成立，**不會執行後面的 `pop()`**，所以不會對空 list `pop`。
+- 最後 `return not stack`：空 list 是 False，`not` 之後是 True。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -469,12 +460,12 @@ True False False
 
 **一句話怎麼講**：「每個字元只會進出 stack 各一次，時間 O(n)；最壞全部是左括號，stack 要存 n 個，空間 O(n)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：最後忘了檢查 stack 是不是空的**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：最後忘了檢查 stack 是不是空的**
 
 ```python
 def is_valid_no_final_check(s):
@@ -499,12 +490,7 @@ True False
 
 只有左括號時，迴圈裡完全沒有回傳 False 的機會。最後一定要確認全部都關起來了。
 
-</details>
-
 **錯誤 2：沒檢查 stack 是空的就 `pop()`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -533,12 +519,7 @@ IndexError: pop from empty list
 
 字串以右括號開頭時，stack 還是空的。測試一定要有 `")"`、`"]"` 這種邊界。
 
-</details>
-
 **錯誤 3：三種括號各自用計數器**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def is_valid_three_counters(s):
@@ -566,12 +547,10 @@ True False
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：字串裡有其他字元，例如 `"f(a[0]) + {b}"`？**
-
-<details>
-<summary>答案</summary>
 
 只處理括號，其他字元跳過：左括號另外用一個集合判斷，不能再用 `else` 把所有字元都 `append`。
 
@@ -596,12 +575,7 @@ True False
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：只有 `()`，最少要補幾個括號才會配對正確？**（LeetCode 921）
-
-<details>
-<summary>答案</summary>
 
 計數器的延伸：遇到多出來的 `)`（沒有左括號可以配）就記一次「要補一個 `(`」；最後還沒關的 `(` 每個也要補一個 `)`。
 
@@ -627,12 +601,7 @@ print(min_add_to_make_valid("())"), min_add_to_make_valid("((("), min_add_to_mak
 ```
 <!-- /output -->
 
-</details>
-
 **追問 3：可以一直把 `"()"`、`"[]"`、`"{}"` 刪掉，看最後是不是空字串嗎？**
-
-<details>
-<summary>答案</summary>
 
 可以，答案是對的：
 
@@ -663,7 +632,7 @@ True False
 
 > 練習：[`practice/ch10_03_min_stack.py`](practice/ch10_03_min_stack.py) · 自我檢查：`python3 scripts/check.py ch10_03`
 
-### 1. 題目
+### 題目
 
 設計一個 stack，除了 `push(x)`、`pop()`、`top()`，還要有 `get_min()` 回傳目前 stack 裡最小的值，而且 `get_min` 要 O(1)。`pop`、`top`、`get_min` 只會在 stack 不是空的時候呼叫；`pop` 回傳拿掉的值。（LeetCode 155）
 
@@ -675,51 +644,7 @@ True False
 | `pop()` | `3` | `[5]` |
 | `get_min()` | `5` | `[5]` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 難的地方在**最小值被 pop 掉之後**：要馬上知道剩下的裡面最小的是誰。
-- `get_min` 只看不拿。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| `get_min` 一定要 O(1) 嗎？ | 不用的話，`min()` 掃一遍就好 | 要（這題的重點） |
-| 空的時候呼叫怎麼辦？ | 要不要 raise | 題目保證不會 |
-| 會有重複的最小值嗎？ | 只記一個變數、或只在變小時記錄，遇到重複就容易錯 | 會 |
-
-</details>
-
-### 3. 規律與做法
-
-- **最直覺**：`get_min` 用 `min(self.items)`，每次掃整個 stack，O(n)。
-- 只用一個變數記最小值不夠：最小值被 pop 掉之後，不知道第二小的是誰（錯誤 1）。
-- **多一個 stack `mins`**：`mins` 和資料的 stack 一樣高，每一層記的是「從最底下到這一層為止的最小值」。push 時放 `min(x, 目前的最小值)`，pop 時兩個一起 pop，最小值永遠是 `mins[-1]`。
-- 這招靠的是 stack 的特性：下面的元素一定比上面的晚離開，所以「到這一層為止的最小值」在這一層被 pop 之前都不會變。
-
-```python
-s = MinStack()
-for x in (5, 3, 7, 2):
-    s.push(x)
-    print("push", x, "items", s.items, "mins", s.mins)
-```
-
-<!-- output -->
-```text
-push 5 items [5] mins [5]
-push 3 items [5, 3] mins [5, 3]
-push 7 items [5, 3, 7] mins [5, 3, 3]
-push 2 items [5, 3, 7, 2] mins [5, 3, 3, 2]
-```
-<!-- /output -->
-
-### 4. 程式
+### 解法
 
 **最直覺：每次掃一遍**
 
@@ -782,7 +707,53 @@ MinStack 3 7 3 5 5
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 難的地方在**最小值被 pop 掉之後**：要馬上知道剩下的裡面最小的是誰。
+- `get_min` 只看不拿。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| `get_min` 一定要 O(1) 嗎？ | 不用的話，`min()` 掃一遍就好 | 要（這題的重點） |
+| 空的時候呼叫怎麼辦？ | 要不要 raise | 題目保證不會 |
+| 會有重複的最小值嗎？ | 只記一個變數、或只在變小時記錄，遇到重複就容易錯 | 會 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **最直覺**：`get_min` 用 `min(self.items)`，每次掃整個 stack，O(n)。
+- 只用一個變數記最小值不夠：最小值被 pop 掉之後，不知道第二小的是誰（錯誤 1）。
+- **多一個 stack `mins`**：`mins` 和資料的 stack 一樣高，每一層記的是「從最底下到這一層為止的最小值」。push 時放 `min(x, 目前的最小值)`，pop 時兩個一起 pop，最小值永遠是 `mins[-1]`。
+- 這招靠的是 stack 的特性：下面的元素一定比上面的晚離開，所以「到這一層為止的最小值」在這一層被 pop 之前都不會變。
+
+```python
+s = MinStack()
+for x in (5, 3, 7, 2):
+    s.push(x)
+    print("push", x, "items", s.items, "mins", s.mins)
+```
+
+<!-- output -->
+```text
+push 5 items [5] mins [5]
+push 3 items [5, 3] mins [5, 3]
+push 7 items [5, 3, 7] mins [5, 3, 3]
+push 2 items [5, 3, 7, 2] mins [5, 3, 3, 2]
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | `push` | `pop` | `get_min` | 空間 |
 |---|---|---|---|---|
@@ -791,12 +762,12 @@ MinStack 3 7 3 5 5
 
 **一句話怎麼講**：「每個操作都只動兩個 stack 的最上面，全部 O(1)；代價是多一個一樣高的 stack，用空間換時間。」
 
-### 6. 常見錯誤
-
-**錯誤 1：只用一個變數記最小值**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：只用一個變數記最小值**
 
 ```python
 class MinStackOneVar:
@@ -830,12 +801,7 @@ print(s.get_min(), s.items)
 
 3 已經被 pop 掉了，`get_min` 還是回傳 3。一個變數只記得「最小的是誰」，不記得「它被拿走之後換誰」。
 
-</details>
-
 **錯誤 2：`pop` 時忘了一起 pop `mins`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 class MinStackForgetPop:
@@ -873,12 +839,10 @@ print(s.get_min(), s.items, s.mins)
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：`mins` 可以不要每一層都放嗎？**
-
-<details>
-<summary>答案</summary>
 
 可以：只在 x **小於或等於**目前最小值時才放進 `mins`；pop 時，拿掉的值等於 `mins[-1]` 才 pop `mins`。最壞情況（一直變小）還是 O(n) 空間，但通常省很多。
 
@@ -958,12 +922,7 @@ IndexError: list index out of range
 
 stack 裡還有一個 2，`mins` 卻已經空了。
 
-</details>
-
 **追問 2：只用一個 stack 做得到嗎？**
-
-<details>
-<summary>答案</summary>
 
 可以，每一層放一個 tuple：（值, 到這一層為止的最小值）。本質上和兩個 stack 一樣，只是綁在一起，不會有高度對不起來的問題。
 
@@ -1009,7 +968,7 @@ print(s.get_min(), s.pop(), s.pop(), s.get_min())
 
 > 練習：[`practice/ch10_04_queue_by_stacks.py`](practice/ch10_04_queue_by_stacks.py) · 自我檢查：`python3 scripts/check.py ch10_04`
 
-### 1. 題目
+### 題目
 
 只能用 stack 的操作（從最上面放 `append`、從最上面拿 `pop()`、看最上面 `[-1]`、看是不是空的），做出一個 queue：`push(x)` 放到最後面、`pop()` 拿走並回傳最前面的、`peek()` 看最前面的、`empty()` 回傳是不是空的。`pop`、`peek` 只會在 queue 不是空的時候呼叫。（LeetCode 232）
 
@@ -1024,54 +983,7 @@ print(s.get_min(), s.pop(), s.pop(), s.get_min())
 | `pop()` | `4` |
 | `empty()` | `True` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 方法名稱照 LeetCode 叫 `push`、`pop`，但行為是 queue：`pop` 拿的是**最早**放進去的。
-- 只能用 stack 的操作：不能 `pop(0)`，也不能用 deque。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 放和拿哪個比較頻繁？ | 決定讓放比較慢還是拿比較慢 | 差不多 |
-| 每一次都要快，還是平均快就好？ | 主解是平均 O(1)，偶爾有一次 O(n)（追問 2） | 平均快就好 |
-| 空的時候 `pop`？ | 要不要 raise | 題目保證不會 |
-
-</details>
-
-### 3. 規律與做法
-
-- 把一疊盤子整個倒到另一疊，順序會**反過來**：原本在最底下（最早放的）變成最上面。這就是用 stack 做出 queue 的關鍵。
-- **最直覺**：只維持一個 stack，讓它的最上面永遠是最早進來的。每次 push 都先把全部倒到暫存的 stack、放新的、再全部倒回來。push 是 O(n)，pop、peek 是 O(1)。
-- **兩個 stack 分工**：`in_stack` 只管放，`out_stack` 只管拿。要拿的時候，`out_stack` 是空的才把 `in_stack` **整個**倒過去；`out_stack` 還有東西時不要倒，它最上面就是最早的。
-- 每個元素一輩子只會被倒一次：放進 `in_stack` 一次、倒到 `out_stack` 一次、從 `out_stack` 拿走一次。某一次 pop 可能要倒 n 個，但 n 次操作加起來還是 O(n)，平均每次 O(1)，這叫**攤銷 O(1)**：
-
-```python
-q = MyQueue()
-for x in range(1, 6):
-    q.push(x)
-for _ in range(5):
-    moved = 0 if q.out_stack else len(q.in_stack)
-    print("pop", q.pop(), "這次倒了", moved, "個")
-```
-
-<!-- output -->
-```text
-pop 1 這次倒了 5 個
-pop 2 這次倒了 0 個
-pop 3 這次倒了 0 個
-pop 4 這次倒了 0 個
-pop 5 這次倒了 0 個
-```
-<!-- /output -->
-
-### 4. 程式
+### 解法
 
 **最直覺：push 時倒過去再倒回來**
 
@@ -1126,8 +1038,6 @@ class MyQueue:
                 self.out_stack.append(self.in_stack.pop())
 ```
 
-`move` 給 `pop` 和 `peek` 共用；`out_stack` 還有東西時什麼都不做。
-
 ```python
 for cls in (MyQueueNaive, MyQueue):
     q = cls()
@@ -1145,7 +1055,60 @@ MyQueue [1, 1, 2] 3 4 True
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 方法名稱照 LeetCode 叫 `push`、`pop`，但行為是 queue：`pop` 拿的是**最早**放進去的。
+- 只能用 stack 的操作：不能 `pop(0)`，也不能用 deque。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 放和拿哪個比較頻繁？ | 決定讓放比較慢還是拿比較慢 | 差不多 |
+| 每一次都要快，還是平均快就好？ | 主解是平均 O(1)，偶爾有一次 O(n)（追問 2） | 平均快就好 |
+| 空的時候 `pop`？ | 要不要 raise | 題目保證不會 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 把一疊盤子整個倒到另一疊，順序會**反過來**：原本在最底下（最早放的）變成最上面。這就是用 stack 做出 queue 的關鍵。
+- **最直覺**：只維持一個 stack，讓它的最上面永遠是最早進來的。每次 push 都先把全部倒到暫存的 stack、放新的、再全部倒回來。push 是 O(n)，pop、peek 是 O(1)。
+- **兩個 stack 分工**：`in_stack` 只管放，`out_stack` 只管拿。要拿的時候，`out_stack` 是空的才把 `in_stack` **整個**倒過去；`out_stack` 還有東西時不要倒，它最上面就是最早的。
+- 每個元素一輩子只會被倒一次：放進 `in_stack` 一次、倒到 `out_stack` 一次、從 `out_stack` 拿走一次。某一次 pop 可能要倒 n 個，但 n 次操作加起來還是 O(n)，平均每次 O(1)，這叫**攤銷 O(1)**：
+
+```python
+q = MyQueue()
+for x in range(1, 6):
+    q.push(x)
+for _ in range(5):
+    moved = 0 if q.out_stack else len(q.in_stack)
+    print("pop", q.pop(), "這次倒了", moved, "個")
+```
+
+<!-- output -->
+```text
+pop 1 這次倒了 5 個
+pop 2 這次倒了 0 個
+pop 3 這次倒了 0 個
+pop 4 這次倒了 0 個
+pop 5 這次倒了 0 個
+```
+<!-- /output -->
+
+**解法：兩個 stack 分工**（面試的主解）
+
+`move` 給 `pop` 和 `peek` 共用；`out_stack` 還有東西時什麼都不做。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | `push` | `pop`、`peek` | 空間 |
 |---|---|---|---|
@@ -1154,12 +1117,12 @@ MyQueue [1, 1, 2] 3 4 True
 
 **一句話怎麼講**：「push 只放進 `in_stack`，O(1)；pop 偶爾要把 `in_stack` 整個倒過去，但每個元素只會被倒一次，n 次操作總共 O(n)，平均每次 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：每次拿都把 `in_stack` 倒過去**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：每次拿都把 `in_stack` 倒過去**
 
 ```python
 class MyQueueAlwaysMove:
@@ -1192,12 +1155,7 @@ print(q.pop(), q.pop())
 
 拿走 1 之後 `out_stack` 還有 2；這時又把 3 倒過去，3 疊在 2 上面，就比 2 先被拿走了。`out_stack` 空了才能倒。
 
-</details>
-
 **錯誤 2：`empty` 只看一個 stack**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 class MyQueueHalfEmpty:
@@ -1231,12 +1189,7 @@ print(q.pop(), q.empty())
 
 2 被倒到 `out_stack` 裡了，`in_stack` 是空的，就以為整個 queue 都空了。兩個 stack 都空才是空的。
 
-</details>
-
 **錯誤 3：`peek` 沒有先倒**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -1267,12 +1220,10 @@ IndexError: list index out of range
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：反過來，用 queue 做 stack？**（LeetCode 225）
-
-<details>
-<summary>答案</summary>
 
 只用一個 queue：每次 push 之後，把新元素前面的全部從前面拿出來、放回後面，新元素就到了最前面。push 是 O(n)，pop 是 O(1)。
 
@@ -1311,12 +1262,7 @@ deque([3, 2, 1])
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：「攤銷 O(1)」和「每次都 O(1)」差在哪？**
-
-<details>
-<summary>答案</summary>
 
 攤銷是「很多次加起來再平均」：某一次 pop 可能要倒 n 個，那一次是 O(n)，但它把之後 n 次 pop 要用的都準備好了。如果系統要求**每一次**都要快（例如即時系統），這個寫法會偶爾慢一下；一般情況看平均就夠了。Python list 的 `append` 也是攤銷 O(1)：空間不夠時要整個搬到更大的地方，但不常發生。
 
@@ -1330,7 +1276,7 @@ deque([3, 2, 1])
 
 > 練習：[`practice/ch10_05_eval_rpn.py`](practice/ch10_05_eval_rpn.py) · 自我檢查：`python3 scripts/check.py ch10_05`
 
-### 1. 題目
+### 題目
 
 `tokens` 是一個**後綴運算式**（逆波蘭表示法：運算子寫在它的兩個數字**後面**），算出結果。運算子只有 `+ - * /`，數字可能是負的；除法要**往 0 的方向捨去**。運算式一定合法，也不會除以 0。（LeetCode 150）
 
@@ -1340,71 +1286,7 @@ deque([3, 2, 1])
 | `["4", "13", "5", "/", "+"]` | `4 + 13 / 5` | `6` |
 | `["6", "-4", "/"]` | `6 / -4` | `-1` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- `tokens` 裡都是**字串**，數字要 `int()` 轉過才能算。
-- `"-11"` 是一個負數，不是減號；判斷運算子要整個字串比對。
-- 除法往 0 捨去：`6 / -4` 是 `-1`，不是 Python `//` 算出來的 `-2`。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 除法怎麼捨去？ | Python 的 `//` 往負無窮捨去，負數時和往 0 捨去不同 | 往 0 捨去 |
-| 數字可能是負的嗎？ | 負數字串的開頭是 `-`，不能用 `isdigit` 判斷 | 可能 |
-| 運算式一定合法嗎？ | 不合法的話，pop 時 stack 可能是空的 | 一定合法 |
-
-</details>
-
-### 3. 規律與做法
-
-- 從左到右讀：數字就 push；遇到運算子就 pop 兩個數字出來算，結果 push 回去。全部讀完，stack 裡剩下的那一個就是答案。
-- **先 pop 出來的是右邊的數字**：`["4", "2", "-"]` 是 `4 - 2`，先 pop 出來的是 2，所以 `b = pop()`、`a = pop()`，算 `a - b`。
-- 往 0 捨去用 `int(a / b)`：`/` 先算出小數，`int()` 直接砍掉小數部分。
-
-```python
-stack = []
-for t in ["2", "1", "+", "3", "*"]:
-    if t == "+":
-        b, a = stack.pop(), stack.pop()
-        stack.append(a + b)
-    elif t == "*":
-        b, a = stack.pop(), stack.pop()
-        stack.append(a * b)
-    else:
-        stack.append(int(t))
-    print(f"讀到 {t}：stack = {stack}")
-```
-
-<!-- output -->
-```text
-讀到 2：stack = [2]
-讀到 1：stack = [2, 1]
-讀到 +：stack = [3]
-讀到 3：stack = [3, 3]
-讀到 *：stack = [9]
-```
-<!-- /output -->
-
-```python
-print(6 / -4, int(6 / -4), 6 // -4)
-print(13 / 5, int(13 / 5), 13 // 5)
-```
-
-<!-- output -->
-```text
--1.5 -1 -2
-2.6 2 2
-```
-<!-- /output -->
-
-### 4. 程式
+### 解法
 
 **解法一：stack + if**（面試的主解）
 
@@ -1449,8 +1331,6 @@ def eval_rpn_dict(tokens):
     return stack.pop()
 ```
 
-`lambda a, b: a + b` 是沒有名字的小函式。要多支援一種運算子時，只要在 dict 多加一行。
-
 ```python
 examples = [
     ["2", "1", "+", "3", "*"],
@@ -1471,7 +1351,77 @@ for tokens in examples:
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- `tokens` 裡都是**字串**，數字要 `int()` 轉過才能算。
+- `"-11"` 是一個負數，不是減號；判斷運算子要整個字串比對。
+- 除法往 0 捨去：`6 / -4` 是 `-1`，不是 Python `//` 算出來的 `-2`。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 除法怎麼捨去？ | Python 的 `//` 往負無窮捨去，負數時和往 0 捨去不同 | 往 0 捨去 |
+| 數字可能是負的嗎？ | 負數字串的開頭是 `-`，不能用 `isdigit` 判斷 | 可能 |
+| 運算式一定合法嗎？ | 不合法的話，pop 時 stack 可能是空的 | 一定合法 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 從左到右讀：數字就 push；遇到運算子就 pop 兩個數字出來算，結果 push 回去。全部讀完，stack 裡剩下的那一個就是答案。
+- **先 pop 出來的是右邊的數字**：`["4", "2", "-"]` 是 `4 - 2`，先 pop 出來的是 2，所以 `b = pop()`、`a = pop()`，算 `a - b`。
+- 往 0 捨去用 `int(a / b)`：`/` 先算出小數，`int()` 直接砍掉小數部分。
+
+```python
+stack = []
+for t in ["2", "1", "+", "3", "*"]:
+    if t == "+":
+        b, a = stack.pop(), stack.pop()
+        stack.append(a + b)
+    elif t == "*":
+        b, a = stack.pop(), stack.pop()
+        stack.append(a * b)
+    else:
+        stack.append(int(t))
+    print(f"讀到 {t}：stack = {stack}")
+```
+
+<!-- output -->
+```text
+讀到 2：stack = [2]
+讀到 1：stack = [2, 1]
+讀到 +：stack = [3]
+讀到 3：stack = [3, 3]
+讀到 *：stack = [9]
+```
+<!-- /output -->
+
+```python
+print(6 / -4, int(6 / -4), 6 // -4)
+print(13 / 5, int(13 / 5), 13 // 5)
+```
+
+<!-- output -->
+```text
+-1.5 -1 -2
+2.6 2 2
+```
+<!-- /output -->
+
+**解法二：運算子查 dict**
+
+`lambda a, b: a + b` 是沒有名字的小函式。要多支援一種運算子時，只要在 dict 多加一行。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1480,12 +1430,12 @@ for tokens in examples:
 
 **一句話怎麼講**：「每個 token 只處理一次，push、pop 都是 O(1)，時間 O(n)；stack 最多放大約一半的 token，空間 O(n)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：除法用 `//`**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：除法用 `//`**
 
 ```python
 def eval_floor_div(tokens):
@@ -1519,12 +1469,7 @@ print(eval_floor_div(["6", "-4", "/"]), eval_rpn(["6", "-4", "/"]))
 
 正數時一樣；結果是負數時，`//` 往負無窮捨去（-1.5 變 -2），題目要往 0 捨去（-1.5 變 -1）。只拿正數的例子測，抓不到這個 bug。
 
-</details>
-
 **錯誤 2：兩個數字的順序拿反**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def eval_swapped(tokens):
@@ -1560,12 +1505,7 @@ print(eval_swapped(["2", "1", "+", "3", "*"]))
 
 先 pop 出來的是右邊的數字，這裡卻把它當成左邊。加法、乘法順序不影響，所以最後一個例子還是 9；減法、除法就錯了。測試一定要有減法和除法。
 
-</details>
-
 **錯誤 3：用 `isdigit()` 判斷是不是數字**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -1603,12 +1543,10 @@ IndexError: pop from empty list
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：一般的寫法（中序，例如 `( 2 + 1 ) * 3`）怎麼算？**
-
-<details>
-<summary>答案</summary>
 
 先轉成後綴，再用這題的程式算。轉換也用 stack（調度場演算法）：數字直接輸出；運算子放進 stack 之前，先把 stack 裡優先順序**大於或等於**它的運算子拿出來輸出；遇到右括號，就一直輸出到左括號為止。
 
@@ -1649,12 +1587,7 @@ for expr in ("( 2 + 1 ) * 3", "2 + 3 * 4", "10 - 4 - 3"):
 
 「大於或等於」的等於，讓同一級的運算從左算到右：`10 - 4 - 3` 是 `(10 - 4) - 3`，不是 `10 - (4 - 3)`。
 
-</details>
-
 **追問 2：數字很大時，`int(a / b)` 還準嗎？**
-
-<details>
-<summary>答案</summary>
 
 不一定。`/` 會先變成浮點數，浮點數只有大約 15、16 位有效數字，太大的整數會失真。要完全準確就只用整數運算：先用絕對值做 `//`，兩個數字異號時再加上負號。
 

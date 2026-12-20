@@ -25,8 +25,9 @@ What is checked:
     5. Regions between <!-- gen: ... --> and <!-- /gen --> are exactly what scripts/docgen.py
        produces (call trees, printed output, tables).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
-    7. Problem sections (a ## section with "### 1. 題目") carry 【必考】, 【常考】 or 【加分】 and
-       have the seven parts in order.
+    7. Problem sections (a ## section with "### 題目") carry 【必考】, 【常考】 or 【加分】, have
+       "### 題目" then "### 解法", then the folds 容易看錯的地方 (optional), 該反問的邊界, 規律與做法,
+       複雜度, 常見錯誤, 追問與變化題 in that order. 解法 holds only labels, code and outputs.
 
 Markers on the line before a ```python block:
     <!-- verify: error IndexError -->  the block must stop with this exception; its output ends
@@ -63,10 +64,14 @@ HEADING = re.compile(r"^(#{1,6})\s")
 OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
-PARTS = ["題目", "開口先確認", "規律與做法", "程式", "複雜度", "常見錯誤", "追問與變化題"]
+PARTS = ["題目", "解法"]
+FOLDS = ["該反問的邊界", "規律與做法", "複雜度", "常見錯誤", "追問與變化題"]
+OPTIONAL_FOLD = "容易看錯的地方"
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
-NUMBERED_PART = re.compile(r"^###\s+(\d+)\.\s+(.+?)\s*$")
+PART_HEADING = re.compile(r"^###\s+(.+?)\s*$")
+SUMMARY_LINE = re.compile(r"^<summary>(.+)</summary>\s*$")
+LABEL_LINE = re.compile(r"^\*\*[^*]+\*\*(（[^）]*）)?$")
 
 # Runs one block: preload the solution module, then exec the block as main.py.
 BOOT = r"""
@@ -343,7 +348,7 @@ def parse(lines: list[str], rel: str, sols: Solutions, failures: list[str]) -> l
 
 
 def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
-    """Problem sections have a priority tag and the seven parts in order."""
+    """Problem sections: priority tag, 題目 and 解法 shown, the folds in order, 解法 only code."""
     ticks = ""
     fence_line = [False] * len(lines)
     for i, line in enumerate(lines):
@@ -365,20 +370,36 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
                 sections.append((start, i))
             start = i if line.startswith("## ") else None
     for s, e in sections:
-        parts = [(i, NUMBERED_PART.match(lines[i])) for i in range(s, e) if not fence_line[i]]
-        parts = [(i, m) for i, m in parts if m]
-        if not parts:
+        heads = [(i, PART_HEADING.match(lines[i]).group(1)) for i in range(s, e)
+                 if not fence_line[i] and PART_HEADING.match(lines[i])]
+        if "題目" not in [h for _, h in heads]:
             continue
-        title = lines[s]
         where = f"{rel}:{s + 1}"
-        prio = PRIORITY.search(title)
-        if not prio:
+        if not PRIORITY.search(lines[s]):
             failures.append(f"{where}: problem heading needs 【必考】, 【常考】 or 【加分】")
+        if [h for _, h in heads] != PARTS:
+            failures.append(f"{where}: headings should be {PARTS}, found {[h for _, h in heads]}")
             continue
-        want = [f"{k}. {t}" for k, t in enumerate(PARTS, 1)]
-        have = [f"{m.group(1)}. {m.group(2)}" for _, m in parts]
-        if have != want:
-            failures.append(f"{where}: parts should be {want}, found {have}")
+        folds = [SUMMARY_LINE.match(lines[i].strip()).group(1) for i in range(s, e)
+                 if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
+        if folds[:1] == [OPTIONAL_FOLD]:
+            folds = folds[1:]
+        if folds != FOLDS:
+            failures.append(f"{where}: folds should be {FOLDS} (after an optional {OPTIONAL_FOLD}), found {folds}")
+        code_start = heads[1][0] + 1
+        code_end = next((i for i in range(code_start, e) if not fence_line[i] and lines[i].strip() == "<details>"), e)
+        for i in range(code_start, code_end):
+            text = lines[i].strip()
+            if fence_line[i]:
+                m = FENCE_OPEN.match(lines[i])
+                if m and not (i == 0 or fence_line[i - 1]):
+                    prev = next((lines[k].strip() for k in range(i - 1, s, -1) if lines[k].strip()), "")
+                    if m.group(2).lower() != "python" and prev != OUTPUT_BEGIN:
+                        failures.append(f"{rel}:{i + 1}: 解法 should only hold python blocks and their output")
+                continue
+            if not text or LABEL_LINE.match(text) or text in (OUTPUT_BEGIN, OUTPUT_END) or MARKER.match(text):
+                continue
+            failures.append(f"{rel}:{i + 1}: 解法 should only hold labels, code and output; move this to 規律與做法: {text[:40]}")
 
 
 # --------------------------------------------------------------------------- links

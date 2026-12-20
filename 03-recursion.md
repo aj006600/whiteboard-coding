@@ -20,7 +20,7 @@
 
 > 練習：[`practice/ch03_01_climb_stairs.py`](practice/ch03_01_climb_stairs.py) · 自我檢查：`python3 scripts/check.py ch03_01`
 
-### 1. 題目
+### 題目
 
 有 n 階樓梯，每次可以走 1 階或 2 階，走到頂端共有幾種不同的走法？
 
@@ -31,7 +31,73 @@
 | `n = 3` | `3` | 1+1+1、1+2、2+1 |
 | `n = 5` | `8` | |
 
-### 2. 開口先確認
+### 解法
+
+**解法一：遞迴**（最直覺，照公式寫）
+
+```python
+def climb_recursive(n):
+    if n <= 2:
+        return n
+    return climb_recursive(n - 1) + climb_recursive(n - 2)
+```
+
+**解法二：記憶化**（算過的存起來）
+
+```python
+def climb_memo(n, memo=None):
+    if memo is None:
+        memo = {}
+    if n <= 2:
+        return n
+    if n in memo:
+        return memo[n]
+    memo[n] = climb_memo(n - 1, memo) + climb_memo(n - 2, memo)
+    return memo[n]
+```
+
+**解法三：迴圈存 list**（從小算到大）
+
+```python
+def climb_list(n):
+    if n <= 2:
+        return n
+    ways = [0] * (n + 1)
+    ways[1] = 1
+    ways[2] = 2
+    for i in range(3, n + 1):
+        ways[i] = ways[i - 1] + ways[i - 2]
+    return ways[n]
+```
+
+**解法四：只用兩個變數**（面試的最終版）
+
+```python
+def climb_two_vars(n):
+    if n <= 2:
+        return n
+    a, b = 1, 2
+    for i in range(3, n + 1):
+        a, b = b, a + b
+    return b
+```
+
+```python
+for n in range(1, 8):
+    print(n, climb_recursive(n), climb_memo(n), climb_list(n), climb_two_vars(n))
+```
+
+<!-- output -->
+```text
+1 1 1 1 1
+2 2 2 2 2
+3 3 3 3 3
+4 5 5 5 5
+5 8 8 8 8
+6 13 13 13 13
+7 21 21 21 21
+```
+<!-- /output -->
 
 <details>
 <summary>容易看錯的地方</summary>
@@ -53,7 +119,8 @@
 
 </details>
 
-### 3. 規律與做法
+<details>
+<summary>規律與做法</summary>
 
 **遞推式**：f(n) = f(n-1) + f(n-2)
 
@@ -69,16 +136,7 @@
 | 解法三：迴圈存 list | 從 f(1) 算到 f(n)，每格只算一次 | 要 O(n) 空間存整個 list |
 | 解法四：兩個變數 | f(i) 只需要前兩項，所以只留兩個數字 | 沒有，面試的最終版 |
 
-### 4. 程式
-
 **解法一：遞迴**（最直覺，照公式寫）
-
-```python
-def climb_recursive(n):
-    if n <= 2:
-        return n
-    return climb_recursive(n - 1) + climb_recursive(n - 2)
-```
 
 **為什麼會重複計算**：把 `climb_recursive(5)` 的呼叫樹畫出來（每個節點的 `→` 後面是回傳值）：
 
@@ -116,18 +174,6 @@ climb_recursive(5) → 8
 
 **解法二：記憶化**（算過的存起來）
 
-```python
-def climb_memo(n, memo=None):
-    if memo is None:
-        memo = {}
-    if n <= 2:
-        return n
-    if n in memo:
-        return memo[n]
-    memo[n] = climb_memo(n - 1, memo) + climb_memo(n - 2, memo)
-    return memo[n]
-```
-
 - `memo` 是一個 dict：key 是 n，value 是 f(n)。
 - `memo=None` 再在函式裡建新的 dict，不要寫成 `memo={}`：預設值只會建立一次，所有呼叫會共用同一個 dict。
 
@@ -151,32 +197,10 @@ climb_memo(5) → 8
 
 **解法三：迴圈存 list**（從小算到大）
 
-```python
-def climb_list(n):
-    if n <= 2:
-        return n
-    ways = [0] * (n + 1)
-    ways[1] = 1
-    ways[2] = 2
-    for i in range(3, n + 1):
-        ways[i] = ways[i - 1] + ways[i - 2]
-    return ways[n]
-```
-
 - list 開 `n + 1` 格，讓 `ways[i]` 剛好對應第 i 階，`ways[0]` 用不到。
 - `range(3, n + 1)` 才會跑到 n（含頭不含尾）。
 
 **解法四：只用兩個變數**（面試的最終版）
-
-```python
-def climb_two_vars(n):
-    if n <= 2:
-        return n
-    a, b = 1, 2
-    for i in range(3, n + 1):
-        a, b = b, a + b
-    return b
-```
 
 - 進迴圈前：`a` 是 f(1)、`b` 是 f(2)。
 - 每一圈結束後：`a` 是 f(i-1)、`b` 是 f(i)。
@@ -184,24 +208,10 @@ def climb_two_vars(n):
 
 四種寫法的答案一樣：
 
-```python
-for n in range(1, 8):
-    print(n, climb_recursive(n), climb_memo(n), climb_list(n), climb_two_vars(n))
-```
+</details>
 
-<!-- output -->
-```text
-1 1 1 1 1
-2 2 2 2 2
-3 3 3 3 3
-4 5 5 5 5
-5 8 8 8 8
-6 13 13 13 13
-7 21 21 21 21
-```
-<!-- /output -->
-
-### 5. 複雜度
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -214,12 +224,12 @@ for n in range(1, 8):
 
 > 純遞迴精確一點是 O(1.618^n)（黃金比例），面試說「指數級，上限 O(2^n)」就夠了。
 
-### 6. 常見錯誤
-
-**錯誤 1：終止條件只寫 `n == 1`**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：終止條件只寫 `n == 1`**
 
 <!-- verify: error RecursionError -->
 
@@ -240,12 +250,7 @@ RecursionError: maximum recursion depth exceeded
 
 `climb_wrong_base(2)` 會去算 `climb_wrong_base(0)`，0 再往下變成 -1、-2……永遠碰不到 `n == 1`，直到超過遞迴深度上限。**終止條件要擋住所有會往下走到的值**，這題是 1 和 2。
 
-</details>
-
 **錯誤 2：迴圈少跑一圈（差一錯誤）**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def climb_off_by_one(n):
@@ -267,12 +272,7 @@ print(climb_off_by_one(5), climb_two_vars(5))
 
 `range(3, n)` 不包含 n，少算了最後一階，回傳的是 f(4)。
 
-</details>
-
 **錯誤 3：把同時更新拆成兩行**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def climb_split_update(n):
@@ -295,23 +295,16 @@ print(climb_split_update(5), climb_two_vars(5))
 
 `a = b` 之後，第二行的 `a + b` 用到的已經是新的 `a`，等於 `b + b`，每一圈都只是翻倍。要嘛用 `a, b = b, a + b` 同時更新，要嘛先用暫存變數：`total = a + b`、`a = b`、`b = total`。
 
-</details>
-
 **錯誤 4：n 很大還用純遞迴**
 
-<details>
-<summary>說明</summary>
-
-答案沒錯，但呼叫次數是指數成長（見第 4 部分的表），n = 45 時要好幾十億次，面試現場等不到結果。寫完遞迴一定要主動講「這會重複計算」，再改成迴圈。
+答案沒錯，但呼叫次數是指數成長（見「規律與做法」裡的表），n = 45 時要好幾十億次，面試現場等不到結果。寫完遞迴一定要主動講「這會重複計算」，再改成迴圈。
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：n = 45 時，純遞迴要呼叫幾次？**
-
-<details>
-<summary>答案</summary>
 
 呼叫次數滿足 calls(n) = 1 + calls(n-1) + calls(n-2)（自己這一次，加上兩個子呼叫），calls(1) = calls(2) = 1。用迴圈算：
 
@@ -328,14 +321,9 @@ print(calls[5], calls[25], calls[45])
 ```
 <!-- /output -->
 
-n = 5 和 25 跟第 4 部分實際數到的次數一樣；n = 45 要呼叫二十幾億次。
-
-</details>
+n = 5 和 25 跟「規律與做法」裡實際數到的次數一樣；n = 45 要呼叫二十幾億次。
 
 **追問 2：n = 5000 時，記憶化遞迴和迴圈版會怎樣？**
-
-<details>
-<summary>答案</summary>
 
 記憶化遞迴要一路遞迴到底才開始回傳，深度大約是 n，超過 Python 預設的遞迴深度上限（1000）：
 
@@ -365,30 +353,15 @@ print(len(str(climb_two_vars(5000))), "位數")
 
 所以 n 可能很大時，用迴圈版。
 
-</details>
-
 **追問 3：n = 0 要回傳什麼？**
-
-<details>
-<summary>答案</summary>
 
 題目通常保證 n >= 1，所以先問。這份解答會回傳 0（`if n <= 2: return n`）。如果面試官說「站在原地不動也算一種」，就回傳 1，這也是 3.2 的遞迴把 f(0) 定成 1 的原因。重點是**主動講出你的假設**。
 
-</details>
-
 **變化 1：一次可以走 1、2 或 3 階？**
-
-<details>
-<summary>答案</summary>
 
 最後一步多一種可能，遞推式多一項：f(n) = f(n-1) + f(n-2) + f(n-3)。完整解法見 [3.2](#32-爬樓梯變化一次可以走-123-階必考)。
 
-</details>
-
 **變化 2：有些階壞掉不能踩？**
-
-<details>
-<summary>答案</summary>
 
 壞掉的那階走法數直接是 0，其他照算。用 list 寫最清楚，`ways[0] = 1` 代表「起點有 1 種走法」：
 
@@ -415,12 +388,7 @@ print(climb_with_broken(5, set()), climb_with_broken(5, {2}), climb_with_broken(
 
 第 2 和第 3 階都壞掉時，從第 1 階最多跨到第 3 階，到不了第 4 階，所以是 0 種。`broken` 用 set，`i in broken` 是 O(1)。
 
-</details>
-
 **變化 3：要列出每一種走法，不只是數量？**
-
-<details>
-<summary>答案</summary>
 
 改成回傳 list：走到 0 階有一種走法（什麼都不走，空的 list），其他的就是「先走 1 或 2 階，再接上剩下階數的每一種走法」。
 
@@ -446,12 +414,7 @@ print(list_ways(4))
 
 走法的數量本身是指數成長，所以這題光是輸出就要指數時間，沒辦法更快。
 
-</details>
-
 **變化 4：為什麼這題跟費氏數列一樣？**
-
-<details>
-<summary>答案</summary>
 
 遞推式一樣，只是起點不同。費氏是 0、1、1、2、3、5、8，爬樓梯是 1、2、3、5、8，所以爬樓梯的 f(n) 就是費氏的 F(n+1)。見 [3.4](#34-費氏數列必考)。
 
@@ -465,7 +428,7 @@ print(list_ways(4))
 
 > 練習：[`practice/ch03_02_climb_stairs_123.py`](practice/ch03_02_climb_stairs_123.py) · 自我檢查：`python3 scripts/check.py ch03_02`
 
-### 1. 題目
+### 題目
 
 有 n 階樓梯，每次可以走 1、2 或 3 階，走到頂端有幾種走法？
 
@@ -477,40 +440,7 @@ print(list_ways(4))
 | `n = 4` | `7` | |
 | `n = 5` | `13` | |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 照抄 3.1 的終止條件 `if n <= 2: return n` 會錯：f(3) 要用到 f(0)，而 f(0) 不是 0（見常見錯誤 1）。
-- 一樣是順序不同算不同走法。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| n 最小是多少？ | 決定終止條件 | n >= 1 |
-| 能走的步數會不會再變？例如 1、3、5？ | 如果會變，直接寫通用版（步數當參數） | 先寫 1、2、3，再提通用版 |
-
-</details>
-
-### 3. 規律與做法
-
-**遞推式**：f(n) = f(n-1) + f(n-2) + f(n-3)
-
-終止條件最容易寫錯。3.1 用「f(1) = 1、f(2) = 2」當起點，這題如果照抄，算 f(3) 時會用到 f(0)。比較不會錯的想法是：
-
-- **剛好走到第 0 階（也就是已經到頂了）算 1 種**：什麼都不走，這本身就是一種走法。
-- **走過頭（n < 0）算 0 種**：這條路不存在。
-
-這樣一來，遞迴不用特別處理 n = 1、2、3，所有情況都用同一條公式，**步數再怎麼變都不用改終止條件**。
-
-迴圈版也一樣：`ways[0] = 1`，然後每一階把「可以跨上來的那幾階」加總。
-
-### 4. 程式
+### 解法
 
 **解法一：遞迴**
 
@@ -536,8 +466,6 @@ def climb3_list(n):
     return ways[n]
 ```
 
-把 `(1, 2, 3)` 換成任何步數組合都能用，這就是追問 1 的答案。
-
 **解法三：只留最後三個數字**
 
 ```python
@@ -549,8 +477,6 @@ def climb3_three_vars(n):
         a, b, c = b, c, a + b + c
     return c
 ```
-
-`a, b, c` 一開始是 f(0)、f(1)、f(2)，每一圈往前推一格。n = 1、2 時答案剛好等於 n，所以可以直接回傳。
 
 ```python
 for n in range(1, 8):
@@ -569,7 +495,50 @@ for n in range(1, 8):
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- 照抄 3.1 的終止條件 `if n <= 2: return n` 會錯：f(3) 要用到 f(0)，而 f(0) 不是 0（見常見錯誤 1）。
+- 一樣是順序不同算不同走法。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| n 最小是多少？ | 決定終止條件 | n >= 1 |
+| 能走的步數會不會再變？例如 1、3、5？ | 如果會變，直接寫通用版（步數當參數） | 先寫 1、2、3，再提通用版 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+**遞推式**：f(n) = f(n-1) + f(n-2) + f(n-3)
+
+終止條件最容易寫錯。3.1 用「f(1) = 1、f(2) = 2」當起點，這題如果照抄，算 f(3) 時會用到 f(0)。比較不會錯的想法是：
+
+- **剛好走到第 0 階（也就是已經到頂了）算 1 種**：什麼都不走，這本身就是一種走法。
+- **走過頭（n < 0）算 0 種**：這條路不存在。
+
+這樣一來，遞迴不用特別處理 n = 1、2、3，所有情況都用同一條公式，**步數再怎麼變都不用改終止條件**。
+
+迴圈版也一樣：`ways[0] = 1`，然後每一階把「可以跨上來的那幾階」加總。
+
+**解法二：迴圈，每一階加總「從哪幾階可以跨上來」**（改進版，也是通用版）
+
+把 `(1, 2, 3)` 換成任何步數組合都能用，這就是追問 1 的答案。
+
+**解法三：只留最後三個數字**
+
+`a, b, c` 一開始是 f(0)、f(1)、f(2)，每一圈往前推一格。n = 1、2 時答案剛好等於 n，所以可以直接回傳。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -579,12 +548,12 @@ for n in range(1, 8):
 
 **一句話怎麼講**：「遞迴每層分三支，是 O(3 的 n 次方)；迴圈每一階看三個前面的值，是 O(n)；只留最後三個數字的話空間是 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：照抄 3.1 的終止條件**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：照抄 3.1 的終止條件**
 
 ```python
 def climb3_wrong_base(n):
@@ -603,12 +572,7 @@ print(climb3_wrong_base(3), climb3_recursive(3))
 
 f(3) = f(2) + f(1) + f(0)，這個寫法的 f(0) 回傳 0，少算了「直接跨 3 階」那一種。
 
-</details>
-
 **錯誤 2：忘了檢查 `i - step >= 0`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def climb3_no_check(n):
@@ -634,12 +598,10 @@ print([climb3_list(n) for n in range(1, 6)])
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：如果可以走的步數是參數，例如 `steps = [1, 3, 5]`？**
-
-<details>
-<summary>答案</summary>
 
 把解法二的 `(1, 2, 3)` 換成參數就好：
 
@@ -664,12 +626,7 @@ print(climb_steps(5, [1, 2]), climb_steps(5, [1, 2, 3]), climb_steps(5, [1, 3, 5
 
 `steps = [1, 2]` 就是 3.1 的答案。時間是 O(n × 步數種類)。
 
-</details>
-
 **追問 2：n = 30 時遞迴版要多久？**
-
-<details>
-<summary>答案</summary>
 
 每層分三支，呼叫次數大約是 3 的 n 次方的量級。實際數一下：
 
@@ -695,7 +652,7 @@ n 每多 5，呼叫次數就變成 20 倍左右，n = 30 已經等不到結果�
 
 > 練習：[`practice/ch03_03_min_cost_stairs.py`](practice/ch03_03_min_cost_stairs.py) · 自我檢查：`python3 scripts/check.py ch03_03`
 
-### 1. 題目
+### 題目
 
 `cost[i]` 是踩上第 i 階要付的錢。可以從第 0 階或第 1 階開始，每次走 1 或 2 階，要走到**頂端**（最後一階再往上一步）。最少要付多少錢？（LeetCode 746）
 
@@ -704,29 +661,7 @@ n 每多 5，呼叫次數就變成 20 倍左右，n = 30 已經等不到結果�
 | `cost = [10, 15, 20]` | `15` | 從第 1 階開始，付 15，跨 2 階到頂端 |
 | `cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]` | `6` | 避開所有 100 |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 頂端是最後一階，還是最後一階再上去？ | 差一格，答案就不同 | 最後一階再上去（位置 n） |
-| 起點可以選第 0 或第 1 階嗎？起點要付錢嗎？ | LeetCode 的版本是可以選、踩上去就要付 | 可以選，踩上去才付 |
-| 成本會有負數嗎？ | 有負數時「最小」的意義會變 | 都 >= 0 |
-
-</details>
-
-### 3. 規律與做法
-
-跟爬樓梯一樣想最後一步，只是把「加總走法數」換成「取比較便宜的那條」：
-
-- `best[i]` = 站到位置 i（還沒付 i 的錢）的最小花費。
-- 起點可以選，所以 `best[0] = best[1] = 0`。
-- 要站到位置 i，只可能從 i-1（付 `cost[i-1]`）或 i-2（付 `cost[i-2]`）上來：`best[i] = min(best[i-1] + cost[i-1], best[i-2] + cost[i-2])`。
-- 答案是 `best[n]`，n 是頂端。
-
-### 4. 程式
+### 解法
 
 **解法一：list**
 
@@ -761,18 +696,42 @@ print(min_cost_list([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), min_cost_two_vars([1,
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 頂端是最後一階，還是最後一階再上去？ | 差一格，答案就不同 | 最後一階再上去（位置 n） |
+| 起點可以選第 0 或第 1 階嗎？起點要付錢嗎？ | LeetCode 的版本是可以選、踩上去就要付 | 可以選，踩上去才付 |
+| 成本會有負數嗎？ | 有負數時「最小」的意義會變 | 都 >= 0 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+跟爬樓梯一樣想最後一步，只是把「加總走法數」換成「取比較便宜的那條」：
+
+- `best[i]` = 站到位置 i（還沒付 i 的錢）的最小花費。
+- 起點可以選，所以 `best[0] = best[1] = 0`。
+- 要站到位置 i，只可能從 i-1（付 `cost[i-1]`）或 i-2（付 `cost[i-2]`）上來：`best[i] = min(best[i-1] + cost[i-1], best[i-2] + cost[i-2])`。
+- 答案是 `best[n]`，n 是頂端。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 時間 O(n)，list 版空間 O(n)、兩個變數版 O(1)。
 
 **一句話怎麼講**：「每個位置只看前兩個位置，時間 O(n)；只留兩個數字的話空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤：把頂端當成最後一階**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤：把頂端當成最後一階**
 
 ```python
 def min_cost_wrong_top(cost):
@@ -795,12 +754,10 @@ print(min_cost_wrong_top([10, 15, 20]), min_cost_list([10, 15, 20]))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問：如果要知道走了哪幾階？**
-
-<details>
-<summary>答案</summary>
 
 用 list 版，從 `best[n]` 倒著找每一步是從哪裡來的：
 
@@ -839,7 +796,7 @@ print(min_cost_route([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
 
 > 練習：[`practice/ch03_04_fibonacci.py`](practice/ch03_04_fibonacci.py) · 自我檢查：`python3 scripts/check.py ch03_04`
 
-### 1. 題目
+### 題目
 
 回傳第 n 個費氏數：F(0) = 0、F(1) = 1，之後每一項是前兩項的和。
 
@@ -850,29 +807,7 @@ print(min_cost_route([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
 | `n = 6` | `8` |
 | `n = 10` | `55` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 從 F(0) = 0 開始，還是 F(1) = 1、F(2) = 1 開始？ | 有些題目從 1 開始編號，整個數列會差一格 | F(0) = 0、F(1) = 1 |
-| 回傳第 n 個，還是印出前 n 個？ | 輸出格式不同 | 回傳第 n 個 |
-| n 最大多少？ | 決定能不能用遞迴 | n 可能很大，用迴圈 |
-
-</details>
-
-### 3. 規律與做法
-
-題目已經給了遞推式 F(n) = F(n-1) + F(n-2)，終止條件是 F(0) = 0、F(1) = 1。
-
-- 照定義寫遞迴：最直覺，但跟爬樓梯一樣會重複計算。
-- 從小算到大：只需要前兩項，所以用兩個變數 `a`、`b`，每一圈往前推一格。
-
-這題和爬樓梯是同一個數列：爬樓梯是 1、2、3、5、8，費氏是 0、1、1、2、3、5、8，**爬樓梯的 f(n) = F(n+1)**。
-
-### 4. 程式
+### 解法
 
 **解法一：照定義寫遞迴**
 
@@ -893,6 +828,29 @@ def fib_loop(n):
     return a
 ```
 
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 從 F(0) = 0 開始，還是 F(1) = 1、F(2) = 1 開始？ | 有些題目從 1 開始編號，整個數列會差一格 | F(0) = 0、F(1) = 1 |
+| 回傳第 n 個，還是印出前 n 個？ | 輸出格式不同 | 回傳第 n 個 |
+| n 最大多少？ | 決定能不能用遞迴 | n 可能很大，用迴圈 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+題目已經給了遞推式 F(n) = F(n-1) + F(n-2)，終止條件是 F(0) = 0、F(1) = 1。
+
+- 照定義寫遞迴：最直覺，但跟爬樓梯一樣會重複計算。
+- 從小算到大：只需要前兩項，所以用兩個變數 `a`、`b`，每一圈往前推一格。
+
+這題和爬樓梯是同一個數列：爬樓梯是 1、2、3、5、8，費氏是 0、1、1、2、3、5、8，**爬樓梯的 f(n) = F(n+1)**。
+
+**解法二：迴圈，只留最後兩個數字**
+
 - 開始時 `a` 是 F(0)、`b` 是 F(1)。
 - 每跑一圈往前推一格；跑 n 圈之後，`a` 是 F(n)。
 - 迴圈變數用不到，所以寫 `_`。
@@ -910,7 +868,10 @@ def fib_loop(n):
 
 <!-- /gen -->
 
-### 5. 複雜度
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -919,12 +880,12 @@ def fib_loop(n):
 
 **一句話怎麼講**：「照定義遞迴會重複算，是指數時間；改成迴圈只留前兩項，時間 O(n)、空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：回傳 `b` 而不是 `a`**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：回傳 `b` 而不是 `a`**
 
 ```python
 def fib_return_b(n):
@@ -946,12 +907,7 @@ print([fib_loop(n) for n in range(7)])
 
 整個數列往前錯了一格。寫完拿 n = 0、1 代進去檢查最快：F(0) 應該是 0。
 
-</details>
-
 **錯誤 2：終止條件只寫 `n == 0`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error RecursionError -->
 
@@ -974,12 +930,10 @@ RecursionError: maximum recursion depth exceeded
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：遞迴版可以不改成迴圈，但變快嗎？**
-
-<details>
-<summary>答案</summary>
 
 加記憶化。Python 內建 `functools.cache`，掛在函式上就會自動把算過的結果存起來：
 
@@ -1003,12 +957,7 @@ print(fib_cached(50))
 
 時間變 O(n)，但遞迴深度一樣是 n，n 太大還是會超過遞迴深度上限。面試時先問能不能用內建工具；不行就自己用 dict 存（見 3.1 解法二）。
 
-</details>
-
 **追問 2：印出前 n 個費氏數？**
-
-<details>
-<summary>答案</summary>
 
 ```python
 def fib_first(n):
@@ -1040,7 +989,7 @@ print(fib_first(0))
 
 > 練習：[`practice/ch03_05_factorial.py`](practice/ch03_05_factorial.py) · 自我檢查：`python3 scripts/check.py ch03_05`
 
-### 1. 題目
+### 題目
 
 回傳 n! = 1 × 2 × … × n，規定 0! = 1。
 
@@ -1050,7 +999,26 @@ print(fib_first(0))
 | `n = 1` | `1` |
 | `n = 0` | `1` |
 
-### 2. 開口先確認
+### 解法
+
+**寫法一：遞迴**
+
+```python
+def factorial_recursive(n):
+    if n <= 1:
+        return 1
+    return n * factorial_recursive(n - 1)
+```
+
+**寫法二：迴圈**
+
+```python
+def factorial_loop(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+```
 
 <details>
 <summary>該反問的邊界</summary>
@@ -1063,23 +1031,15 @@ print(fib_first(0))
 
 </details>
 
-### 3. 規律與做法
+<details>
+<summary>規律與做法</summary>
 
 - **遞迴**：n! = n × (n-1)!，終止條件是 n <= 1 時回傳 1（同時處理了 0 和 1）。
 - **迴圈**：`result` 從 1 開始，乘上 2、3、…、n。
 
 這題的遞迴**不會重複計算**：每一層只呼叫自己一次，是一條直線，不是樹。所以遞迴版和迴圈版時間一樣是 O(n)，差在遞迴要 O(n) 的呼叫堆疊空間。
 
-### 4. 程式
-
 **寫法一：遞迴**
-
-```python
-def factorial_recursive(n):
-    if n <= 1:
-        return 1
-    return n * factorial_recursive(n - 1)
-```
 
 呼叫是一條直線，沒有重複：
 
@@ -1098,17 +1058,12 @@ factorial_recursive(4) → 24
 
 **寫法二：迴圈**
 
-```python
-def factorial_loop(n):
-    result = 1
-    for i in range(2, n + 1):
-        result *= i
-    return result
-```
-
 `range(2, n + 1)`：乘 1 沒有意義，所以從 2 開始；n = 0 或 1 時迴圈一次都不跑，直接回傳 1。
 
-### 5. 複雜度
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1117,12 +1072,12 @@ def factorial_loop(n):
 
 **一句話怎麼講**：「乘 n 次，時間 O(n)；遞迴版要 n 層呼叫堆疊，所以空間 O(n)，迴圈版是 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：`result` 從 0 開始**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：`result` 從 0 開始**
 
 ```python
 def factorial_start_zero(n):
@@ -1142,12 +1097,7 @@ print(factorial_start_zero(5), factorial_loop(5))
 
 乘法的起點是 1，加法的起點才是 0。
 
-</details>
-
 **錯誤 2：`range(1, n)` 少乘了 n**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def factorial_off_by_one(n):
@@ -1167,12 +1117,7 @@ print(factorial_off_by_one(5), factorial_loop(5))
 
 算出來的是 4!。
 
-</details>
-
 **錯誤 3：沒有終止條件**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error RecursionError -->
 
@@ -1191,12 +1136,10 @@ RecursionError: maximum recursion depth exceeded
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：n 很大時遞迴版會怎樣？**
-
-<details>
-<summary>答案</summary>
 
 遞迴深度是 n，超過 Python 預設的上限 1000 就會報錯。迴圈版沒問題：
 
@@ -1224,12 +1167,7 @@ print(len(str(factorial_loop(1500))), "位數")
 
 可以用 `sys.setrecursionlimit` 調高上限，但治標不治本，面試時說「改成迴圈」比較好。
 
-</details>
-
 **追問 2：負數要怎麼處理？**
-
-<details>
-<summary>答案</summary>
 
 負數沒有階乘，比較好的做法是丟出錯誤，讓呼叫的人知道輸入不合法。內建的 `math.factorial` 就是這樣：
 
@@ -1261,7 +1199,7 @@ ValueError: factorial() not defined for negative values
 
 > 練習：[`practice/ch03_06_power.py`](practice/ch03_06_power.py) · 自我檢查：`python3 scripts/check.py ch03_06`
 
-### 1. 題目
+### 題目
 
 不用 `**` 和 `pow()`，回傳 `base` 的 `exp` 次方。
 
@@ -1271,27 +1209,7 @@ ValueError: factorial() not defined for negative values
 | `base = 3, exp = 0` | `1` |
 | `base = -2, exp = 3` | `-8` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以用 `**` 嗎？ | 可以的話一行就好，題目就沒意義了，通常是不行 | 不行 |
-| `exp` 會是負數嗎？小數呢？ | 負次方要變成倒數，回傳 float | `exp` 是 >= 0 的整數 |
-| `exp` 會很大嗎？ | 很大時要用快速冪 | 可能很大 |
-
-</details>
-
-### 3. 規律與做法
-
-- **迴圈**：`result` 從 1 開始，乘 `exp` 次 `base`。
-- **快速冪**：先算一半 `half = base^(exp // 2)`，偶數回傳 `half * half`，奇數再多乘一個 `base`。終止條件是 `exp == 0` 回傳 1。
-
-關鍵是 `half` 只算一次、存起來用兩次。如果寫成「呼叫兩次自己再相乘」，就退回 O(n) 了（見常見錯誤 1）。
-
-### 4. 程式
+### 解法
 
 **用內建**（面試官沒禁止時）
 
@@ -1334,7 +1252,29 @@ print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 可以用 `**` 嗎？ | 可以的話一行就好，題目就沒意義了，通常是不行 | 不行 |
+| `exp` 會是負數嗎？小數呢？ | 負次方要變成倒數，回傳 float | `exp` 是 >= 0 的整數 |
+| `exp` 會很大嗎？ | 很大時要用快速冪 | 可能很大 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **迴圈**：`result` 從 1 開始，乘 `exp` 次 `base`。
+- **快速冪**：先算一半 `half = base^(exp // 2)`，偶數回傳 `half * half`，奇數再多乘一個 `base`。終止條件是 `exp == 0` 回傳 1。
+
+關鍵是 `half` 只算一次、存起來用兩次。如果寫成「呼叫兩次自己再相乘」，就退回 O(n) 了（見常見錯誤 1）。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1343,12 +1283,12 @@ print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
 
 **一句話怎麼講**：「迴圈要乘 exp 次，是 O(n)；快速冪每次把次方砍一半，只要 log n 層，是 O(log n)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：一半算了兩次**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：一半算了兩次**
 
 ```python
 calls = 0
@@ -1381,12 +1321,7 @@ print(power_twice(2, 10), "呼叫", calls, "次")
 
 <!-- /gen -->
 
-</details>
-
 **錯誤 2：用 `/` 而不是 `//`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error RecursionError -->
 
@@ -1410,12 +1345,7 @@ RecursionError: maximum recursion depth exceeded
 
 `exp / 2` 會得到小數（10 → 5.0 → 2.5 → 1.25 …），永遠不會剛好等於 0，遞迴停不下來。整數除法要用 `//`。
 
-</details>
-
 **錯誤 3：奇數忘了多乘一個 `base`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def power_forget_odd(base, exp):
@@ -1437,12 +1367,10 @@ print(power_forget_odd(2, 10), power_fast(2, 10))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：`exp` 是負數怎麼辦？**
-
-<details>
-<summary>答案</summary>
 
 `base` 的負 n 次方 = 1 / `base` 的 n 次方。先算正的，再取倒數；`base` 是 0 時沒有意義，要先擋掉：
 
@@ -1461,12 +1389,7 @@ print(power_signed(2, -3), power_signed(2, 3))
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：快速冪可以不用遞迴嗎？**
-
-<details>
-<summary>答案</summary>
 
 可以，看 `exp` 的二進位：每一輪 `base` 自乘一次（變成 base^1、base^2、base^4…），`exp` 的最低位是 1 就把目前的 `base` 乘進答案。
 
@@ -1501,7 +1424,7 @@ print(power_fast_loop(2, 10), power_fast_loop(3, 5), power_fast_loop(5, 0))
 
 > 練習：[`practice/ch03_07_digit_sum.py`](practice/ch03_07_digit_sum.py) · 自我檢查：`python3 scripts/check.py ch03_07`
 
-### 1. 題目
+### 題目
 
 回傳整數 n 每一位數字的和，負數忽略負號。
 
@@ -1511,27 +1434,7 @@ print(power_fast_loop(2, 10), power_fast_loop(3, 5), power_fast_loop(5, 0))
 | `n = 0` | `0` |
 | `n = -507` | `12` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以轉成字串嗎？ | 轉字串最簡單，面試官常要你用數學做 | 兩種都寫 |
-| 會給負數嗎？ | 負數用 `%`、`//` 會出現意外的結果（見常見錯誤 1） | 會，忽略負號 |
-| 輸入是 int 還是字串？ | 字串的話直接走訪每個字元 | int |
-
-</details>
-
-### 3. 規律與做法
-
-- `n % 10` 拿到個位數，`n // 10` 去掉個位數。
-- 重複到 `n` 變成 0。
-- 負數先用 `abs()` 轉正。
-- 遞迴版：一個數的各位數和 = 個位數 + 「去掉個位數之後」的各位數和；終止條件是只剩一位數（`n < 10`）。
-
-### 4. 程式
+### 解法
 
 **用內建：轉成字串**
 
@@ -1576,18 +1479,40 @@ for n in (1234, 0, -507, 9):
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 可以轉成字串嗎？ | 轉字串最簡單，面試官常要你用數學做 | 兩種都寫 |
+| 會給負數嗎？ | 負數用 `%`、`//` 會出現意外的結果（見常見錯誤 1） | 會，忽略負號 |
+| 輸入是 int 還是字串？ | 字串的話直接走訪每個字元 | int |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- `n % 10` 拿到個位數，`n // 10` 去掉個位數。
+- 重複到 `n` 變成 0。
+- 負數先用 `abs()` 轉正。
+- 遞迴版：一個數的各位數和 = 個位數 + 「去掉個位數之後」的各位數和；終止條件是只剩一位數（`n < 10`）。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 時間 O(位數) = O(log n)（以 10 為底），因為每一圈 n 除以 10；迴圈版空間 O(1)，遞迴版 O(位數)。
 
 **一句話怎麼講**：「每一圈去掉一位數，跑的次數是位數，也就是 O(log n)；空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：負數沒有先取絕對值**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：負數沒有先取絕對值**
 
 Python 的 `%` 和 `//` 遇到負數，結果跟直覺不一樣：
 
@@ -1620,12 +1545,7 @@ print(digit_sum_no_abs(-507))
 
 寫成 `while n > 0` 不會無窮迴圈，但負數會直接回傳 0。兩種都要先 `abs()`。
 
-</details>
-
 **錯誤 2：字串版沒有處理負號**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error ValueError -->
 
@@ -1646,12 +1566,10 @@ ValueError: invalid literal for int() with base 10: '-'
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：一直加到剩一位數為止？**（例如 38 → 3 + 8 = 11 → 1 + 1 = 2）
-
-<details>
-<summary>答案</summary>
 
 外面再包一層迴圈，結果還是兩位數以上就繼續加：
 
@@ -1673,12 +1591,7 @@ print(digital_root(38), digital_root(9875), digital_root(0))
 
 數學上有 O(1) 的公式（n 不是 0 時答案是 `1 + (n - 1) % 9`），面試時知道有這回事就好。
 
-</details>
-
 **追問 2：反過來，把各位數倒過來排（1234 → 4321）？**
-
-<details>
-<summary>答案</summary>
 
 同樣用 `% 10` 拿個位數，但不是加起來，而是「答案乘 10 再加上個位數」，見[第 4 章的反轉整數](04-numbers.md)。
 

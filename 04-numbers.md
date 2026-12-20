@@ -21,7 +21,7 @@
 
 > 練習：[`practice/ch04_01_fizzbuzz.py`](practice/ch04_01_fizzbuzz.py) · 自我檢查：`python3 scripts/check.py ch04_01`
 
-### 1. 題目
+### 題目
 
 回傳 1 到 n 的字串 list：3 的倍數換成 `"Fizz"`，5 的倍數換成 `"Buzz"`，同時是 3 和 5 的倍數換成 `"FizzBuzz"`，其他的放數字本身（轉成字串）。
 
@@ -31,35 +31,7 @@
 | `n = 15` | 前 14 個之後，最後一個是 `"FizzBuzz"` |
 | `n = 0` | `[]` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- **15 的倍數要先判斷**。如果先檢查 3 的倍數，15 會被當成 `"Fizz"` 就結束了。
-- 從 **1** 開始，到 **n（含）** 結束。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 要回傳 list，還是直接印出來？ | 回傳和 print 寫法不同 | 回傳字串 list，要印再一行一行 print |
-| 數字要轉成字串嗎？ | list 裡混著 int 和 str，比對時會不相等 | 全部是字串 |
-| n 是 0 時回傳什麼？ | 邊界 | 空 list |
-
-</details>
-
-### 3. 規律與做法
-
-- 「是 3 的倍數」就是 `i % 3 == 0`。
-- 「同時是 3 和 5 的倍數」就是「是 15 的倍數」，`i % 15 == 0`。
-- **解法一**：`if` / `elif` 由最嚴格的條件開始判斷：15 → 3 → 5 → 其他。
-- **解法二**：不用 `elif`，3 的倍數就接上 `"Fizz"`，5 的倍數就接上 `"Buzz"`，兩個都是自然就變成 `"FizzBuzz"`；最後還是空字串才放數字。這樣不用煩惱判斷順序，規則變多也好加。
-
-### 4. 程式
+### 解法
 
 **解法一：if / elif，15 的倍數最先判斷**
 
@@ -107,8 +79,6 @@ True []
 ```
 <!-- /output -->
 
-題目如果說「印出來」，就一行一行 print：
-
 ```python
 for word in fizzbuzz_if(5):
     print(word)
@@ -124,18 +94,52 @@ Buzz
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- **15 的倍數要先判斷**。如果先檢查 3 的倍數，15 會被當成 `"Fizz"` 就結束了。
+- 從 **1** 開始，到 **n（含）** 結束。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 要回傳 list，還是直接印出來？ | 回傳和 print 寫法不同 | 回傳字串 list，要印再一行一行 print |
+| 數字要轉成字串嗎？ | list 裡混著 int 和 str，比對時會不相等 | 全部是字串 |
+| n 是 0 時回傳什麼？ | 邊界 | 空 list |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 「是 3 的倍數」就是 `i % 3 == 0`。
+- 「同時是 3 和 5 的倍數」就是「是 15 的倍數」，`i % 15 == 0`。
+- **解法一**：`if` / `elif` 由最嚴格的條件開始判斷：15 → 3 → 5 → 其他。
+- **解法二**：不用 `elif`，3 的倍數就接上 `"Fizz"`，5 的倍數就接上 `"Buzz"`，兩個都是自然就變成 `"FizzBuzz"`；最後還是空字串才放數字。這樣不用煩惱判斷順序，規則變多也好加。
+
+**解法二：把字串接起來**
+
+題目如果說「印出來」，就一行一行 print：
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 時間 O(n)，每個數字判斷常數次；空間 O(n)，存回傳的 list。
 
 **一句話怎麼講**：「每個數字做固定幾次取餘數，時間 O(n)；回傳的 list 有 n 個元素，空間 O(n)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：先判斷 3 的倍數**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：先判斷 3 的倍數**
 
 ```python
 def fizzbuzz_wrong_order(n):
@@ -162,12 +166,7 @@ Fizz FizzBuzz
 
 15 在第一個 `if` 就被攔下來了，`FizzBuzz` 那一支永遠不會執行。
 
-</details>
-
 **錯誤 2：`range(n)` 從 0 開始**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def fizzbuzz_from_zero(n):
@@ -196,12 +195,7 @@ print(fizzbuzz_if(5))
 
 0 是任何數的倍數，所以第一個變成 `"FizzBuzz"`，而且少了 n 本身。要寫 `range(1, n + 1)`。
 
-</details>
-
 **錯誤 3：數字沒有轉成字串**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def fizzbuzz_no_str(n):
@@ -232,12 +226,10 @@ False
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：再加一條規則，7 的倍數要接上 `"Bazz"`？**
-
-<details>
-<summary>答案</summary>
 
 解法二的好處就在這裡：不用重排判斷順序。規則多的時候，乾脆把規則放進 list：
 
@@ -266,12 +258,7 @@ FizzBazz FizzBuzzBazz
 
 如果用解法一的 `if` / `elif`，三條規則的組合有 7 種，要寫 7 個條件而且順序不能錯。
 
-</details>
-
 **追問 2：不准用 `%`？**
-
-<details>
-<summary>答案</summary>
 
 用兩個計數器，每一圈加 1，數到 3（或 5）就歸零：
 
@@ -314,7 +301,7 @@ True
 
 > 練習：[`practice/ch04_02_is_prime.py`](practice/ch04_02_is_prime.py) · 自我檢查：`python3 scripts/check.py ch04_02`
 
-### 1. 題目
+### 題目
 
 判斷整數 n 是不是質數：大於 1，而且只能被 1 和自己整除。
 
@@ -325,34 +312,7 @@ True
 | `n = 2` | `True` |
 | `n = 1` | `False` |
 
-### 2. 開口先確認
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- **1 不是質數**，0 和負數也不是。忘了處理的話，迴圈一次都不跑，會直接回傳 True。
-- 2 是質數，而且是唯一的偶數質數。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 會給 0、1、負數嗎？ | 要先擋掉 | 會，都回傳 False |
-| n 最大多少？ | 很大時要用根號 n 的版本 | 可能很大 |
-| 只判斷一個數，還是很多個？ | 很多個時改用篩法（見 [4.3](#43-列出-n-以內的質數常考)） | 只判斷一個 |
-
-</details>
-
-### 3. 規律與做法
-
-- 先處理 n < 2：直接回傳 False。
-- **解法一**：i 從 2 試到 n-1，只要 `n % i == 0` 就回傳 False；全部試完都沒有，回傳 True。
-- **解法二**：i 只試到 `i * i <= n`。用 `i * i <= n` 而不是 `i <= sqrt(n)`，不需要 import，也沒有小數誤差。**等號不能漏**：25 = 5 × 5，要試到 5 才抓得到。
-
-### 4. 程式
+### 解法
 
 **解法一：從 2 試到 n - 1**
 
@@ -392,7 +352,36 @@ True True False
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>容易看錯的地方</summary>
+
+- **1 不是質數**，0 和負數也不是。忘了處理的話，迴圈一次都不跑，會直接回傳 True。
+- 2 是質數，而且是唯一的偶數質數。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 會給 0、1、負數嗎？ | 要先擋掉 | 會，都回傳 False |
+| n 最大多少？ | 很大時要用根號 n 的版本 | 可能很大 |
+| 只判斷一個數，還是很多個？ | 很多個時改用篩法（見 [4.3](#43-列出-n-以內的質數常考)） | 只判斷一個 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 先處理 n < 2：直接回傳 False。
+- **解法一**：i 從 2 試到 n-1，只要 `n % i == 0` 就回傳 False；全部試完都沒有，回傳 True。
+- **解法二**：i 只試到 `i * i <= n`。用 `i * i <= n` 而不是 `i <= sqrt(n)`，不需要 import，也沒有小數誤差。**等號不能漏**：25 = 5 × 5，要試到 5 才抓得到。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -401,12 +390,12 @@ True True False
 
 **一句話怎麼講**：「因數是成對出現的，比較小的那個一定不超過根號 n，所以只要試到根號 n，時間從 O(n) 降到 O(√n)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：條件寫成 `i * i < n`，漏了等號**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：條件寫成 `i * i < n`，漏了等號**
 
 ```python
 def is_prime_lt(n):
@@ -430,12 +419,7 @@ True True True
 
 質數的平方全部被判成質數。
 
-</details>
-
 **錯誤 2：沒有處理 n < 2**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def is_prime_no_guard(n):
@@ -455,12 +439,7 @@ True True True
 
 `range(2, 1)` 是空的，迴圈不跑，直接走到 `return True`。
 
-</details>
-
 **錯誤 3：在迴圈裡太早回傳 True**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def is_prime_early_return(n):
@@ -486,12 +465,10 @@ print([k for k in range(2, 20) if is_prime_early_return(k)])
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：還能再快一點嗎？**
-
-<details>
-<summary>答案</summary>
 
 2 以外的偶數都不是質數，所以先處理 2，之後只試奇數，次數再少一半（還是 O(√n)）：
 
@@ -517,12 +494,7 @@ print([k for k in range(30) if is_prime_odd(k)])
 ```
 <!-- /output -->
 
-</details>
-
 **追問 2：要判斷 1 到 100 萬每個數是不是質數？**
-
-<details>
-<summary>答案</summary>
 
 一個一個呼叫是 O(n√n)。改用篩法一次找出全部，O(n log log n)，見 [4.3](#43-列出-n-以內的質數常考)。
 
@@ -536,7 +508,7 @@ print([k for k in range(30) if is_prime_odd(k)])
 
 > 練習：[`practice/ch04_03_primes_up_to.py`](practice/ch04_03_primes_up_to.py) · 自我檢查：`python3 scripts/check.py ch04_03`
 
-### 1. 題目
+### 題目
 
 回傳 2 到 n（含 n）之間所有的質數，由小到大。
 
@@ -546,26 +518,7 @@ print([k for k in range(30) if is_prime_odd(k)])
 | `n = 2` | `[2]` |
 | `n = 1` | `[]` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 包不包含 n？ | n 剛好是質數時答案差一個 | 包含 |
-| n < 2 回傳什麼？ | 邊界 | 空 list |
-| n 最大多少？ | n 大時一個一個判斷太慢，要用篩法 | 可能到百萬 |
-
-</details>
-
-### 3. 規律與做法
-
-- **解法一**：k 從 2 跑到 n，每個都用 4.2 的方法判斷一次，是質數就加進答案。
-- **解法二（篩法）**：開一個長度 `n + 1` 的 list，`prime[k]` 代表 k 還沒被劃掉。i 從 2 跑到 n：如果 `prime[i]` 還是 True，i 就是質數，加進答案，再把 `i * i`、`i * i + i`、… 都設成 False。
-- 篩法的好處：每個合數只會被它的質因數劃掉，不用對每個數都從頭試除。
-
-### 4. 程式
+### 解法
 
 **解法一：每個數字都判斷一次**（`is_prime` 同 4.2 解法二）
 
@@ -603,9 +556,6 @@ def primes_sieve(n):
     return result
 ```
 
-- `range(i * i, n + 1, i)`：從 `i * i` 開始，每次跳 i 格，`n + 1` 才會包含 n。
-- n < 2 時 `range(2, n + 1)` 是空的，直接回傳空 list。
-
 ```python
 print(primes_basic(30))
 print(primes_sieve(30))
@@ -620,7 +570,33 @@ print(primes_sieve(2), primes_sieve(1), len(primes_sieve(1000)))
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 包不包含 n？ | n 剛好是質數時答案差一個 | 包含 |
+| n < 2 回傳什麼？ | 邊界 | 空 list |
+| n 最大多少？ | n 大時一個一個判斷太慢，要用篩法 | 可能到百萬 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **解法一**：k 從 2 跑到 n，每個都用 4.2 的方法判斷一次，是質數就加進答案。
+- **解法二（篩法）**：開一個長度 `n + 1` 的 list，`prime[k]` 代表 k 還沒被劃掉。i 從 2 跑到 n：如果 `prime[i]` 還是 True，i 就是質數，加進答案，再把 `i * i`、`i * i + i`、… 都設成 False。
+- 篩法的好處：每個合數只會被它的質因數劃掉，不用對每個數都從頭試除。
+
+**解法二：篩法**
+
+- `range(i * i, n + 1, i)`：從 `i * i` 開始，每次跳 i 格，`n + 1` 才會包含 n。
+- n < 2 時 `range(2, n + 1)` 是空的，直接回傳空 list。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -629,12 +605,12 @@ print(primes_sieve(2), primes_sieve(1), len(primes_sieve(1000)))
 
 **一句話怎麼講**：「逐一判斷是 n 個數各試到根號 n，O(n√n)；篩法每個合數只被它的質因數劃掉，大約 O(n log log n)，代價是要一個長度 n 的 list。」
 
-### 6. 常見錯誤
-
-**錯誤 1：`range` 的終點少了 n**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：`range` 的終點少了 n**
 
 ```python
 def primes_sieve_wrong_end(n):
@@ -660,12 +636,7 @@ print(primes_sieve(25))
 
 劃倍數時用 `range(i * i, n, i)`，n 本身永遠不會被劃掉，25 就變成質數了。
 
-</details>
-
 **錯誤 2：list 只開 n 格**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error IndexError -->
 
@@ -693,12 +664,10 @@ IndexError: list assignment index out of range
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：只要知道 n 以內有幾個質數？**
-
-<details>
-<summary>答案</summary>
 
 一樣用篩法，最後回傳長度，或者在迴圈裡計數就好，不用存 list：
 
@@ -724,12 +693,7 @@ print(count_primes(10), count_primes(100), count_primes(1))
 
 LeetCode 204 是「小於 n」，不含 n，要先問清楚。
 
-</details>
-
 **追問 2：要前 k 個質數，不知道 n 是多少？**
-
-<details>
-<summary>答案</summary>
 
 不知道上限就不能開篩法的 list，改用解法一的想法，一個一個試，找到 k 個就停：
 
@@ -762,7 +726,7 @@ print(first_k_primes(10))
 
 > 練習：[`practice/ch04_04_gcd_lcm.py`](practice/ch04_04_gcd_lcm.py) · 自我檢查：`python3 scripts/check.py ch04_04`
 
-### 1. 題目
+### 題目
 
 - `gcd(a, b)`：同時整除 a 和 b 的最大整數（Greatest Common Divisor）。
 - `lcm(a, b)`：同時是 a 和 b 倍數的最小正整數（Least Common Multiple）；有一個是 0 時回傳 0。
@@ -774,28 +738,7 @@ print(first_k_primes(10))
 | `gcd(0, 5)` | `5` |
 | `lcm(4, 6)` | `12` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以用 `math.gcd` 嗎？ | 可以的話一行就好 | 不行，要自己寫 |
-| 會有 0 嗎？ | gcd(0, 5) 是 5、gcd(0, 0) 是 0；lcm 有 0 時是 0 | 會 |
-| 會有負數嗎？ | 負數要先取絕對值 | 都 >= 0 |
-
-</details>
-
-### 3. 規律與做法
-
-- **解法一**：d 從 `min(a, b)` 往下試，第一個同時整除 a 和 b 的就是最大公因數。有一個是 0 時迴圈不會跑，答案是另一個數。
-- **解法二（輾轉相除法）**：gcd(a, b) = gcd(b, a % b)，一直做到 b 是 0，這時的 a 就是答案。
-  - 為什麼成立：能同時整除 a 和 b 的數，也一定能整除 `a % b`（a 減掉 b 的倍數剩下的部分），所以兩組數字的公因數完全一樣。
-  - 為什麼會停：`a % b` 一定比 b 小，數字每一輪都變小，最後一定會到 0。
-- **lcm**：a × b = gcd × lcm，所以 lcm = a × b ÷ gcd。寫成 `a // gcd * b`，先除再乘，中間的數字比較小。
-
-### 4. 程式
+### 解法
 
 **用內建**
 
@@ -849,7 +792,30 @@ for a, b in [(12, 18), (7, 5), (0, 5), (48, 180)]:
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 可以用 `math.gcd` 嗎？ | 可以的話一行就好 | 不行，要自己寫 |
+| 會有 0 嗎？ | gcd(0, 5) 是 5、gcd(0, 0) 是 0；lcm 有 0 時是 0 | 會 |
+| 會有負數嗎？ | 負數要先取絕對值 | 都 >= 0 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **解法一**：d 從 `min(a, b)` 往下試，第一個同時整除 a 和 b 的就是最大公因數。有一個是 0 時迴圈不會跑，答案是另一個數。
+- **解法二（輾轉相除法）**：gcd(a, b) = gcd(b, a % b)，一直做到 b 是 0，這時的 a 就是答案。
+  - 為什麼成立：能同時整除 a 和 b 的數，也一定能整除 `a % b`（a 減掉 b 的倍數剩下的部分），所以兩組數字的公因數完全一樣。
+  - 為什麼會停：`a % b` 一定比 b 小，數字每一輪都變小，最後一定會到 0。
+- **lcm**：a × b = gcd × lcm，所以 lcm = a × b ÷ gcd。寫成 `a // gcd * b`，先除再乘，中間的數字比較小。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -859,12 +825,12 @@ for a, b in [(12, 18), (7, 5), (0, 5), (48, 180)]:
 
 **一句話怎麼講**：「往下試最多要試 min(a, b) 次；輾轉相除每兩輪數字至少減半，所以是 O(log n)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：lcm 忘了除以 gcd**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：lcm 忘了除以 gcd**
 
 ```python
 def lcm_wrong(a, b):
@@ -881,12 +847,7 @@ print(lcm_wrong(4, 6), lcm(4, 6))
 
 a × b 是公倍數，但不一定是**最小的**；只有兩數互質（gcd 是 1）時才剛好相等。
 
-</details>
-
 **錯誤 2：往下試時沒有試到 1**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def gcd_loop_wrong(a, b):
@@ -906,12 +867,7 @@ print(gcd_loop_wrong(7, 5), gcd_loop(7, 5))
 
 `range(..., 1, -1)` 停在 2，互質的兩個數找不到答案，掉到最後的 `return max(a, b)`。倒著數的 `range` 終點要寫 0 才會包含 1。
 
-</details>
-
 **錯誤 3：迴圈條件裡先算 `a % b`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 <!-- verify: error ZeroDivisionError -->
 
@@ -936,12 +892,10 @@ ZeroDivisionError: integer modulo by zero
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：三個以上的數字的 gcd？**
-
-<details>
-<summary>答案</summary>
 
 gcd(a, b, c) = gcd(gcd(a, b), c)，從左到右兩兩算：
 
@@ -963,12 +917,7 @@ print(gcd_many([12, 18, 24]), gcd_many([7, 14, 21]), gcd_many([5]))
 
 `result` 從 0 開始，因為 gcd(0, x) = x。
 
-</details>
-
 **追問 2：輾轉相除可以寫成遞迴嗎？**
-
-<details>
-<summary>答案</summary>
 
 ```python
 def gcd_recursive(a, b):
@@ -987,12 +936,7 @@ print(gcd_recursive(48, 180))
 
 終止條件是 b 等於 0，跟迴圈版的 `while b != 0` 是同一件事。
 
-</details>
-
 **追問 3：lcm 為什麼寫成 `a // gcd * b`，不寫 `a * b // gcd`？**
-
-<details>
-<summary>答案</summary>
 
 兩個結果一樣，但先除的話中間的數字比較小。Python 的 int 不會溢位，所以差別不大；在 C++、Java 這類整數有上限的語言，`a * b` 可能先溢位。面試時講得出這點是加分。
 
@@ -1006,7 +950,7 @@ print(gcd_recursive(48, 180))
 
 > 練習：[`practice/ch04_05_reverse_integer.py`](practice/ch04_05_reverse_integer.py) · 自我檢查：`python3 scripts/check.py ch04_05`
 
-### 1. 題目
+### 題目
 
 把整數的位數倒過來，負數保留負號，反轉後開頭的 0 會消失。
 
@@ -1017,29 +961,7 @@ print(gcd_recursive(48, 180))
 | `120` | `21` |
 | `0` | `0` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以轉成字串嗎？ | 轉字串最簡單，面試官常要用數學做 | 兩種都寫 |
-| 負數怎麼處理？ | 負號不是數字，要另外處理 | 保留負號 |
-| 結尾的 0 呢？ | 120 反轉是 021，也就是 21 | 消失 |
-| 有範圍限制嗎？ | LeetCode 7 規定超出 32 位元範圍要回傳 0 | 沒有（見追問 1） |
-
-</details>
-
-### 3. 規律與做法
-
-- **轉字串**：`str(abs(x))[::-1]` 反轉，再 `int()` 轉回來（開頭的 0 自動消失），最後補上負號。
-- **用數學**：
-  - 先記下正負號，x 取絕對值。
-  - `x % 10` 拿個位數，`result = result * 10 + 個位數`，`x //= 10` 去掉個位數，做到 x 是 0。
-  - 結尾的 0 會讓 result 在一開始乘 10 加 0，還是 0，所以自然消失。
-
-### 4. 程式
+### 解法
 
 **用內建：轉成字串再反轉**
 
@@ -1077,18 +999,42 @@ for x in [123, -123, 120, 0, 1000]:
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 可以轉成字串嗎？ | 轉字串最簡單，面試官常要用數學做 | 兩種都寫 |
+| 負數怎麼處理？ | 負號不是數字，要另外處理 | 保留負號 |
+| 結尾的 0 呢？ | 120 反轉是 021，也就是 21 | 消失 |
+| 有範圍限制嗎？ | LeetCode 7 規定超出 32 位元範圍要回傳 0 | 沒有（見追問 1） |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **轉字串**：`str(abs(x))[::-1]` 反轉，再 `int()` 轉回來（開頭的 0 自動消失），最後補上負號。
+- **用數學**：
+  - 先記下正負號，x 取絕對值。
+  - `x % 10` 拿個位數，`result = result * 10 + 個位數`，`x //= 10` 去掉個位數，做到 x 是 0。
+  - 結尾的 0 會讓 result 在一開始乘 10 加 0，還是 0，所以自然消失。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 時間 O(位數) = O(log x)，每一圈去掉一位數；空間 O(1)（字串版要 O(位數) 存字串）。
 
 **一句話怎麼講**：「每一圈處理一位數，跑的次數是位數，也就是 O(log n)，空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：字串版沒有處理負號**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：字串版沒有處理負號**
 
 <!-- verify: error ValueError -->
 
@@ -1109,12 +1055,7 @@ ValueError: invalid literal for int() with base 10: '321-'
 
 `str(-123)` 反轉是 `"321-"`，負號跑到最後面，`int()` 認不得。
 
-</details>
-
 **錯誤 2：數學版沒有取絕對值**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def reverse_int_no_abs(x):
@@ -1135,12 +1076,7 @@ print(reverse_int_no_abs(-123), reverse_int_math(-123))
 
 負數時 `x > 0` 一開始就是 False，直接回傳 0。條件改成 `x != 0` 也不行，負數用 `//` 永遠不會到 0（見[第 3 章 3.7](03-recursion.md#37-數字各位數加總必考)），會變成無窮迴圈。
 
-</details>
-
 **錯誤 3：忘了乘 10**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def reverse_int_no_shift(x):
@@ -1163,12 +1099,10 @@ print(reverse_int_no_shift(123))
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：超出 32 位元整數範圍要回傳 0（LeetCode 7）？**
-
-<details>
-<summary>答案</summary>
 
 Python 的 int 沒有上限，不會自己溢位，所以要自己檢查：
 
@@ -1192,12 +1126,7 @@ print(reverse_int_32(123), reverse_int_32(1534236469), reverse_int_32(-214748341
 
 1534236469 反轉是 9646324351，超過 2³¹ - 1（2147483647），回傳 0。
 
-</details>
-
 **追問 2：要保留開頭的 0（120 → "021"）？**
-
-<details>
-<summary>答案</summary>
 
 那就不能轉回 int，直接回傳字串：
 
@@ -1221,7 +1150,7 @@ print(str(120)[::-1], str(1000)[::-1])
 
 > 練習：[`practice/ch04_06_palindrome_number.py`](practice/ch04_06_palindrome_number.py) · 自我檢查：`python3 scripts/check.py ch04_06`
 
-### 1. 題目
+### 題目
 
 判斷整數 x 正著讀和倒著讀是不是一樣。負數不是回文（`"-121"` 倒過來是 `"121-"`）。
 
@@ -1233,25 +1162,7 @@ print(str(120)[::-1], str(1000)[::-1])
 | `10` | `False` |
 | `0` | `True` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 負數算不算？ | 負號只在前面，倒過來不一樣 | 不是回文 |
-| 可以轉成字串嗎？ | LeetCode 9 的進階要求是不轉字串 | 兩種都寫 |
-| 個位數呢？ | 一位數一定是回文，包括 0 | 是 |
-
-</details>
-
-### 3. 規律與做法
-
-- **轉字串**：負數直接 False；`s == s[::-1]`。
-- **用數學**：跟 [4.5](#45-反轉整數常考) 一樣把整個數字反轉，再跟原本的比。反轉的過程會把 x 一路除到 0，所以**要先把原本的值存起來**。
-
-### 4. 程式
+### 解法
 
 **用內建：轉成字串比較**
 
@@ -1293,18 +1204,38 @@ for x in [121, 123, -121, 10, 0, 1221]:
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 負數算不算？ | 負號只在前面，倒過來不一樣 | 不是回文 |
+| 可以轉成字串嗎？ | LeetCode 9 的進階要求是不轉字串 | 兩種都寫 |
+| 個位數呢？ | 一位數一定是回文，包括 0 | 是 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **轉字串**：負數直接 False；`s == s[::-1]`。
+- **用數學**：跟 [4.5](#45-反轉整數常考) 一樣把整個數字反轉，再跟原本的比。反轉的過程會把 x 一路除到 0，所以**要先把原本的值存起來**。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 時間 O(位數) = O(log x)；數學版空間 O(1)，字串版 O(位數)。
 
 **一句話怎麼講**：「把位數全部走一遍，時間 O(log n)；用數學反轉的話不用額外的字串，空間 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：沒有先存原本的 x**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：沒有先存原本的 x**
 
 ```python
 def is_palindrome_num_lost(x):
@@ -1327,12 +1258,7 @@ False True
 
 迴圈結束時 x 已經是 0，等於拿反轉後的數字跟 0 比，只有 0 本身會是 True。
 
-</details>
-
 **錯誤 2：用 `reversed()` 當成反轉後的字串**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def is_palindrome_num_reversed(x):
@@ -1354,12 +1280,10 @@ False
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：只反轉一半可以嗎？**
-
-<details>
-<summary>答案</summary>
 
 可以，而且反轉的數字不會比原本大（在有溢位問題的語言很重要）。一直從 x 拿個位數接到 `half`，直到 `half >= x`，這時剛好反轉了一半：
 
@@ -1386,12 +1310,7 @@ print([is_palindrome_num_half(x) for x in (121, 1221, 123, 10, 0, 7)])
 - 位數是奇數（121）：最後 `x` 是 1、`half` 是 12，中間那位在 `half` 的個位數，`half // 10` 去掉它再比。
 - 結尾是 0 的數（例如 10）要先擋掉：反轉時結尾的 0 會消失，不擋的話最後的比較會把 10 誤判成回文。
 
-</details>
-
 **追問 2：如果是字串的回文（例如忽略大小寫和標點）？**
-
-<details>
-<summary>答案</summary>
 
 那是[第 5 章「判斷回文」](05-strings.md#52-判斷回文常考)：用左右兩個指標往中間比，遇到不是英數字的字元就跳過。
 
@@ -1405,7 +1324,7 @@ print([is_palindrome_num_half(x) for x in (121, 1221, 123, 10, 0, 7)])
 
 > 練習：[`practice/ch04_07_leap_year.py`](practice/ch04_07_leap_year.py) · 自我檢查：`python3 scripts/check.py ch04_07`
 
-### 1. 題目
+### 題目
 
 判斷西元 `year` 是不是閏年。規則：
 
@@ -1420,31 +1339,7 @@ print([is_palindrome_num_half(x) for x in (121, 1221, 123, 10, 0, 7)])
 | `1900` | `False` |
 | `2000` | `True` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 規則是 4、100、400 這三條嗎？ | 很多人只記得「4 年一閏」 | 是 |
-| 可以用 `calendar.isleap` 嗎？ | 標準函式庫就有 | 不行，要自己寫 |
-| 年份會是 0 或負數嗎？ | 西元前的曆法不同 | 正整數 |
-
-</details>
-
-### 3. 規律與做法
-
-三條規則一條比一條特殊，**從最特殊的開始判斷**：
-
-1. 400 的倍數 → 一定是。
-2. 剩下的如果是 100 的倍數 → 一定不是。
-3. 剩下的如果是 4 的倍數 → 是。
-4. 其他 → 不是。
-
-寫成一個運算式：「是 4 的倍數」**而且**「不是 100 的倍數，**或**是 400 的倍數」。
-
-### 4. 程式
+### 解法
 
 **解法一：一層一層的 if**
 
@@ -1481,18 +1376,44 @@ for year in [2024, 2023, 1900, 2000, 2100]:
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 規則是 4、100、400 這三條嗎？ | 很多人只記得「4 年一閏」 | 是 |
+| 可以用 `calendar.isleap` 嗎？ | 標準函式庫就有 | 不行，要自己寫 |
+| 年份會是 0 或負數嗎？ | 西元前的曆法不同 | 正整數 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+三條規則一條比一條特殊，**從最特殊的開始判斷**：
+
+1. 400 的倍數 → 一定是。
+2. 剩下的如果是 100 的倍數 → 一定不是。
+3. 剩下的如果是 4 的倍數 → 是。
+4. 其他 → 不是。
+
+寫成一個運算式：「是 4 的倍數」**而且**「不是 100 的倍數，**或**是 400 的倍數」。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 時間 O(1)、空間 O(1)，最多做三次取餘數。
 
 **一句話怎麼講**：「最多三次取餘數，時間和空間都是 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：先判斷 4 的倍數**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：先判斷 4 的倍數**
 
 ```python
 def is_leap_wrong_order(year):
@@ -1515,12 +1436,7 @@ True False
 
 1900 在第一個 `if` 就回傳 True，後面「100 的倍數不是」那條永遠沒機會執行。跟 FizzBuzz 一樣：**先判斷最特殊的情況**。
 
-</details>
-
 **錯誤 2：忘了 400 那條**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def is_leap_no_400(year):
@@ -1537,12 +1453,10 @@ False True
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：標準函式庫有現成的嗎？**
-
-<details>
-<summary>答案</summary>
 
 `calendar.isleap`：
 
@@ -1560,12 +1474,7 @@ True False True
 
 面試先問能不能用；能用的話直接用，再講一次規則證明你懂。
 
-</details>
-
 **追問 2：某年的 2 月有幾天？列出某段期間的閏年？**
-
-<details>
-<summary>答案</summary>
 
 ```python
 def feb_days(year):
@@ -1596,7 +1505,7 @@ print([y for y in range(1896, 1913) if is_leap_bool(y)])
 
 > 練習：[`practice/ch04_08_sum_odd_even.py`](practice/ch04_08_sum_odd_even.py) · 自我檢查：`python3 scripts/check.py ch04_08`
 
-### 1. 題目
+### 題目
 
 1. 回傳 1 + 2 + … + n。
 2. 回傳 `(1 到 n 的奇數和, 1 到 n 的偶數和)`。
@@ -1607,28 +1516,7 @@ print([y for y in range(1896, 1913) if is_leap_bool(y)])
 | `n = 5` | `15` | `(9, 6)` |
 | `n = 0` | `0` | `(0, 0)` |
 
-### 2. 開口先確認
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| n 會是 0 或負數嗎？ | 0 的總和是 0；負數沒有定義 | n >= 0 |
-| n 會很大嗎？ | 很大時用公式，O(1) | 可能很大 |
-| 奇偶數和要用什麼格式回傳？ | tuple 的順序要講好 | (奇數和, 偶數和) |
-
-</details>
-
-### 3. 規律與做法
-
-- **總和，迴圈**：準備一個「目前的總和」，從 0 開始，讓 i 依序是 1 到 n，每次把 i 加進去。
-- **總和，遞迴**：「1 加到 4」=「1 加到 3」再加 4，一直拆到「1 加到 0」，那是 0，不用再拆。
-- **總和，公式**：`n * (n + 1) // 2`。用 `//`，n 和 n + 1 一定有一個是偶數，所以一定整除。
-- **奇偶數和，迴圈**：從 1 跑到 n，`i % 2 == 1` 加到奇數和，否則加到偶數和。
-- **奇偶數和，公式**：算出奇數和偶數各有幾個，代進上面兩個公式。
-
-### 4. 程式
+### 解法
 
 **總和，解法一：迴圈**
 
@@ -1694,7 +1582,30 @@ for n in [10, 5, 1, 0, 100]:
 ```
 <!-- /output -->
 
-### 5. 複雜度
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| n 會是 0 或負數嗎？ | 0 的總和是 0；負數沒有定義 | n >= 0 |
+| n 會很大嗎？ | 很大時用公式，O(1) | 可能很大 |
+| 奇偶數和要用什麼格式回傳？ | tuple 的順序要講好 | (奇數和, 偶數和) |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- **總和，迴圈**：準備一個「目前的總和」，從 0 開始，讓 i 依序是 1 到 n，每次把 i 加進去。
+- **總和，遞迴**：「1 加到 4」=「1 加到 3」再加 4，一直拆到「1 加到 0」，那是 0，不用再拆。
+- **總和，公式**：`n * (n + 1) // 2`。用 `//`，n 和 n + 1 一定有一個是偶數，所以一定整除。
+- **奇偶數和，迴圈**：從 1 跑到 n，`i % 2 == 1` 加到奇數和，否則加到偶數和。
+- **奇偶數和，公式**：算出奇數和偶數各有幾個，代進上面兩個公式。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
 
 | 寫法 | 時間 | 空間 |
 |---|---|---|
@@ -1704,12 +1615,12 @@ for n in [10, 5, 1, 0, 100]:
 
 **一句話怎麼講**：「迴圈要跑 n 次是 O(n)；遞迴也是 n 層，還要 O(n) 的呼叫堆疊；用公式只做幾次乘除，是 O(1)。」
 
-### 6. 常見錯誤
-
-**錯誤 1：公式用 `/`**
+</details>
 
 <details>
-<summary>程式和執行結果</summary>
+<summary>常見錯誤</summary>
+
+**錯誤 1：公式用 `/`**
 
 ```python
 def sum_formula_float(n):
@@ -1729,12 +1640,7 @@ False
 
 `/` 一定回傳 float：小的 n 只是多了 `.0`，很大的 n 會因為 float 的精度不夠而算錯。整數除法要用 `//`。
 
-</details>
-
 **錯誤 2：奇數的個數用 `n // 2`**
-
-<details>
-<summary>程式和執行結果</summary>
 
 ```python
 def odd_sum_wrong_count(n):
@@ -1756,12 +1662,10 @@ n 是偶數時剛好對，n 是奇數時少算了 n 本身。拿 n = 1 代進去
 
 </details>
 
-### 7. 追問與變化題
+<details>
+<summary>追問與變化題</summary>
 
 **追問 1：1 到 n 之間 3 或 5 的倍數的和？**
-
-<details>
-<summary>答案</summary>
 
 迴圈版直接判斷；公式版是「3 的倍數和 + 5 的倍數和 - 15 的倍數和」（15 的倍數被加了兩次，要扣掉一次）。k 的倍數和 = k × (1 + 2 + … + n // k)：
 
