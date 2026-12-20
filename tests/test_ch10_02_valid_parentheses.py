@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch08_03_valid_parentheses")
+m = load("ch10_02_valid_parentheses")
 
 ROUND_ONLY = {
     "": True,

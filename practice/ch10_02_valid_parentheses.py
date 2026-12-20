@@ -1,4 +1,4 @@
-"""8.3 用堆疊解括號配對【常考】
+"""10.2 括號配對【常考】
 
 字串 s 只包含 ()[]{} 這六種字元，判斷括號是不是正確配對：
 每個左括號都要被同種類的右括號關起來，而且後開的要先關。
@@ -11,8 +11,8 @@
     "(]" → False
     "" → True
 
-講義：08-techniques.md
-自我檢查：python3 scripts/check.py ch08_03
+講義：10-stack-queue.md
+自我檢查：python3 scripts/check.py ch10_02
 """
 
 
