@@ -96,7 +96,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 5 | [字串題](05-strings.md) | 【常考】 | 字串不能改，迴圈裡收集用 list + `join`；計數用 dict，頭尾比對用雙指標 | ⬜ |
 | 6 | [陣列題](06-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問 | ⬜ |
 | 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n) | ⬜ |
-| 8 | [常用的資料結構手法](08-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、stack 配對括號、雙指標；看到什麼題目該想到哪一個 | ⬜ |
+| 8 | [常用的資料結構手法](08-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
 | 9 | [Linked list](09-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
 | 10 | [Stack 和 Queue](10-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
 | 12 | [加分題](12-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；點到為止 | ⬜ |
