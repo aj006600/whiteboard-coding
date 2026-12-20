@@ -42,3 +42,20 @@ class PrintCase(unittest.TestCase):
                 f"\n{call} 印出來的和預期不同（· 是空格、↵ 是換行）\n"
                 f"--- 預期\n{visible(expected)}\n--- 實際\n{visible(got)}"
             )
+
+
+def linked(module, values):
+    """Build a linked list with module.ListNode, without relying on the code under test."""
+    head = None
+    for v in reversed(values):
+        head = module.ListNode(v, head)
+    return head
+
+
+def values_of(head, limit=100):
+    """Walk a linked list into a Python list; stop after `limit` nodes so a cycle cannot hang a test."""
+    out = []
+    while head and len(out) < limit:
+        out.append(head.val)
+        head = head.next
+    return out

@@ -97,7 +97,8 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 6 | [陣列題](06-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問 | ⬜ |
 | 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡和選擇排序都是 O(n²) | ⬜ |
 | 8 | [常用的資料結構手法](08-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、stack 配對括號、雙指標；看到什麼題目該想到哪一個 | ⬜ |
-| 9 | [加分題](09-bonus.md) | 【加分】 | 反轉 linked list（三個指標）、二元樹的三種走訪、排列的遞迴；點到為止 | ⬜ |
+| 9 | [Linked list](09-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
+| 10 | [加分題](10-bonus.md) | 【加分】 | 二元樹的三種走訪、排列的遞迴；點到為止 | ⬜ |
 
 | 其他檔案 | 內容 |
 |---|---|
@@ -183,14 +184,15 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ├── README.md                 # 導覽、練習方法、學習順序、版本、驗證
 ├── 00-basics.md              # 第 0 章：迴圈與遞迴、變數表、複雜度
 ├── 01-answer-flow.md         # 第 1 章：答題六步驟與現場狀況
-├── 02-patterns.md            # 第 2–9 章：題目，每題 7 個部分
+├── 02-patterns.md            # 第 2–10 章：題目，每題 7 個部分
 ├── 03-recursion.md
 ├── 04-numbers.md
 ├── 05-strings.md
 ├── 06-arrays.md
 ├── 07-search-sort.md
 ├── 08-techniques.md
-├── 09-bonus.md
+├── 09-linked-list.md
+├── 10-bonus.md
 ├── cheatsheet.md             # 一頁小抄
 ├── mock-interview.md         # 模擬題單 20 題
 ├── my-mistakes.md            # 面試狀況一頁式複習

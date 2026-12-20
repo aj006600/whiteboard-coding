@@ -1,4 +1,4 @@
-"""9.1 反轉 linked list【加分】
+"""9.4 反轉 linked list【常考】
 
 給一條 singly linked list 的頭節點 head，把整條 list 反轉，回傳新的頭節點。
 
@@ -7,25 +7,11 @@
     空的 list（head 是 None）→ None
     只有一個節點 7 → 7
 
-ListNode 的 __repr__ 只是為了 print 時看得到整條 list，面試時不用寫。
-
-講義：09-bonus.md
-自我檢查：python3 scripts/check.py ch09_01
+講義：09-linked-list.md
+自我檢查：python3 scripts/check.py ch09_04
 """
 
-
-class ListNode:
-    def __init__(self, val, next=None):
-        self.val = val
-        self.next = next
-
-    def __repr__(self):
-        vals = []
-        node = self
-        while node:
-            vals.append(str(node.val))
-            node = node.next
-        return " → ".join(vals)
+from solutions.ch09_01_linked_list_basics import ListNode, build_list  # 9.1 的節點和建 list 的工具
 
 
 def reverse_list_copy(head):
