@@ -28,21 +28,21 @@ AI 應用工程師技術面試的白板題。面試方式是邊講思路邊寫�
 
 ## 用 practice 和 tests 自我練習
 
-1. 打開 `practice/` 裡的題目檔，例如 [`practice/ch02_04_pyramid.py`](practice/ch02_04_pyramid.py)。檔案裡只有題目說明和函式簽名，每個函式的 docstring 寫了這個函式要用哪種寫法（例如「解法一：巢狀迴圈」）。
+1. 打開 `practice/` 裡的題目檔，例如 [`practice/ch02_02_pyramid.py`](practice/ch02_02_pyramid.py)。檔案裡只有題目說明和函式簽名，每個函式的 docstring 寫了這個函式要用哪種寫法（例如「解法一：巢狀迴圈」）。
 2. 直接在函式裡寫（docstring 留著沒關係）。**先在紙上寫，再打進檔案**，最接近面試現場。
 3. 跑這一題的測試：
 
 ```bash
-python3 scripts/check.py ch02_04
+python3 scripts/check.py ch02_02
 ```
 
 | 指令 | 作用 |
 |---|---|
-| `python3 scripts/check.py ch02_04` | 測一題（題號就是檔名的前段 `chNN_MM`） |
+| `python3 scripts/check.py ch02_02` | 測一題（題號就是檔名的前段 `chNN_MM`） |
 | `python3 scripts/check.py ch02` | 測整章 |
 | `python3 scripts/check.py` | 測全部 |
-| `python3 scripts/check.py --solutions ch02_04` | 改測參考解答（確認測試本身沒問題） |
-| `git checkout -- practice/ch02_04_pyramid.py` | 把練習檔還原成空白，重新練 |
+| `python3 scripts/check.py --solutions ch02_02` | 改測參考解答（確認測試本身沒問題） |
+| `git checkout -- practice/ch02_02_pyramid.py` | 把練習檔還原成空白，重新練 |
 
 - 一題通常有好幾個函式（直覺解、改進版、用內建、不用內建），測試**每個都會測**。只寫了其中一個時，其他的會顯示沒通過；最後一行會列出還沒通過的函式和案例數。
 - 印圖形的題目比對**完整輸出**，連行尾空格和換行都要一樣。沒通過時會把預期和實際並排印出，`·` 是空格、`↵` 是換行，多一個空格也看得出來。
@@ -116,7 +116,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 |---|---|
 | 15 分 | [cheatsheet.md](cheatsheet.md) 整頁 |
 | 25 分 | [第 1 章](01-answer-flow.md)：六步驟、卡住時、被糾正時、發現 bug 時 |
-| 50 分 | [第 2 章](02-patterns.md)：開頭的「推導方法」+ 2.1、2.3、2.4、2.6（每題看第 3、4 部分）；親手寫 `practice/ch02_04_pyramid.py` 跑 `check.py ch02_04` |
+| 50 分 | [第 2 章](02-patterns.md)：開頭的「推導方法」+ 2.1（含變化題 2 靠右對齊）、2.2、2.3（每題看第 3、4 部分）；親手寫 `practice/ch02_02_pyramid.py` 跑 `check.py ch02_02` |
 | 45 分 | [第 3 章](03-recursion.md) 3.1 爬樓梯全部（呼叫樹、四種寫法），照六步驟出聲講一次；親手寫兩個變數的版本跑 `check.py ch03_01` |
 | 30 分 | [mock-interview.md](mock-interview.md) 的 M1、M8、M9：計時、出聲 |
 | 15 分 | [my-mistakes.md](my-mistakes.md) 每頁的「下次開口前要先做的一件事」，再看一次 cheatsheet 第 5 節 |
@@ -125,7 +125,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 
 | 天 | 讀什麼 |
 |---|---|
-| 第 1 天 | 第 0、1 章 + 第 2 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 2.1、2.4、2.6、2.7、2.10 |
+| 第 1 天 | 第 0、1 章 + 第 2 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 2.1、2.2、2.3、2.4（變化題也要寫） |
 | 第 2 天 | 第 3 章全部（【必考】）：每題照六步驟出聲講一次；practice 寫 3.1、3.2、3.6。再看第 4、5 章每題的第 3、4、6 部分 |
 | 第 3 天 | 第 6、7、8 章每題的第 3、4、6 部分；第 9 章 9.1、9.2、9.4、9.5（linked list，先畫箭頭圖再寫）；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
 
@@ -134,8 +134,8 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 天 | 讀什麼 |
 |---|---|
 | 第 1 天 | 第 0、1 章：自己畫一次變數表和呼叫樹；把六步驟的句子唸熟 |
-| 第 2 天 | 第 2 章 2.1–2.6：每題 practice 兩種寫法都寫 |
-| 第 3 天 | 第 2 章 2.7–2.11、第 3 章 3.1–3.3 |
+| 第 2 天 | 第 2 章 2.1–2.3 和它們的變化題：每題 practice 兩種寫法都寫 |
+| 第 3 天 | 第 2 章 2.4–2.7、第 3 章 3.1–3.3 |
 | 第 4 天 | 第 3 章 3.4–3.7、第 4 章 |
 | 第 5 天 | 第 5、6 章：特別注意「用內建 / 不用內建」兩個版本都要會 |
 | 第 6 天 | 第 7、8 章、第 9 章 9.1–9.4（每題先畫箭頭圖再寫）；[mock-interview.md](mock-interview.md) A 組全部 |

@@ -9,6 +9,10 @@
 ****
 
 n = 0 時什麼都不印。
+
+變化題（同一個檔案）：
+    inverted_triangle_mul：倒直角三角形，第 1 行 n 個星號，每行少一個
+    right_aligned_mul：靠右對齊，第 i 行先印 n - i 個空格，再印 i 個星號
 """
 
 
@@ -24,3 +28,15 @@ def right_triangle_loop(n):
 def right_triangle_mul(n):
     for i in range(1, n + 1):
         print("*" * i)
+
+
+# 變化題 1：倒直角三角形，第 i 行 n - i + 1 個星號
+def inverted_triangle_mul(n):
+    for i in range(1, n + 1):
+        print("*" * (n - i + 1))
+
+
+# 變化題 2：靠右對齊，第 i 行 n - i 個空格 + i 個星號
+def right_aligned_mul(n):
+    for i in range(1, n + 1):
+        print(" " * (n - i) + "*" * i)

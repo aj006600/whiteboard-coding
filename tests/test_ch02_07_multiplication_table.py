@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import PrintCase, load, printed
 
-m = load("ch02_11_multiplication_table")
+m = load("ch02_07_multiplication_table")
 FUNCS = ["multiplication_table_loop", "multiplication_table_join"]
 
 

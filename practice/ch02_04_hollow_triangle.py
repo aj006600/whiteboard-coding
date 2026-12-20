@@ -1,4 +1,4 @@
-"""2.7 空心直角三角形【必考】
+"""2.4 空心直角三角形【必考】
 
 印出 n 行的空心直角三角形：只印出三條邊，裡面是空格。
 第 1 行一個星號，最後一行 n 個星號，中間的行只有頭尾兩個星號。
@@ -12,8 +12,12 @@
 
 行尾不要有多餘的空格。n = 0 時什麼都不印。
 
+變化題（同一個檔案）：
+    square_mul：n × n 的實心正方形
+    hollow_square_mul：空心正方形，第 1 行和第 n 行全滿，中間的行只有頭尾兩個星號
+
 講義：02-patterns.md
-自我檢查：python3 scripts/check.py ch02_07
+自我檢查：python3 scripts/check.py ch02_04
 """
 
 
@@ -23,3 +27,11 @@ def hollow_triangle_loop(n):
 
 def hollow_triangle_mul(n):
     """解法二：字串乘法，分三種行"""
+
+
+def square_mul(n):
+    """變化題：實心正方形，每行 n 個星號"""
+
+
+def hollow_square_mul(n):
+    """變化題：空心正方形，第 1 行和第 n 行全滿，中間頭尾各一顆"""

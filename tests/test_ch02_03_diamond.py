@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import PrintCase, load
 
-m = load("ch02_06_diamond")
+m = load("ch02_03_diamond")
 FUNCS = ["diamond_loop", "diamond_mul"]
 
 

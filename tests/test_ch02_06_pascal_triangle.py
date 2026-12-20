@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import PrintCase, load
 
-m = load("ch02_09_pascal_triangle")
+m = load("ch02_06_pascal_triangle")
 ROWS_FUNCS = ["pascal_rows", "pascal_rows_comb"]
 
 

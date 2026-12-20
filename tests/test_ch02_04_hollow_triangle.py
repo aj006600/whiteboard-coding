@@ -2,8 +2,10 @@ import unittest
 
 from tests.support import PrintCase, load
 
-m = load("ch02_07_hollow_triangle")
+m = load("ch02_04_hollow_triangle")
 FUNCS = ["hollow_triangle_loop", "hollow_triangle_mul"]
+SQUARE = ["square_mul"]
+HOLLOW_SQUARE = ["hollow_square_mul"]
 
 
 class TestHollowTriangle(PrintCase):
@@ -51,6 +53,29 @@ class TestHollowTriangle(PrintCase):
         for name in FUNCS:
             with self.subTest(func=name):
                 self.assertPrints(getattr(m, name), (0,), expected)
+
+
+class TestSquare(PrintCase):
+    def test_solid(self):
+        cases = {4: "****\n****\n****\n****\n", 1: "*\n", 0: ""}
+        for name in SQUARE:
+            for n, expected in cases.items():
+                with self.subTest(func=name, n=n):
+                    self.assertPrints(getattr(m, name), (n,), expected)
+
+    def test_hollow(self):
+        cases = {
+            4: "****\n*  *\n*  *\n****\n",
+            5: "*****\n*   *\n*   *\n*   *\n*****\n",
+            3: "***\n* *\n***\n",
+            2: "**\n**\n",
+            1: "*\n",
+            0: "",
+        }
+        for name in HOLLOW_SQUARE:
+            for n, expected in cases.items():
+                with self.subTest(func=name, n=n):
+                    self.assertPrints(getattr(m, name), (n,), expected)
 
 
 if __name__ == "__main__":
