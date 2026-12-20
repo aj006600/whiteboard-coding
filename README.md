@@ -19,7 +19,7 @@ AI 應用工程師技術面試的白板題。面試方式是邊講思路邊寫�
 
 | 階段 | 做法 |
 |---|---|
-| **學習** | 依[學習順序](#學習順序)讀章節。每一題先看題目，**自己在紙上用小例子推一次再看解法**；卡住就展開「規律與做法」 |
+| **學習** | 開始之前先看一次[小抄第 3 節](cheatsheet.md#3-常用手法與適用題型)，知道有哪幾招；再依[學習順序](#學習順序)讀章節。每一題先看題目，**自己在紙上用小例子推一次再看解法**；卡住就展開「規律與做法」 |
 | **練習** | 打開 `practice/` 的檔案自己寫，用 `scripts/check.py` 驗證（見[下一節](#用-practice-和-tests-自我練習)） |
 | **練口說** | 用[小抄第 1 節](cheatsheet.md#1-答題六步驟每一題都走)每一步的開口第一句，對著題目從讀題講到複雜度，出聲講一次 |
 | **模擬面試** | [mock-interview.md](mock-interview.md) 25 題，分三組難度，計時、出聲，照評分表打分 |
@@ -93,11 +93,11 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 3 | [數字題](03-numbers.md) | 【常考】 | `% k == 0` 判斷整除、`% 10` 拿個位、`// 10` 去個位；先問 0、1、負數 | ⬜ |
 | 4 | [字串題](04-strings.md) | 【常考】 | 字串不能改，迴圈裡收集用 list + `join`；計數用 dict，頭尾比對用雙指標 | ⬜ |
 | 5 | [陣列題](05-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問 | ⬜ |
-| 6 | [搜尋與排序](06-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n) | ⬜ |
-| 7 | [常用的資料結構手法](07-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
+| 6 | [二維陣列和矩陣](06-matrix.md) | 【常考】 | `matrix[r][c]`；開新矩陣用 `[[0] * cols for _ in range(rows)]`；轉 90 度 = 轉置 + 每列反轉；螺旋用四個邊界；矩陣乘法三層迴圈 | ⬜ |
+| 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n) | ⬜ |
 | 8 | [Linked list](08-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
 | 9 | [Stack 和 Queue](09-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
-| 10 | [二維陣列和矩陣](10-matrix.md) | 【常考】 | `matrix[r][c]`；開新矩陣用 `[[0] * cols for _ in range(rows)]`；轉 90 度 = 轉置 + 每列反轉；螺旋用四個邊界；矩陣乘法三層迴圈 | ⬜ |
+| 10 | [常用的資料結構手法](10-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
 | 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；點到為止 | ⬜ |
 
 | 其他檔案 | 內容 |
@@ -126,7 +126,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 |---|---|
 | 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節 + 第 1 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 1.1、1.2、1.3、1.4（變化題也要寫） |
 | 第 2 天 | 第 2 章全部（【必考】）：每題照六步驟出聲講一次；practice 寫 2.1、2.2、2.6。再看第 3、4 章每題的解法和「常見錯誤」 |
-| 第 3 天 | 第 5、6、7 章每題的解法和「常見錯誤」；第 8 章 8.1、8.2、8.4、8.5（linked list，先畫箭頭圖再寫）；第 9 章 9.1、9.2；第 10 章 10.1、10.2；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
+| 第 3 天 | 第 5、7 章每題的解法和「常見錯誤」；第 6 章 6.1、6.2；第 8 章 8.1、8.2、8.4、8.5（linked list，先畫箭頭圖再寫）；第 9 章 9.1、9.2；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
 
 ### 一週
 
@@ -138,7 +138,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 第 4 天 | 第 4、5 章：特別注意「用內建 / 不用內建」兩個版本都要會；[mock-interview.md](mock-interview.md) A 組全部 |
 | 第 5 天 | 第 6、7 章 |
 | 第 6 天 | 第 8、9 章（linked list 每題先畫箭頭圖再寫） |
-| 第 7 天 | 第 10 章，第 11 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；[my-mistakes.md](my-mistakes.md)；cheatsheet |
+| 第 7 天 | 第 10 章（手法總整理），第 11 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；[my-mistakes.md](my-mistakes.md)；cheatsheet |
 
 ## 每一題的結構
 
@@ -189,11 +189,11 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ├── 03-numbers.md
 ├── 04-strings.md
 ├── 05-arrays.md
-├── 06-search-sort.md
-├── 07-techniques.md
+├── 06-matrix.md
+├── 07-search-sort.md
 ├── 08-linked-list.md
 ├── 09-stack-queue.md
-├── 10-matrix.md
+├── 10-techniques.md
 ├── 11-bonus.md
 ├── cheatsheet.md             # 一頁小抄
 ├── mock-interview.md         # 模擬題單 25 題
