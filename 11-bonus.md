@@ -1,6 +1,6 @@
 # 第 11 章 加分題【加分】
 
-> **一句話重點**：這章點到為止，主管多半只是想看你懂不懂遞迴、知不知道 `heapq`、`OrderedDict`、`deque` 這些現成工具。二元樹「根自己處理，左右子樹交給遞迴」；排列「先選第一個，剩下的交給遞迴」；前 k 大用大小為 k 的 heap；LRU cache 是「dict 查得快，再記住使用順序」；島嶼數量是在網格上做 DFS 或 BFS；只出現一次的數字靠 XOR 互相抵銷。
+> **一句話重點**：這章點到為止，主管多半只是想看你懂不懂遞迴、知不知道 `heapq`、`OrderedDict`、`deque` 這些現成工具。二元樹「根自己處理，左右子樹交給遞迴」；排列「先選第一個，剩下的交給遞迴」；前 k 大用大小為 k 的 heap；LRU cache 是「dict 查得快，再記住使用順序」；島嶼數量是在網格上做 DFS 或 BFS；只出現一次的數字靠 XOR 互相抵銷；課程安排是拓撲排序，入度 0 的先修，修不完就是有環；Trie 用 dict 一層一層存字元，查字首只跟字的長度有關；數 1 的個數靠 `n & (n - 1)` 一次消掉一個 1。
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|
@@ -12,6 +12,9 @@
 | 11.6 | [LRU cache](#116-lru-cache加分) | 【加分】 | `OrderedDict`：用到就 `move_to_end`，超過容量就 `popitem(last=False)` 丟掉最舊的 |
 | 11.7 | [島嶼數量](#117-島嶼數量加分) | 【加分】 | 掃每一格，遇到沒走過的陸地就 +1，再用 DFS 或 BFS 把整座島標成走過 |
 | 11.8 | [只出現一次的數字](#118-只出現一次的數字加分) | 【加分】 | `a ^ a = 0`、`a ^ 0 = a`，全部 XOR 起來，成對的互相抵銷，剩下的就是答案 |
+| 11.9 | [課程安排（拓撲排序）](#119-課程安排拓撲排序加分) | 【加分】 | 入度 0 的課先修，修完就把它指向的課入度 -1；全部修得完就沒有環；DFS 用三種狀態抓環 |
+| 11.10 | [Trie（字首樹）](#1110-trie字首樹加分) | 【加分】 | 每個節點用 dict 存「字元 → 子節點」再記是不是結尾；`search` 要看結尾，`starts_with` 只要走得通 |
+| 11.11 | [數 1 的個數（位元運算）](#1111-數-1-的個數位元運算加分) | 【加分】 | `n & (n - 1)` 消掉最低的 1，消幾次就有幾個；`count_bits` 用 `bits[i >> 1] + (i & 1)` |
 
 ---
 
@@ -2225,5 +2228,814 @@ print(two_single_numbers([1, 2, 1, 3, 2, 5]))
 [3, 5]
 ```
 <!-- /output -->
+
+</details>
+
+---
+
+## 11.9 課程安排（拓撲排序）【加分】
+
+<!-- solution: ch11_09_course_schedule -->
+
+> 練習：[`practice/ch11_09_course_schedule.py`](practice/ch11_09_course_schedule.py) · 自我檢查：`python3 scripts/check.py ch11_09`
+
+### 題目
+
+有 `num_courses` 門課，編號 0 到 `num_courses - 1`。`prerequisites` 裡的 `[a, b]` 代表「修 a 之前要先修完 b」。能不能把所有課都修完？（LeetCode 207）
+
+| 輸入 | 輸出 |
+|---|---|
+| `2, [[1, 0]]` | `True`（先修 0，再修 1） |
+| `2, [[1, 0], [0, 1]]` | `False`（0 和 1 互為先修） |
+| `3, []` | `True` |
+
+### 解法
+
+**解法一：BFS（Kahn），入度 0 的先修**（面試的主解）
+
+```python
+from collections import deque
+
+
+def can_finish(num_courses, prerequisites):
+    graph = [[] for _ in range(num_courses)]
+    indegree = [0] * num_courses
+    for course, pre in prerequisites:
+        graph[pre].append(course)
+        indegree[course] += 1
+    queue = deque(c for c in range(num_courses) if indegree[c] == 0)
+    taken = 0
+    while queue:
+        c = queue.popleft()
+        taken += 1
+        for nxt in graph[c]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    return taken == num_courses
+```
+
+**解法二：DFS，三種狀態抓環**
+
+```python
+def can_finish_dfs(num_courses, prerequisites):
+    graph = [[] for _ in range(num_courses)]
+    for course, pre in prerequisites:
+        graph[pre].append(course)
+    state = [0] * num_courses  # 0 沒走過、1 正在走、2 走完了
+
+    def has_cycle(c):
+        if state[c] == 1:
+            return True
+        if state[c] == 2:
+            return False
+        state[c] = 1
+        for nxt in graph[c]:
+            if has_cycle(nxt):
+                return True
+        state[c] = 2
+        return False
+
+    for c in range(num_courses):
+        if has_cycle(c):
+            return False
+    return True
+```
+
+```python
+cases = [
+    (2, [[1, 0]]),
+    (2, [[1, 0], [0, 1]]),
+    (4, [[1, 0], [2, 0], [3, 1], [3, 2]]),
+    (4, [[1, 0], [2, 1], [3, 2], [1, 3]]),
+    (3, []),
+]
+for n, pre in cases:
+    print(n, pre, can_finish(n, pre), can_finish_dfs(n, pre))
+```
+
+<!-- output -->
+```text
+2 [[1, 0]] True True
+2 [[1, 0], [0, 1]] False False
+4 [[1, 0], [2, 0], [3, 1], [3, 2]] True True
+4 [[1, 0], [2, 1], [3, 2], [1, 3]] False False
+3 [] True True
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- `[a, b]` 是「修 a 之前要先修 b」，箭頭是 **b → a**，不是 a → b。只回答能不能修完時，箭頭畫反答案剛好一樣（環反過來還是環），但要排出修課順序時，畫反會整個顛倒（見追問 1）。
+- 能不能修完，等於「圖裡有沒有環」，跟課的總數多少無關。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| `[a, b]` 的方向是哪一邊先修？ | 決定箭頭方向；要排順序時畫反會整個顛倒 | 修 a 之前要先修 b |
+| 會有重複的先修、或自己是自己的先修嗎？ | `[0, 0]` 是自己指向自己，也是環 | 可能有，照樣算 |
+| 只要回答能不能，還是要排出順序？ | 要順序就是追問 1 | 只回答能不能 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 把每門課當成一個點，「修 a 之前要先修 b」當成 b → a 的箭頭。所有課都修得完，等於這張圖**沒有環**；有環的話，環上每門課都在等另一門，永遠修不了。
+- **BFS（Kahn）**：入度 = 還有幾門先修課沒修。
+  - 入度 0 的課現在就能修，全部放進 queue。
+  - 每修完一門（從 queue 拿出來），就把它指向的課入度 -1；變成 0 的再放進 queue。
+  - 最後修過的課數等於總數，就沒有環。環上的課入度永遠不會變成 0，不會被修到。
+- **DFS 三種狀態**：0 沒走過、1 正在走（在目前這條路上）、2 走完了（確定從它出發沒有環）。
+  - 走到「正在走」的課，代表繞回目前這條路上，就是環。
+  - 走到「走完了」的課直接跳過：那是從別條路已經檢查過的，**不是環**。只用「走過 / 沒走過」兩種狀態，會把它誤判成環（見錯誤 1）。
+
+上面的例子：第 3 組是菱形（0 → 1、0 → 2、1 → 3、2 → 3），課 3 有兩條路走到，但沒有環；第 4 組的 1 → 2 → 3 → 1 是環。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+V 是課數、E 是先修關係的個數。
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| BFS（Kahn） | O(V + E) | O(V + E)（圖和入度） |
+| DFS 三種狀態 | O(V + E) | O(V + E)（圖，加上最深 O(V) 的遞迴） |
+
+**一句話怎麼講**：「每門課進出 queue 一次、每條先修關係只減一次入度，時間 O(V + E)；圖本身要 O(V + E) 的空間。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：DFS 只用「走過 / 沒走過」兩種狀態**
+
+```python
+def can_finish_visited_only(num_courses, prerequisites):
+    graph = [[] for _ in range(num_courses)]
+    for course, pre in prerequisites:
+        graph[pre].append(course)
+    visited = set()
+
+    def has_cycle(c):
+        if c in visited:
+            return True
+        visited.add(c)
+        for nxt in graph[c]:
+            if has_cycle(nxt):
+                return True
+        return False
+
+    for c in range(num_courses):
+        if c not in visited and has_cycle(c):
+            return False
+    return True
+
+diamond = [[1, 0], [2, 0], [3, 1], [3, 2]]
+print(can_finish_visited_only(4, diamond), can_finish(4, diamond))
+```
+
+<!-- output -->
+```text
+False True
+```
+<!-- /output -->
+
+菱形沒有環，但從 0 → 1 → 3 走過 3 之後，再從 0 → 2 → 3 走到 3，就被當成「繞回來了」。要分清楚「正在走」（同一條路上，是環）和「走完了」（別條路走過，不是環）。
+
+**錯誤 2：入度加在先修課上**
+
+```python
+def can_finish_wrong_indegree(num_courses, prerequisites):
+    graph = [[] for _ in range(num_courses)]
+    indegree = [0] * num_courses
+    for course, pre in prerequisites:
+        graph[pre].append(course)
+        indegree[pre] += 1
+    queue = deque(c for c in range(num_courses) if indegree[c] == 0)
+    taken = 0
+    while queue:
+        c = queue.popleft()
+        taken += 1
+        for nxt in graph[c]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    return taken == num_courses
+
+print(can_finish_wrong_indegree(2, [[1, 0]]), can_finish(2, [[1, 0]]))
+```
+
+<!-- output -->
+```text
+False True
+```
+<!-- /output -->
+
+入度要算在「被指到」的那門課（`course`）上。加到 `pre` 上，一開始能修的變成課 1，修完課 1 卻沒有東西可以減，課 0 永遠修不到，明明修得完卻回傳 `False`。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：排出一個可以的修課順序？**（LeetCode 210）
+
+BFS 從 queue 拿出來的順序就是答案；有環時修不完，回傳空的 list：
+
+```python
+def find_order(num_courses, prerequisites):
+    graph = [[] for _ in range(num_courses)]
+    indegree = [0] * num_courses
+    for course, pre in prerequisites:
+        graph[pre].append(course)
+        indegree[course] += 1
+    queue = deque(c for c in range(num_courses) if indegree[c] == 0)
+    order = []
+    while queue:
+        c = queue.popleft()
+        order.append(c)
+        for nxt in graph[c]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    return order if len(order) == num_courses else []
+
+print(find_order(4, [[1, 0], [2, 0], [3, 1], [3, 2]]))
+print(find_order(2, [[1, 0], [0, 1]]))
+```
+
+<!-- output -->
+```text
+[0, 1, 2, 3]
+[]
+```
+<!-- /output -->
+
+順序可能不只一種（1 和 2 誰先都可以），面試時說「回傳其中一種」就好。
+
+**追問 2：AI 應用會用到拓撲排序嗎？**
+
+會。工作流程或 agent 的步驟彼此有依賴時（例如先 embed、再 retrieve、再 rerank、最後產生回答），就要排出執行順序，並在有循環依賴時報錯。Python 標準函式庫的 `graphlib` 就有現成的：
+
+```python
+from graphlib import TopologicalSorter
+
+steps = {"answer": {"retrieve", "rerank"}, "rerank": {"retrieve"}, "retrieve": {"embed"}}
+print(list(TopologicalSorter(steps).static_order()))
+```
+
+<!-- output -->
+```text
+['embed', 'retrieve', 'rerank', 'answer']
+```
+<!-- /output -->
+
+dict 的 value 是「這一步要等哪些步驟先做完」。有環時 `static_order()` 會丟 `graphlib.CycleError`。
+
+</details>
+
+---
+
+## 11.10 Trie（字首樹）【加分】
+
+<!-- solution: ch11_10_trie -->
+
+> 練習：[`practice/ch11_10_trie.py`](practice/ch11_10_trie.py) · 自我檢查：`python3 scripts/check.py ch11_10`
+
+### 題目
+
+實作一個 Trie（LeetCode 208）：
+
+| 方法 | 做什麼 |
+|---|---|
+| `insert(word)` | 把 `word` 放進去 |
+| `search(word)` | `word` 有沒有被**完整**放進去過 |
+| `starts_with(prefix)` | 有沒有任何放進去的字是 `prefix` 開頭 |
+
+例如放進 `"apple"` 之後，`search("apple")` 是 `True`、`search("app")` 是 `False`、`starts_with("app")` 是 `True`；再放進 `"app"`，`search("app")` 就變成 `True`。
+
+AI 應用裡常用在自動完成（輸入字首，列出所有以它開頭的字）、指令或 prompt 範本的字首比對。
+
+### 解法
+
+**最直覺：list 存所有的字**
+
+```python
+class TrieList:
+    def __init__(self):
+        self.words = []
+
+    def insert(self, word):
+        self.words.append(word)
+
+    def search(self, word):
+        return word in self.words
+
+    def starts_with(self, prefix):
+        return any(w.startswith(prefix) for w in self.words)
+```
+
+**解法：每個節點一個 dict**（面試的主解）
+
+```python
+class Trie:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+    def insert(self, word):
+        node = self
+        for ch in word:
+            if ch not in node.children:
+                node.children[ch] = Trie()
+            node = node.children[ch]
+        node.is_end = True
+
+    def search(self, word):
+        node = self._find(word)
+        return node is not None and node.is_end
+
+    def starts_with(self, prefix):
+        return self._find(prefix) is not None
+
+    def _find(self, s):
+        node = self
+        for ch in s:
+            if ch not in node.children:
+                return None
+            node = node.children[ch]
+        return node
+```
+
+```python
+trie = Trie()
+trie.insert("apple")
+print(trie.search("apple"), trie.search("app"), trie.starts_with("app"))
+trie.insert("app")
+print(trie.search("app"))
+```
+
+<!-- output -->
+```text
+True False True
+True
+```
+<!-- /output -->
+
+```python
+for cls in (TrieList, Trie):
+    t = cls()
+    for w in ["apple", "app", "bat"]:
+        t.insert(w)
+    print(cls.__name__, t.search("app"), t.search("ap"), t.starts_with("ap"), t.starts_with("c"))
+```
+
+<!-- output -->
+```text
+TrieList True False True False
+Trie True False True False
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- `search` 要整個字**被放進去過**，`starts_with` 只要是某個字的開頭就算。`"app"` 是 `"apple"` 的字首，但在 `"app"` 本身被放進去之前，`search("app")` 是 `False`。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 只有小寫英文字母嗎？ | 只有 a–z 時可以用長度 26 的 list 當 children；用 dict 什麼字元都能放 | 用 dict |
+| 會放空字串嗎？ | `insert("")` 會把根節點標成結尾 | 不會 |
+| 要支援刪除嗎？ | 刪除要把沒用到的節點清掉，比較麻煩 | 不用 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- Trie 是一棵樹，每往下走一層就是多一個字元；從根往下走過的字元連起來就是字首。**共用字首的字共用同一段路**。
+- 每個節點記兩件事：`children`（dict：下一個字元 → 子節點）、`is_end`（走到這裡是不是剛好一個字）。
+- `insert`：沿著字元往下走，沒有路就開一個新節點，最後一個節點標成結尾。
+- `search` 和 `starts_with` 都先沿著字元往下走（`_find`），走不下去就是 `False`。走完之後，`search` 還要看結尾記號，`starts_with` 不用。
+- 最直覺的 list 版每次查都要跟所有的字比；Trie 查詢只跟字的長度有關，跟放了幾個字無關。
+
+把 `"app"`、`"apple"`、`"bat"` 放進去之後，樹長這樣（每一層縮排一格）：
+
+```python
+def show(node, depth=0):
+    for ch, child in sorted(node.children.items()):
+        print("  " * depth + ch + ("（結尾）" if child.is_end else ""))
+        show(child, depth + 1)
+
+trie = Trie()
+for w in ["app", "apple", "bat"]:
+    trie.insert(w)
+show(trie)
+```
+
+<!-- output -->
+```text
+a
+  p
+    p（結尾）
+      l
+        e（結尾）
+b
+  a
+    t（結尾）
+```
+<!-- /output -->
+
+`"app"` 和 `"apple"` 共用前三個節點，第二個 `p` 標成結尾，所以 `search("app")` 是 `True`；`a`、`ap` 沒有結尾記號，所以 `search("ap")` 是 `False`，但 `starts_with("ap")` 是 `True`。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+L 是字（或字首）的長度，N 是放進去的字數。
+
+| 寫法 | `insert` | `search`、`starts_with` | 空間 |
+|---|---|---|---|
+| list | O(1) | O(N × L) | 所有字的總長度 |
+| Trie | O(L) | O(L) | 最多是所有字的總長度（共用字首會省一些） |
+
+**一句話怎麼講**：「每個操作只沿著字元往下走 L 步，時間 O(L)，跟存了多少字無關；空間最多是所有字元的總數，有共用字首時更少。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：`search` 沒有檢查結尾記號**
+
+```python
+def search_no_end(trie, word):
+    node = trie
+    for ch in word:
+        if ch not in node.children:
+            return False
+        node = node.children[ch]
+    return True
+
+trie = Trie()
+trie.insert("apple")
+print(search_no_end(trie, "app"), trie.search("app"))
+```
+
+<!-- output -->
+```text
+True False
+```
+<!-- /output -->
+
+沒看 `is_end`，`search` 就變成了 `starts_with`：`"app"` 只是字首，卻回傳 `True`。
+
+**錯誤 2：`children` 寫在 class 底下，所有節點共用**
+
+```python
+class TrieShared:
+    children = {}
+
+    def __init__(self):
+        self.is_end = False
+
+    def insert(self, word):
+        node = self
+        for ch in word:
+            if ch not in node.children:
+                node.children[ch] = TrieShared()
+            node = node.children[ch]
+        node.is_end = True
+
+t = TrieShared()
+t.insert("ab")
+print(sorted(t.children))
+```
+
+<!-- output -->
+```text
+['a', 'b']
+```
+<!-- /output -->
+
+只放了 `"ab"`，根底下卻同時有 `a` 和 `b`：寫在 class 底下（不在 `__init__` 裡）的 `children = {}` 只會建立一次，所有節點用的是同一個 dict，`b` 也被放到根底下，`starts_with("b")` 就會變成 `True`。每個節點的 dict 要在 `__init__` 裡用 `self.children = {}` 建，跟 `def f(memo={})` 是同一個坑。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：自動完成，列出所有以某個字首開頭的字？**
+
+先走到字首的最後一個節點，再從那裡往下把所有結尾的字收集起來：
+
+```python
+def words_with_prefix(trie, prefix):
+    node = trie._find(prefix)
+    if node is None:
+        return []
+    result = []
+
+    def collect(n, path):
+        if n.is_end:
+            result.append(path)
+        for ch in sorted(n.children):
+            collect(n.children[ch], path + ch)
+
+    collect(node, prefix)
+    return result
+
+trie = Trie()
+for w in ["apple", "app", "apply", "ape", "bat"]:
+    trie.insert(w)
+print(words_with_prefix(trie, "app"))
+print(words_with_prefix(trie, "ap"), words_with_prefix(trie, "c"))
+```
+
+<!-- output -->
+```text
+['app', 'apple', 'apply']
+['ape', 'app', 'apple', 'apply'] []
+```
+<!-- /output -->
+
+**追問 2：不寫 Trie，排序後用二分搜尋可以嗎？**
+
+可以。字排好之後，以某個字首開頭的字一定連在一起，用 `bisect` 找到第一個大於等於字首的位置，看它是不是這個字首開頭就好：
+
+```python
+import bisect
+
+words = sorted(["apple", "app", "apply", "ape", "bat"])
+i = bisect.bisect_left(words, "app")
+print(words, i, words[i].startswith("app"))
+```
+
+<!-- output -->
+```text
+['ape', 'app', 'apple', 'apply', 'bat'] 1 True
+```
+<!-- /output -->
+
+字的集合固定、只要判斷有沒有字首時，這樣就夠了（每次 O(L log N)）；常常要新增字、或要一路往下列出所有開頭相同的字時，Trie 比較方便。
+
+</details>
+
+---
+
+## 11.11 數 1 的個數（位元運算）【加分】
+
+<!-- solution: ch11_11_count_bits -->
+
+> 練習：[`practice/ch11_11_count_bits.py`](practice/ch11_11_count_bits.py) · 自我檢查：`python3 scripts/check.py ch11_11`
+
+### 題目
+
+1. `hamming_weight(n)`：`n >= 0`，回傳 n 的**二進位**裡有幾個 1。（LeetCode 191）
+2. `count_bits(n)`：回傳長度 `n + 1` 的 list，第 i 格是 i 的二進位裡有幾個 1。（LeetCode 338）
+
+| 輸入 | 輸出 |
+|---|---|
+| `hamming_weight(11)` | `3`（11 的二進位是 `1011`） |
+| `hamming_weight(0)` | `0` |
+| `count_bits(5)` | `[0, 1, 1, 2, 1, 2]` |
+
+### 解法
+
+**用內建：`bin()`**
+
+```python
+def hamming_weight_bin(n):
+    return bin(n).count("1")
+```
+
+**解法：`n & (n - 1)` 消掉最低的 1**（面試的主解）
+
+```python
+def hamming_weight(n):
+    count = 0
+    while n:
+        n &= n - 1
+        count += 1
+    return count
+```
+
+```python
+for n in [11, 128, 255, 0]:
+    print(n, bin(n), hamming_weight_bin(n), hamming_weight(n))
+```
+
+<!-- output -->
+```text
+11 0b1011 3 3
+128 0b10000000 1 1
+255 0b11111111 8 8
+0 0b0 0 0
+```
+<!-- /output -->
+
+**count_bits，最直覺：每個數各算一次**
+
+```python
+def count_bits_each(n):
+    return [hamming_weight(i) for i in range(n + 1)]
+```
+
+**count_bits，解法：用 `i >> 1` 已經算好的答案**
+
+```python
+def count_bits(n):
+    bits = [0] * (n + 1)
+    for i in range(1, n + 1):
+        bits[i] = bits[i >> 1] + (i & 1)
+    return bits
+```
+
+```python
+print(count_bits_each(5), count_bits(5))
+print(count_bits(16))
+```
+
+<!-- output -->
+```text
+[0, 1, 1, 2, 1, 2] [0, 1, 1, 2, 1, 2]
+[0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1]
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 數的是**二進位**裡的 1，不是十進位寫出來的數字裡的 1：11 是 `1011`，有 3 個 1（見錯誤 1）。
+- `count_bits(n)` 回傳 0 到 n，共 n + 1 個，第 0 格是 0。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| n 會是負數嗎？ | Python 的整數沒有固定位數，負數丟進迴圈停不下來（見錯誤 2）；LeetCode 給的是 32 位元的無號整數 | n >= 0 |
+| 可以用 `bin()` 或 `int.bit_count()` 嗎？ | 可以的話一行就好；不行才是在考位元運算 | 兩種都寫 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+三個位元運算子：
+
+- `a & b`：逐位 AND，兩邊都是 1 的位才是 1。`n & 1` 就是最低的那一位（等於 `n % 2`）。
+- `n >> 1`：整個往右移一位，最低位被丟掉（等於 `n // 2`）。
+- `n - 1` 會把 n **最低的那個 1 變成 0**，它右邊的 0 全部變成 1；再跟 n 做 `&`，右邊那些位都對不上，結果剛好是 n 消掉最低的那個 1：
+
+```python
+n = 12
+print(bin(n), bin(n - 1), bin(n & (n - 1)))
+print(bin(13), bin(13 >> 1), 13 & 1)
+```
+
+<!-- output -->
+```text
+0b1100 0b1011 0b1000
+0b1101 0b110 1
+```
+<!-- /output -->
+
+12 是 `1100`，12 - 1 是 `1011`，`&` 起來是 `1000`，最低的那個 1 不見了。13 是 `1101`，右移一位是 `110`（6），最低位是 1。
+
+- **`hamming_weight`**：一直做 `n &= n - 1`，每次消掉一個 1，消到 0 為止，做了幾次就有幾個 1。迴圈次數等於 1 的個數，不是位數。
+- **`count_bits`**：i 去掉最低位就是 `i >> 1`，它比 i 小，答案已經算好了；i 的 1 的個數 = `i >> 1` 的個數 + 最低位是不是 1（`i & 1`）。從小算到大，每格 O(1)，跟第 2 章「用前面的答案算後面」是同一個想法。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| `bin(n).count("1")` | O(log n)（n 有 log n 位） | O(log n)（字串） |
+| `n & (n - 1)` | O(1 的個數)，最多 O(log n) | O(1) |
+| `count_bits` 每個各算 | O(n log n) | O(n)（結果本身） |
+| `count_bits` 用 `i >> 1` | O(n) | O(n)（結果本身） |
+
+**一句話怎麼講**：「`n & (n - 1)` 每次消掉一個 1，迴圈只跑 1 的個數那麼多次；`count_bits` 用 `i >> 1` 已經算好的答案，每格 O(1)，整體 O(n)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：數十進位的字元**
+
+```python
+print(str(11).count("1"), hamming_weight(11))
+```
+
+<!-- output -->
+```text
+2 3
+```
+<!-- /output -->
+
+`str(11)` 是 `"11"`，數到的是十進位的兩個 1；要的是二進位 `1011` 裡的 3 個 1。
+
+**錯誤 2：負數直接丟進迴圈**
+
+```python
+n = -8
+for _ in range(4):
+    print(n, end=" ")
+    n &= n - 1
+print()
+print(hamming_weight(-8 & 0xFFFFFFFF))
+```
+
+<!-- output -->
+```text
+-8 -16 -32 -64
+29
+```
+<!-- /output -->
+
+Python 的負數前面可以想成有無限多個 1，`n & (n - 1)` 永遠消不完，`while n:` 停不下來（這裡只跑 4 次）。題目如果是 32 位元的整數，先用 `n & 0xFFFFFFFF` 轉成 32 位元的無號整數再算。
+
+**錯誤 3：`+` 和 `&` 沒加括號**
+
+```python
+def count_bits_no_paren(n):
+    bits = [0] * (n + 1)
+    for i in range(1, n + 1):
+        bits[i] = bits[i >> 1] + i & 1
+    return bits
+
+print(count_bits_no_paren(5), count_bits(5))
+```
+
+<!-- output -->
+```text
+[0, 1, 1, 0, 1, 0] [0, 1, 1, 2, 1, 2]
+```
+<!-- /output -->
+
+`&` 的優先順序比 `+` 低，`bits[i >> 1] + i & 1` 會被當成 `(bits[i >> 1] + i) & 1`，結果只剩 0 和 1。位元運算混著加減乘除時，一律加括號。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：有內建的方法嗎？**
+
+Python 3.10 之後，整數有 `bit_count()`：
+
+```python
+print((11).bit_count(), (255).bit_count())
+```
+
+<!-- output -->
+```text
+3 8
+```
+<!-- /output -->
+
+面試時先問能不能用；不能用才寫 `n & (n - 1)`。
+
+**追問 2：判斷 n 是不是 2 的次方？**
+
+2 的次方的二進位只有一個 1，消掉之後就是 0：`n > 0 and (n & (n - 1)) == 0`。
+
+```python
+def is_power_of_two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+print([n for n in range(20) if is_power_of_two(n)])
+print([n for n in range(20) if n > 0 and n & (n - 1) == 0])
+```
+
+<!-- output -->
+```text
+[1, 2, 4, 8, 16]
+[1, 2, 4, 8, 16]
+```
+<!-- /output -->
+
+兩行結果一樣：在 Python 裡 `&` 比 `==` 先算，不加括號也對。但在 C、Java、JavaScript 裡是 `==` 先算，不加括號就錯了；跟錯誤 3 一樣，位元運算一律加括號最保險。
 
 </details>
