@@ -1,6 +1,6 @@
 # 第 7 章 搜尋與排序【常考】
 
-> **一句話重點**：沒排序就只能從頭一個一個找（O(n)）；排好序就能每次砍一半（二分搜尋，O(log n)），但邊界要一致：閉區間 `[lo, hi]` 配 `while lo <= hi`、`lo = mid + 1`、`hi = mid - 1`。手寫排序只考 O(n²) 的氣泡和選擇排序，快速排序和合併排序講得出概念和複雜度就夠。
+> **一句話重點**：沒排序就只能從頭一個一個找（O(n)）；排好序就能每次砍一半（二分搜尋，O(log n)），但邊界要一致：閉區間 `[lo, hi]` 配 `while lo <= hi`、`lo = mid + 1`、`hi = mid - 1`。手寫排序最常考 O(n²) 的氣泡、選擇、插入排序；O(n log n) 的合併排序和快速排序，講得出做法和複雜度就及格，寫得出來是加分。
 
 這章考的不是背演算法，而是**迴圈邊界有沒有寫對**：
 
@@ -8,6 +8,7 @@
 2. 二分搜尋的 `lo`、`hi` 每一圈都要**排除掉剛看過的 `mid`**，不然會卡住。
 3. 氣泡排序內層比的是 `j` 和 `j + 1`，所以 `j` 最多只能到倒數第二個。
 4. 選擇排序要記的是**最小值的 index**，不是最小值本身，才有辦法交換。
+5. 插入排序要先把 `nums[i]` 存起來，比它大的往右挪完，再放進 `j + 1`。
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|
@@ -15,7 +16,8 @@
 | 7.2 | [二分搜尋](#72-二分搜尋常考) | 【常考】 | 已排序才能用；閉區間 `[lo, hi]`、`while lo <= hi`、更新時一定要 `±1` |
 | 7.3 | [氣泡排序](#73-氣泡排序常考) | 【常考】 | 相鄰兩個比較，大的往後換；每一輪把最大的推到最後；整輪沒交換就提早結束 |
 | 7.4 | [選擇排序](#74-選擇排序常考) | 【常考】 | 每一輪找出剩下的最小值，換到最前面；記 index 不是記值 |
-| 7.5 | [快速排序與合併排序（概念）](#75-快速排序與合併排序概念加分) | 【加分】 | 都是 O(n log n)；快排挑基準值分兩邊，合併排序切兩半再合併 |
+| 7.5 | [插入排序](#75-插入排序常考) | 【常考】 | 左邊永遠排好；拿起 `nums[i]`，比它大的往右挪一格，再放進空位；幾乎排好時接近 O(n) |
+| 7.6 | [合併排序與快速排序](#76-合併排序與快速排序加分) | 【加分】 | 合併排序切兩半、各自排好、用 6.5 的雙指標合併，一定 O(n log n)；快排挑基準值分三堆，最壞 O(n²) |
 
 ---
 
@@ -867,7 +869,7 @@ print(bubble_sort_no_shrink([5, 1, 4, 2, 8]))
 <details>
 <summary>答案</summary>
 
-幾乎不會。O(n²) 在資料一多就很慢，Python 內建的 `sorted()` / `list.sort()` 是 Timsort，O(n log n)，而且對「幾乎排好」的資料特別快。面試考氣泡排序是看你能不能把雙層迴圈和交換寫對，見 [7.5](#75-快速排序與合併排序概念加分)。
+幾乎不會。O(n²) 在資料一多就很慢，Python 內建的 `sorted()` / `list.sort()` 是 Timsort，O(n log n)，而且對「幾乎排好」的資料特別快。面試考氣泡排序是看你能不能把雙層迴圈和交換寫對；更快的排序見 [7.6](#76-合併排序與快速排序加分)。
 
 </details>
 
@@ -1082,30 +1084,528 @@ print(selection_sort_by_score([(2, "a"), (2, "b"), (1, "c")]))
 
 ---
 
-## 7.5 快速排序與合併排序（概念）【加分】
+## 7.5 插入排序【常考】
 
-> 這兩個不會要你在白板上寫，但常被追問「有沒有比 O(n²) 更快的排序？」。講得出下面兩段話和複雜度表就夠了。
+<!-- solution: ch07_05_insertion_sort -->
 
-### 快速排序（Quick Sort）
+> 練習：[`practice/ch07_05_insertion_sort.py`](practice/ch07_05_insertion_sort.py) · 自我檢查：`python3 scripts/check.py ch07_05`
 
-**一段話**：挑一個數字當**基準值（pivot）**，把比它小的放左邊、比它大的放右邊，這一步叫「分割」。分割完 pivot 就在它最終的位置上，接著對左右兩邊各自遞迴做同樣的事，直到每一邊只剩 0 或 1 個。平均每一層分割要 O(n)，大約切 log n 層，所以是 O(n log n)；但如果 pivot 每次都挑到最大或最小（例如已排好的陣列又固定挑第一個），每次只切掉一個，會退化成 O(n²)。實務上會隨機挑 pivot 來避免。
+### 1. 題目
 
-### 合併排序（Merge Sort）
+不用 `sorted()` 和 `list.sort()`，用插入排序把 `nums` 由小到大排好。原地修改 `nums`，並回傳同一個 list。
 
-**一段話**：把陣列**從中間切成兩半**，各自遞迴排好，再把兩個排好的陣列**合併**成一個（合併的做法就是第 6 章[合併兩個已排序的陣列](06-arrays.md#65-合併兩個已排序的陣列常考)的雙指標）。每一層合併總共要 O(n)，切到只剩一個要 log n 層，所以**不管輸入長怎樣都是 O(n log n)**；缺點是合併時需要 O(n) 的額外空間。它是穩定的。
+| 輸入 | 輸出 |
+|---|---|
+| `[5, 2, 4, 6, 1, 3]` | `[1, 2, 3, 4, 5, 6]` |
+| `[3, 3, 1]` | `[1, 3, 3]` |
+| `[]` | `[]` |
 
-### 複雜度對照表
+### 2. 開口先確認
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 原地修改，還是回傳新的 list？ | 原地修改就不能先複製；回傳新的就不能動到輸入 | 原地修改，順便回傳 |
+| 可以用 `sorted()` 嗎？ | 可以的話一行解決，通常這題就是不行 | 不行，但會提一下 |
+| 資料是不是已經幾乎排好？ | 幾乎排好時插入排序接近 O(n)，是選它的理由 | 不知道，兩種情況都講 |
+| 會有重複、負數、空 list 嗎？ | 測試要涵蓋 | 都可能 |
+
+</details>
+
+### 3. 規律與做法
+
+- 像整理手上的撲克牌：**左邊 `nums[0]` 到 `nums[i - 1]` 永遠是排好的**，每一輪拿起下一張 `nums[i]`，往左找到它該在的位置插進去。
+- 外層 `i` 從 1 開始（只有一張牌時本來就排好），到 `n - 1`。
+- **直覺版**：`nums[i]` 比左邊的鄰居小，就跟它交換，一路往左換，換到左邊不比它大、或已經到最左邊為止。
+- **挪位置版**：先把 `nums[i]` 存成 `key`，`j` 從 `i - 1` 往左走，比 `key` 大的都往右挪一格（`nums[j + 1] = nums[j]`），停下來時 `j + 1` 就是空出來的位置，把 `key` 放進去。每挪一格只寫一次，比交換少一半的寫入。
+- 條件 `while j >= 0 and nums[j] > key`：用 `>` 不用 `>=`，相等的不會越過彼此，所以是**穩定的**。
+
+### 4. 程式
+
+**解法一（直覺）：一路往左交換**
+
+```python
+def insertion_sort_swap(nums):
+    for i in range(1, len(nums)):
+        j = i
+        while j > 0 and nums[j - 1] > nums[j]:
+            nums[j - 1], nums[j] = nums[j], nums[j - 1]
+            j -= 1
+    return nums
+```
+
+**解法二：先拿起來，大的往右挪，最後放進空位**（面試的主解）
+
+```python
+def insertion_sort_shift(nums):
+    for i in range(1, len(nums)):
+        key = nums[i]
+        j = i - 1
+        while j >= 0 and nums[j] > key:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = key
+    return nums
+```
+
+```python
+print(insertion_sort_swap([5, 2, 4, 6, 1, 3]), insertion_sort_shift([5, 2, 4, 6, 1, 3]))
+print(insertion_sort_shift([3, 3, 1]), insertion_sort_shift([]), insertion_sort_shift([7]))
+
+nums = [3, 1, 2]
+result = insertion_sort_shift(nums)
+print(nums, result is nums)
+```
+
+<!-- output -->
+```text
+[1, 2, 3, 4, 5, 6] [1, 2, 3, 4, 5, 6]
+[1, 3, 3] [] [7]
+[1, 2, 3] True
+```
+<!-- /output -->
+
+最後一行：原地修改，回傳的就是原本那個 list（`result is nums` 是 True）。
+
+### 5. 複雜度
+
+| 寫法 | 最壞 / 平均時間 | 最好時間（已排好） | 空間 |
+|---|---|---|---|
+| 解法一：交換 | O(n²) | O(n) | O(1) |
+| 解法二：挪位置 | O(n²) | O(n) | O(1) |
+
+**一句話怎麼講**：「最壞的時候每個數字都要往左走到底，比較次數大約 n 平方除以二，所以是 O(n²)；但如果資料已經排好，每個數字只比一次就停，是 O(n)。原地操作，空間 O(1)，而且是穩定的。」
+
+### 6. 常見錯誤
+
+**錯誤 1：沒先把 `nums[i]` 存起來**
+
+<details>
+<summary>程式和執行結果</summary>
+
+```python
+def insertion_sort_no_key(nums):
+    for i in range(1, len(nums)):
+        j = i - 1
+        while j >= 0 and nums[j] > nums[i]:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = nums[i]
+    return nums
+
+print(insertion_sort_no_key([5, 2, 4, 6, 1, 3]))
+```
+
+<!-- output -->
+```text
+[5, 5, 5, 6, 6, 6]
+```
+<!-- /output -->
+
+第一次往右挪的時候，`nums[j + 1]` 就是 `nums[i]`，要插入的那個值被蓋掉了；之後拿來比、拿來放的 `nums[i]` 都已經是別的數字，有的數字被複製、有的消失。要先 `key = nums[i]`。
+
+</details>
+
+**錯誤 2：最後放在 `nums[j]`，不是 `nums[j + 1]`**
+
+<details>
+<summary>程式和執行結果</summary>
+
+```python
+def insertion_sort_off_by_one(nums):
+    for i in range(1, len(nums)):
+        key = nums[i]
+        j = i - 1
+        while j >= 0 and nums[j] > key:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j] = key
+    return nums
+
+print(insertion_sort_off_by_one([3, 1, 2]))
+```
+
+<!-- output -->
+```text
+[3, 3, 1]
+```
+<!-- /output -->
+
+迴圈停下來時，`j` 指的是「第一個不比 `key` 大的」（或是 -1），空出來的位置在它右邊的 `j + 1`。放在 `nums[j]` 會蓋掉一個本來排好的數字；`j` 是 -1 時更糟，Python 不會報錯，而是蓋掉最後一個。
+
+</details>
+
+### 7. 追問與變化題
+
+**追問 1：為什麼說插入排序對「幾乎排好」的資料很快？**
+
+<details>
+<summary>答案</summary>
+
+每個數字只要往左走到「左邊不比它大」就停。已經排好時每個數字只比一次；完全反過來時每個數字都要走到底。數一下比較次數：
+
+```python
+def insertion_sort_count(nums):
+    comparisons = 0
+    for i in range(1, len(nums)):
+        key = nums[i]
+        j = i - 1
+        while j >= 0:
+            comparisons += 1
+            if nums[j] <= key:
+                break
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = key
+    return comparisons
+
+print(insertion_sort_count(list(range(1000))))
+print(insertion_sort_count(list(range(1000, 0, -1))))
+print(insertion_sort_count([1, 2, 3, 5, 4, 6, 7, 8, 10, 9]))
+```
+
+<!-- output -->
+```text
+999
+499500
+11
+```
+<!-- /output -->
+
+1000 個已經排好的數字只比 999 次（O(n)），反過來的要比 499500 次（O(n²)）；只有兩處前後顛倒的 10 個數字，也只多比了兩次。Python 的 Timsort 會用插入排序處理小段的資料，就是看中這一點。
+
+</details>
+
+**追問 2：氣泡、選擇、插入三種 O(n²) 排序差在哪？**
+
+<details>
+<summary>答案</summary>
+
+| | 氣泡排序（7.3） | 選擇排序（7.4） | 插入排序（7.5） |
+|---|---|---|---|
+| 每一輪做什麼 | 相鄰比較、一路交換，把最大的推到最後 | 找出剩下的最小值，交換一次放到前面 | 拿起下一個，插進左邊排好的那段 |
+| 已經排好時 | 加提早結束可以 O(n) | 還是 O(n²) | O(n) |
+| 搬動次數 | 可能很多 | 最多 n - 1 次交換 | 和「前後顛倒的組數」一樣多 |
+| 穩定 | 是 | 否 | 是 |
+
+三種都是 O(n²)；真的要挑的話，插入排序在資料少或幾乎排好時最快。
+
+</details>
+
+---
+
+## 7.6 合併排序與快速排序【加分】
+
+<!-- solution: ch07_06_merge_sort -->
+
+> 練習：[`practice/ch07_06_merge_sort.py`](practice/ch07_06_merge_sort.py) · 自我檢查：`python3 scripts/check.py ch07_06`
+
+### 1. 題目
+
+不用 `sorted()` 和 `list.sort()`，回傳由小到大排好的**新 list**，不改到 `nums`。平均時間要 O(n log n)。
+
+| 輸入 | 輸出 |
+|---|---|
+| `[38, 27, 43, 3, 9, 82, 10]` | `[3, 9, 10, 27, 38, 43, 82]` |
+| `[3, 3, 1]` | `[1, 3, 3]` |
+| `[]` | `[]` |
+
+入門面試很少要你在白板上寫這兩個，比較常見的是被追問「有沒有比 O(n²) 更快的排序？」。講得出做法和複雜度表就及格，寫得出來是加分。
+
+### 2. 開口先確認
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 題目要的是 O(n log n)。寫出 7.3–7.5 的 O(n²) 排序，結果雖然對，但不符合要求。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 回傳新的 list，還是原地排序？ | 合併排序本來就要額外的 list；原地的快速排序要另外寫分割（追問 1） | 回傳新的 |
+| 可以用遞迴嗎？資料量多大？ | 兩種寫法都是遞迴；快速排序挑錯基準值時遞迴會很深（追問 2） | 可以用遞迴 |
+| 需要穩定嗎？ | 相等的元素要不要保持原本的前後順序 | 需要，合併排序是穩定的 |
+
+</details>
+
+### 3. 規律與做法
+
+- **合併排序**：把 list 從中間切成兩半，兩半各自遞迴排好，再把兩個排好的 list **合併**成一個。合併的做法就是 [6.5 合併兩個已排序的陣列](06-arrays.md#65-合併兩個已排序的陣列常考)的雙指標：每次拿兩邊開頭比較小的那個，一邊拿完就把另一邊剩下的整段接上。
+  - 終止條件：剩 0 或 1 個元素時本來就排好，直接回傳一份複製。
+  - 每一層合併加起來是 O(n)，一直對半切，切 log n 層就剩一個，所以**不管輸入長怎樣都是 O(n log n)**；代價是合併時需要 O(n) 的額外空間。
+- **快速排序**：挑一個數字當**基準值（pivot）**，把資料分成「比它小、跟它一樣、比它大」三堆，小的和大的兩堆各自遞迴排好，三堆接起來就是答案。
+  - 平均每一層分堆加起來是 O(n)，大約切 log n 層，所以平均是 O(n log n)。
+  - 如果 pivot 每次都剛好挑到最小或最大（例如已經排好的資料又固定挑第一個），每次只分出一個，會退化成 O(n²)（追問 2）。這裡挑中間那個，實務上也常隨機挑。
+
+合併排序的呼叫樹（每一層把 list 切成兩半，回傳排好的那一段）：
+
+<!-- gen: calls(merge_sort([38, 27, 43, 3, 9])) -->
+
+```text
+merge_sort([38, 27, 43, 3, 9]) → [3, 9, 27, 38, 43]
+├── merge_sort([38, 27]) → [27, 38]
+│   ├── merge_sort([38]) → [38]
+│   └── merge_sort([27]) → [27]
+└── merge_sort([43, 3, 9]) → [3, 9, 43]
+    ├── merge_sort([43]) → [43]
+    └── merge_sort([3, 9]) → [3, 9]
+        ├── merge_sort([3]) → [3]
+        └── merge_sort([9]) → [9]
+
+共呼叫 9 次
+```
+
+<!-- /gen -->
+
+### 4. 程式
+
+**合併兩個排好的 list**
+
+```python
+def merge(a, b):
+    result = []
+    i, j = 0, 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+    result.extend(a[i:])
+    result.extend(b[j:])
+    return result
+```
+
+跟 6.5 的 `merge_two_pointers` 是同一段程式。`a[i] <= b[j]` 用 `<=`：相等時先拿左邊的，合併排序才會是穩定的。
+
+**解法一：合併排序**（面試的主解）
+
+```python
+def merge_sort(nums):
+    if len(nums) <= 1:
+        return nums[:]
+    mid = len(nums) // 2
+    return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))
+```
+
+**解法二：快速排序**
+
+```python
+def quick_sort(nums):
+    if len(nums) <= 1:
+        return nums[:]
+    pivot = nums[len(nums) // 2]
+    smaller = [x for x in nums if x < pivot]
+    equal = [x for x in nums if x == pivot]
+    larger = [x for x in nums if x > pivot]
+    return quick_sort(smaller) + equal + quick_sort(larger)
+```
+
+這個寫法好懂，但每一層都建了三個新的 list，額外空間是 O(n)；不開新 list 的原地版本見追問 1。
+
+```python
+nums = [38, 27, 43, 3, 9, 82, 10]
+print(merge_sort(nums))
+print(quick_sort(nums))
+print(nums)
+print(merge_sort([3, 3, 1]), quick_sort([]), merge_sort([7]))
+```
+
+<!-- output -->
+```text
+[3, 9, 10, 27, 38, 43, 82]
+[3, 9, 10, 27, 38, 43, 82]
+[38, 27, 43, 3, 9, 82, 10]
+[1, 3, 3] [] [7]
+```
+<!-- /output -->
+
+第三行：兩個都回傳新的 list，`nums` 沒有被改到。
+
+### 5. 複雜度
 
 | 排序 | 平均時間 | 最壞時間 | 最好時間 | 額外空間 | 穩定 |
 |---|---|---|---|---|---|
 | 氣泡排序（7.3，含提早結束） | O(n²) | O(n²) | O(n) | O(1) | 是 |
 | 選擇排序（7.4） | O(n²) | O(n²) | O(n²) | O(1) | 否 |
-| 快速排序 | O(n log n) | O(n²) | O(n log n) | O(log n)（遞迴深度） | 否 |
+| 插入排序（7.5） | O(n²) | O(n²) | O(n) | O(1) | 是 |
 | 合併排序 | O(n log n) | O(n log n) | O(n log n) | O(n) | 是 |
+| 快速排序（這裡的三堆寫法） | O(n log n) | O(n²) | O(n log n) | O(n) | 是 |
+| 快速排序（原地分割，追問 1） | O(n log n) | O(n²) | O(n log n) | O(log n)（遞迴深度） | 否 |
 | Python `sorted()`（Timsort） | O(n log n) | O(n log n) | O(n) | O(n) | 是 |
 
-### 被問到時怎麼講
+**一句話怎麼講**：「合併排序是切兩半各自排好再合併，每一層合併 O(n)、總共 log n 層，所以一定是 O(n log n)，但要 O(n) 的額外空間；快速排序是挑基準值分成兩邊再遞迴，平均也是 O(n log n)、實務上通常最快，但基準值一直挑到最大或最小時會退化成 O(n²)。」
 
-- **「有沒有更快的排序？」**：「有，快速排序和合併排序都是 O(n log n)。快排是挑基準值分成左右兩邊再遞迴，平均最快但最壞會到 O(n²)；合併排序是切兩半各自排好再合併，一定是 O(n log n)，但要 O(n) 的額外空間。」
-- **「Python 的 `sorted()` 用什麼？」**：「Timsort，是合併排序和插入排序的混合，O(n log n)、穩定，對已經部分排好的資料特別快。實務上直接用它，不會自己寫排序。」
-- **「什麼是穩定？」**：「相等的元素排完之後，前後順序跟原本一樣。例如先依姓名排、再依分數排，穩定排序能保證同分的人還是照姓名順序。」
+### 6. 常見錯誤
+
+**錯誤 1：終止條件只擋空的 list**
+
+<details>
+<summary>程式和執行結果</summary>
+
+<!-- verify: error RecursionError -->
+
+```python
+def merge_sort_bad_base(nums):
+    if len(nums) == 0:
+        return []
+    mid = len(nums) // 2
+    return merge(merge_sort_bad_base(nums[:mid]), merge_sort_bad_base(nums[mid:]))
+
+print(merge_sort_bad_base([3, 1, 2]))
+```
+
+<!-- output -->
+```text
+RecursionError: maximum recursion depth exceeded
+```
+<!-- /output -->
+
+只剩一個元素時 `mid` 是 0，`nums[:0]` 是空的、`nums[0:]` 還是原本那一個，問題沒有變小，一直遞迴下去。終止條件要是 `len(nums) <= 1`。
+
+</details>
+
+**錯誤 2：快速排序只分「小於」和「大於」兩堆**
+
+<details>
+<summary>程式和執行結果</summary>
+
+```python
+def quick_sort_lose_dups(nums):
+    if len(nums) <= 1:
+        return nums[:]
+    pivot = nums[len(nums) // 2]
+    smaller = [x for x in nums if x < pivot]
+    larger = [x for x in nums if x > pivot]
+    return quick_sort_lose_dups(smaller) + [pivot] + quick_sort_lose_dups(larger)
+
+print(quick_sort_lose_dups([3, 1, 3, 2, 3]))
+```
+
+<!-- output -->
+```text
+[1, 2, 3]
+```
+<!-- /output -->
+
+跟 pivot 一樣大的數字兩堆都沒放，最後只補回一個 pivot，其他重複的 3 都不見了。要多一堆 `equal`，把跟 pivot 一樣大的全部留下來。
+
+</details>
+
+**錯誤 3：`mid` 用 `/` 算**
+
+<details>
+<summary>程式和執行結果</summary>
+
+<!-- verify: error TypeError -->
+
+```python
+def merge_sort_float_mid(nums):
+    if len(nums) <= 1:
+        return nums[:]
+    mid = len(nums) / 2
+    return merge(merge_sort_float_mid(nums[:mid]), merge_sort_float_mid(nums[mid:]))
+
+print(merge_sort_float_mid([3, 1, 2]))
+```
+
+<!-- output -->
+```text
+TypeError: slice indices must be integers or None or have an __index__ method
+```
+<!-- /output -->
+
+`/` 的結果是浮點數（`3 / 2` 是 `1.5`），不能拿來切 list。index 和切片都要用 `//`。
+
+</details>
+
+### 7. 追問與變化題
+
+**追問 1：快速排序可以不開新的 list 嗎？**
+
+<details>
+<summary>答案</summary>
+
+可以，用原地分割：拿最後一個當 pivot，`i` 左邊放的都是比 pivot 小的；`j` 從左往右掃，遇到比 pivot 小的就換到 `i` 的位置、`i` 往右一格。掃完把 pivot 換到 `i`，它就在最終的位置上，再對左右兩段遞迴。
+
+```python
+def quick_sort_in_place(nums, lo=0, hi=None):
+    if hi is None:
+        hi = len(nums) - 1
+    if lo >= hi:
+        return nums
+    pivot = nums[hi]
+    i = lo
+    for j in range(lo, hi):
+        if nums[j] < pivot:
+            nums[i], nums[j] = nums[j], nums[i]
+            i += 1
+    nums[i], nums[hi] = nums[hi], nums[i]
+    quick_sort_in_place(nums, lo, i - 1)
+    quick_sort_in_place(nums, i + 1, hi)
+    return nums
+
+print(quick_sort_in_place([38, 27, 43, 3, 9, 82, 10]))
+```
+
+<!-- output -->
+```text
+[3, 9, 10, 27, 38, 43, 82]
+```
+<!-- /output -->
+
+額外空間只剩遞迴的深度，平均 O(log n)；但長距離的交換會打亂相等元素的順序，所以不穩定。
+
+</details>
+
+**追問 2：為什麼快速排序最壞會變成 O(n²)？**
+
+<details>
+<summary>答案</summary>
+
+pivot 每次都挑到最小的，就只能分出「空的一堆」和「剩下全部」，每一層只少一個，要 n 層，每層又要掃一遍，總共 O(n²)。已經排好的資料又固定挑第一個當 pivot，就是這種情況：
+
+<!-- verify: error RecursionError -->
+
+```python
+def quick_sort_first_pivot(nums):
+    if len(nums) <= 1:
+        return nums[:]
+    pivot = nums[0]
+    smaller = [x for x in nums[1:] if x < pivot]
+    larger = [x for x in nums[1:] if x >= pivot]
+    return quick_sort_first_pivot(smaller) + [pivot] + quick_sort_first_pivot(larger)
+
+print(quick_sort_first_pivot([5, 1, 4, 2, 3]))
+print(len(quick_sort(list(range(5000)))))
+print(len(quick_sort_first_pivot(list(range(5000)))))
+```
+
+<!-- output -->
+```text
+[1, 2, 3, 4, 5]
+5000
+RecursionError: maximum recursion depth exceeded
+```
+<!-- /output -->
+
+一般的資料沒問題；5000 個排好的數字，挑中間當 pivot 的 `quick_sort` 照樣排完，固定挑第一個的要遞迴 5000 層，還沒排完就超過 Python 的遞迴上限（預設 1000）。挑中間或隨機挑 pivot 就能避開這種情況。
+
+</details>
+
+**追問 3：Python 的 `sorted()` 用什麼？什麼是穩定？**
+
+<details>
+<summary>答案</summary>
+
+- **`sorted()`**：「Timsort，是合併排序和插入排序的混合，O(n log n)、穩定，對已經部分排好的資料特別快。實務上直接用它，不會自己寫排序。」
+- **穩定**：「相等的元素排完之後，前後順序跟原本一樣。例如先依姓名排、再依分數排，穩定排序能保證同分的人還是照姓名順序。」
+
+</details>
