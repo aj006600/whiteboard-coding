@@ -4,8 +4,8 @@
 Usage:
     uv run --python 3.13 --no-project scripts/verify.py               # check everything
     uv run --python 3.13 --no-project scripts/verify.py --update      # rewrite outputs and tables from real runs
-    uv run --python 3.13 --no-project scripts/verify.py 02-patterns.md          # only this file
-    uv run --python 3.13 --no-project scripts/verify.py --no-tests 02-patterns.md  # skip the tests too
+    uv run --python 3.13 --no-project scripts/verify.py 01-patterns.md          # only this file
+    uv run --python 3.13 --no-project scripts/verify.py --no-tests 01-patterns.md  # skip the tests too
 
 What is checked:
     1. Every solutions/X.py has practice/X.py (same functions, same parameters) and tests/test_X.py.

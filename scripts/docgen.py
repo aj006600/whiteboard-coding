@@ -4,7 +4,7 @@
 verify.py runs this for every region, so the numbers in the material come from real runs.
 Run it by hand to preview one region:
 
-    python3 scripts/docgen.py ch03_01_climb_stairs 'calls(climb_recursive(5))'
+    python3 scripts/docgen.py ch02_01_climb_stairs 'calls(climb_recursive(5))'
 
 The first argument is the solutions/ module whose names are available ("-" for none).
 The second is one generator call:

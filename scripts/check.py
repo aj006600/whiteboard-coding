@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Run the tests of one problem, or a whole chapter, against your practice/ files.
 
-    python3 scripts/check.py ch02_01              # practice/ch02_01_*.py
-    python3 scripts/check.py ch02                 # every problem in chapter 2
+    python3 scripts/check.py ch01_01              # practice/ch01_01_*.py
+    python3 scripts/check.py ch01                 # every problem in chapter 1
     python3 scripts/check.py                      # every problem
-    python3 scripts/check.py --solutions ch02_01  # the reference solutions instead
+    python3 scripts/check.py --solutions ch01_01  # the reference solutions instead
 """
 
 import argparse
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("prefix", nargs="?", default="", help="for example ch02_01 or ch02")
+    parser.add_argument("prefix", nargs="?", default="", help="for example ch01_01 or ch01")
     parser.add_argument("--solutions", action="store_true", help="test solutions/ instead of practice/")
     args = parser.parse_args()
 
@@ -29,7 +29,7 @@ def main():
 
     names = sorted(p.stem for p in (ROOT / "tests").glob(f"test_{args.prefix}*.py"))
     if not names:
-        print(f"找不到 tests/test_{args.prefix}*.py，題號的寫法像 ch02_01 或 ch02")
+        print(f"找不到 tests/test_{args.prefix}*.py，題號的寫法像 ch01_01 或 ch01")
         return 2
     print(f"測試 {target}/：{', '.join(n.removeprefix('test_') for n in names)}\n", flush=True)
     suite = unittest.defaultTestLoader.loadTestsFromNames([f"tests.{n}" for n in names])

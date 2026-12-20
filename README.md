@@ -28,21 +28,21 @@ AI 應用工程師技術面試的白板題。面試方式是邊講思路邊寫�
 
 ## 用 practice 和 tests 自我練習
 
-1. 打開 `practice/` 裡的題目檔，例如 [`practice/ch02_02_pyramid.py`](practice/ch02_02_pyramid.py)。檔案裡只有題目說明和函式簽名，每個函式的 docstring 寫了這個函式要用哪種寫法（例如「解法一：巢狀迴圈」）。
+1. 打開 `practice/` 裡的題目檔，例如 [`practice/ch01_02_pyramid.py`](practice/ch01_02_pyramid.py)。檔案裡只有題目說明和函式簽名，每個函式的 docstring 寫了這個函式要用哪種寫法（例如「解法一：巢狀迴圈」）。
 2. 直接在函式裡寫（docstring 留著沒關係）。**先在紙上寫，再打進檔案**，最接近面試現場。
 3. 跑這一題的測試：
 
 ```bash
-python3 scripts/check.py ch02_02
+python3 scripts/check.py ch01_02
 ```
 
 | 指令 | 作用 |
 |---|---|
-| `python3 scripts/check.py ch02_02` | 測一題（題號就是檔名的前段 `chNN_MM`） |
-| `python3 scripts/check.py ch02` | 測整章 |
+| `python3 scripts/check.py ch01_02` | 測一題（題號就是檔名的前段 `chNN_MM`） |
+| `python3 scripts/check.py ch01` | 測整章 |
 | `python3 scripts/check.py` | 測全部 |
-| `python3 scripts/check.py --solutions ch02_02` | 改測參考解答（確認測試本身沒問題） |
-| `git checkout -- practice/ch02_02_pyramid.py` | 把練習檔還原成空白，重新練 |
+| `python3 scripts/check.py --solutions ch01_02` | 改測參考解答（確認測試本身沒問題） |
+| `git checkout -- practice/ch01_02_pyramid.py` | 把練習檔還原成空白，重新練 |
 
 - 一題通常有好幾個函式（直覺解、改進版、用內建、不用內建），測試**每個都會測**。只寫了其中一個時，其他的會顯示沒通過；最後一行會列出還沒通過的函式和案例數。
 - 印圖形的題目比對**完整輸出**，連行尾空格和換行都要一樣。沒通過時會把預期和實際並排印出，`·` 是空格、`↵` 是換行，多一個空格也看得出來。
@@ -88,17 +88,17 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 
 | # | 章節 | 優先級 | 一句話重點 | 狀態 |
 |---:|---|---|---|:---:|
-| 2 | [印圖形](02-patterns.md) | 【必考】 | 先畫圖列表（第 i 行、空格、符號），公式 = 第 1 行的值 + (i − 1) × 每行變化，最後才寫程式 | ⬜ |
-| 3 | [遞推與遞迴](03-recursion.md) | 【必考】 | 想最後一步找遞推式；遞迴 → 記憶化 → 迴圈 → 只留幾個變數，O(2^n) 降到 O(n) | ⬜ |
-| 4 | [數字題](04-numbers.md) | 【常考】 | `% k == 0` 判斷整除、`% 10` 拿個位、`// 10` 去個位；先問 0、1、負數 | ⬜ |
-| 5 | [字串題](05-strings.md) | 【常考】 | 字串不能改，迴圈裡收集用 list + `join`；計數用 dict，頭尾比對用雙指標 | ⬜ |
-| 6 | [陣列題](06-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問 | ⬜ |
-| 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n) | ⬜ |
-| 8 | [常用的資料結構手法](08-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
-| 9 | [Linked list](09-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
-| 10 | [Stack 和 Queue](10-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
-| 11 | [二維陣列和矩陣](11-matrix.md) | 【常考】 | `matrix[r][c]`；開新矩陣用 `[[0] * cols for _ in range(rows)]`；轉 90 度 = 轉置 + 每列反轉；螺旋用四個邊界；矩陣乘法三層迴圈 | ⬜ |
-| 12 | [加分題](12-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；點到為止 | ⬜ |
+| 1 | [印圖形](01-patterns.md) | 【必考】 | 先畫圖列表（第 i 行、空格、符號），公式 = 第 1 行的值 + (i − 1) × 每行變化，最後才寫程式 | ⬜ |
+| 2 | [遞推與遞迴](02-recursion.md) | 【必考】 | 想最後一步找遞推式；遞迴 → 記憶化 → 迴圈 → 只留幾個變數，O(2^n) 降到 O(n) | ⬜ |
+| 3 | [數字題](03-numbers.md) | 【常考】 | `% k == 0` 判斷整除、`% 10` 拿個位、`// 10` 去個位；先問 0、1、負數 | ⬜ |
+| 4 | [字串題](04-strings.md) | 【常考】 | 字串不能改，迴圈裡收集用 list + `join`；計數用 dict，頭尾比對用雙指標 | ⬜ |
+| 5 | [陣列題](05-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問 | ⬜ |
+| 6 | [搜尋與排序](06-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n) | ⬜ |
+| 7 | [常用的資料結構手法](07-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
+| 8 | [Linked list](08-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
+| 9 | [Stack 和 Queue](09-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
+| 10 | [二維陣列和矩陣](10-matrix.md) | 【常考】 | `matrix[r][c]`；開新矩陣用 `[[0] * cols for _ in range(rows)]`；轉 90 度 = 轉置 + 每列反轉；螺旋用四個邊界；矩陣乘法三層迴圈 | ⬜ |
+| 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；點到為止 | ⬜ |
 
 | 其他檔案 | 內容 |
 |---|---|
@@ -115,8 +115,8 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 時間 | 讀什麼 |
 |---|---|
 | 40 分 | [cheatsheet.md](cheatsheet.md) 整頁：第 1 節每一步的開口第一句出聲唸、第 5 節每個狀況一句提醒 |
-| 50 分 | [第 2 章](02-patterns.md)：開頭的「推導方法」+ 2.1（含變化題 2 靠右對齊）、2.2、2.3（每題看解法，展開「規律與做法」）；親手寫 `practice/ch02_02_pyramid.py` 跑 `check.py ch02_02` |
-| 45 分 | [第 3 章](03-recursion.md) 3.1 爬樓梯全部（呼叫樹、四種寫法），照六步驟出聲講一次；親手寫兩個變數的版本跑 `check.py ch03_01` |
+| 50 分 | [第 1 章](01-patterns.md)：開頭的「推導方法」+ 1.1（含變化題 2 靠右對齊）、1.2、1.3（每題看解法，展開「規律與做法」）；親手寫 `practice/ch01_02_pyramid.py` 跑 `check.py ch01_02` |
+| 45 分 | [第 2 章](02-recursion.md) 2.1 爬樓梯全部（呼叫樹、四種寫法），照六步驟出聲講一次；親手寫兩個變數的版本跑 `check.py ch02_01` |
 | 30 分 | [mock-interview.md](mock-interview.md) 的 M1、M8、M9：計時、出聲 |
 | 15 分 | [my-mistakes.md](my-mistakes.md) 每頁的「下次開口前要先做的一件事」，再看一次 cheatsheet 第 5 節 |
 
@@ -124,21 +124,21 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 
 | 天 | 讀什麼 |
 |---|---|
-| 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節 + 第 2 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 2.1、2.2、2.3、2.4（變化題也要寫） |
-| 第 2 天 | 第 3 章全部（【必考】）：每題照六步驟出聲講一次；practice 寫 3.1、3.2、3.6。再看第 4、5 章每題的解法和「常見錯誤」 |
-| 第 3 天 | 第 6、7、8 章每題的解法和「常見錯誤」；第 9 章 9.1、9.2、9.4、9.5（linked list，先畫箭頭圖再寫）；第 10 章 10.1、10.2；第 11 章 11.1、11.2；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
+| 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節 + 第 1 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 1.1、1.2、1.3、1.4（變化題也要寫） |
+| 第 2 天 | 第 2 章全部（【必考】）：每題照六步驟出聲講一次；practice 寫 2.1、2.2、2.6。再看第 3、4 章每題的解法和「常見錯誤」 |
+| 第 3 天 | 第 5、6、7 章每題的解法和「常見錯誤」；第 8 章 8.1、8.2、8.4、8.5（linked list，先畫箭頭圖再寫）；第 9 章 9.1、9.2；第 10 章 10.1、10.2；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
 
 ### 一週
 
 | 天 | 讀什麼 |
 |---|---|
-| 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節：六步驟的開口第一句唸熟；第 2 章 2.1–2.3 和它們的變化題，每題 practice 兩種寫法都寫 |
-| 第 2 天 | 第 2 章 2.4–2.7、第 3 章 3.1–3.3 |
-| 第 3 天 | 第 3 章 3.4–3.7、第 4 章 |
-| 第 4 天 | 第 5、6 章：特別注意「用內建 / 不用內建」兩個版本都要會；[mock-interview.md](mock-interview.md) A 組全部 |
-| 第 5 天 | 第 7、8 章 |
-| 第 6 天 | 第 9、10 章（linked list 每題先畫箭頭圖再寫） |
-| 第 7 天 | 第 11 章，第 12 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；[my-mistakes.md](my-mistakes.md)；cheatsheet |
+| 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節：六步驟的開口第一句唸熟；第 1 章 1.1–1.3 和它們的變化題，每題 practice 兩種寫法都寫 |
+| 第 2 天 | 第 1 章 1.4–1.7、第 2 章 2.1–2.3 |
+| 第 3 天 | 第 2 章 2.4–2.7、第 3 章 |
+| 第 4 天 | 第 4、5 章：特別注意「用內建 / 不用內建」兩個版本都要會；[mock-interview.md](mock-interview.md) A 組全部 |
+| 第 5 天 | 第 6、7 章 |
+| 第 6 天 | 第 8、9 章（linked list 每題先畫箭頭圖再寫） |
+| 第 7 天 | 第 10 章，第 11 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；[my-mistakes.md](my-mistakes.md)；cheatsheet |
 
 ## 每一題的結構
 
@@ -157,13 +157,13 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 
 講義裡沒有逐題附上手算和逐行追蹤：練習時請自己在紙上做，用小數字手算找規律、寫完用變數表走一遍。
 
-**講義裡的程式怎麼跑**：每題開頭有一個看不見的標記 `<!-- solution: 檔名 -->`，那一題裡的程式區塊可以直接使用 `solutions/` 那個檔案的函式。所以 `print(climb_two_vars(5))` 在講義裡可以直接跑；自己複製到別處跑的話，要先 `from solutions.ch03_01_climb_stairs import *`。
+**講義裡的程式怎麼跑**：每題開頭有一個看不見的標記 `<!-- solution: 檔名 -->`，那一題裡的程式區塊可以直接使用 `solutions/` 那個檔案的函式。所以 `print(climb_two_vars(5))` 在講義裡可以直接跑；自己複製到別處跑的話，要先 `from solutions.ch02_01_climb_stairs import *`。
 
 ## 驗證：verify.py
 
 ```bash
 uv run --python 3.13 --no-project scripts/verify.py                    # 全部檢查
-uv run --python 3.13 --no-project scripts/verify.py 02-patterns.md     # 只檢查一個檔案
+uv run --python 3.13 --no-project scripts/verify.py 01-patterns.md     # 只檢查一個檔案
 uv run --python 3.13 --no-project scripts/verify.py --update           # 用實際執行結果重寫輸出和表格
 uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用別的版本跑，看差在哪
 ```
@@ -184,17 +184,17 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ```text
 .
 ├── README.md                 # 導覽、練習方法、學習順序、版本、驗證
-├── 02-patterns.md            # 第 2–12 章：題目
-├── 03-recursion.md
-├── 04-numbers.md
-├── 05-strings.md
-├── 06-arrays.md
-├── 07-search-sort.md
-├── 08-techniques.md
-├── 09-linked-list.md
-├── 10-stack-queue.md
-├── 11-matrix.md
-├── 12-bonus.md
+├── 01-patterns.md            # 第 1–11 章：題目
+├── 02-recursion.md
+├── 03-numbers.md
+├── 04-strings.md
+├── 05-arrays.md
+├── 06-search-sort.md
+├── 07-techniques.md
+├── 08-linked-list.md
+├── 09-stack-queue.md
+├── 10-matrix.md
+├── 11-bonus.md
 ├── cheatsheet.md             # 一頁小抄
 ├── mock-interview.md         # 模擬題單 25 題
 ├── my-mistakes.md            # 面試狀況一頁式複習
