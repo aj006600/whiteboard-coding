@@ -12,6 +12,7 @@
 | 4.6 | [計算母音個數](#46-計算母音個數常考) | 【常考】 | `ch in "aeiouAEIOU"`；不要寫成 `ch == "a" or "e"` |
 | 4.7 | [反轉句子裡的單字順序](#47-反轉句子裡的單字順序常考) | 【常考】 | `" ".join(s.split()[::-1])`；`split()` 不給參數才會吃掉多餘空白 |
 | 4.8 | [字串壓縮](#48-字串壓縮加分) | 【加分】 | 數「連續」的同一個字元；迴圈結束後別忘了最後一段 |
+| 4.9 | [字母重排分組](#49-字母重排分組常考) | 【常考】 | 排序後的字串當 dict 的 key，同一組的單字 key 都一樣；只有小寫字母時可以改用 26 個次數 |
 
 這章用到的手法（雙指標、dict 計數）在[第 10 章](10-techniques.md)有整理。
 
@@ -948,26 +949,7 @@ True False
 
 **追問 3：把一堆單字裡互為 anagram 的分在同一組（LeetCode 49）？**
 
-同一組的單字排序後都一樣，就拿排序後的字串當 dict 的 key：
-
-```python
-def group_anagrams(words):
-    groups = {}
-    for w in words:
-        key = "".join(sorted(w))
-        if key not in groups:
-            groups[key] = []
-        groups[key].append(w)
-    return list(groups.values())
-
-print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
-```
-
-<!-- output -->
-```text
-[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
-```
-<!-- /output -->
+同一組的單字排序後都一樣，拿排序後的字串當 dict 的 key。完整的題目在 [4.9 字母重排分組](#49-字母重排分組常考)。
 
 </details>
 
@@ -1798,5 +1780,245 @@ print(decompress("a3b2"), decompress("a12b3"))
 aaabb aaaaaaaaaaaabbb
 ```
 <!-- /output -->
+
+</details>
+
+---
+
+## 4.9 字母重排分組【常考】
+
+<!-- solution: ch04_09_group_anagrams -->
+
+> 練習：[`practice/ch04_09_group_anagrams.py`](practice/ch04_09_group_anagrams.py) · 自我檢查：`python3 scripts/check.py ch04_09`
+
+### 題目
+
+給一串只有小寫英文字母的單字，把互為 anagram 的單字分在同一組（判斷 anagram 見 [4.4](#44-判斷兩個字串是否為相同字母重排常考)）。組的順序照「這組第一個單字出現的位置」，組內照原本的順序。（LeetCode 49）
+
+| 輸入 | 輸出 |
+|---|---|
+| `["eat", "tea", "tan", "ate", "nat", "bat"]` | `[["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]` |
+| `[""]` | `[[""]]` |
+| `[]` | `[]` |
+
+### 解法
+
+**最直覺：跟已經有的組一個一個比**
+
+```python
+def group_anagrams_compare(words):
+    groups = []
+    for w in words:
+        found = False
+        for g in groups:
+            if sorted(g[0]) == sorted(w):
+                g.append(w)
+                found = True
+                break
+        if not found:
+            groups.append([w])
+    return groups
+```
+
+**解法一：排序後的字串當 dict 的 key**（面試的主解）
+
+```python
+def group_anagrams_sorted(words):
+    groups = {}
+    for w in words:
+        key = "".join(sorted(w))
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return list(groups.values())
+```
+
+**解法二：26 個字母的次數當 key**
+
+```python
+def group_anagrams_count(words):
+    groups = {}
+    for w in words:
+        counts = [0] * 26
+        for ch in w:
+            counts[ord(ch) - ord("a")] += 1
+        key = tuple(counts)
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return list(groups.values())
+```
+
+```python
+words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+print(group_anagrams_compare(words))
+print(group_anagrams_sorted(words))
+print(group_anagrams_count(words))
+print(group_anagrams_sorted([""]), group_anagrams_sorted([]))
+```
+
+<!-- output -->
+```text
+[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+[['']] []
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 回傳的是**分好的組**（list 裡面裝 list），不是 True / False。
+- 字母種類一樣但個數不同的不算同一組：`"aab"` 和 `"abb"` 要分開。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 只有小寫英文字母嗎？ | 是的話可以用長度 26 的計數當 key（解法二） | 是 |
+| 組的順序、組內的順序有要求嗎？ | LeetCode 說任意順序都可以；自己寫測試時要固定 | 照第一次出現的順序 |
+| 有空字串、重複的單字嗎？ | 空字串自己一組；重複的單字放同一組 | 可能有 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 互為 anagram 的單字，**排序後會變成同一個字串**：`"eat"`、`"tea"`、`"ate"` 排序後都是 `"aet"`。所以拿「排序後的字串」當 dict 的 key，value 是這組的單字。
+- 最直覺的做法是每個單字都跟已經有的每一組比一次，組越多越慢；改成 dict 之後，每個單字只要算一次 key、查一次 dict。
+- 另一種 key 是「a 到 z 各出現幾次」：同一組的單字次數一定一樣。list 不能當 dict 的 key，要轉成 `tuple`。
+- Python 3.7 之後 dict 會照放進去的順序，所以 `list(groups.values())` 的組就是照第一次出現的順序排的。
+
+**解法一：排序後的字串當 dict 的 key**（面試的主解）
+
+`sorted(w)` 回傳的是字元的 list，要用 `"".join(...)` 接回字串才能當 key。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+n 個單字、每個單字最長 k 個字母：
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 跟每一組比 | O(n × 組數 × k log k)，最壞 O(n² k log k) | O(nk) |
+| 排序後當 key | O(n × k log k) | O(nk) |
+| 次數當 key | O(n × k) | O(nk) |
+
+**一句話怎麼講**：「每個單字排序一次拿到 key，再查一次 dict，總共 O(n k log k)；只有小寫字母的話，改用 26 個次數當 key，就是 O(nk)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：直接拿 `sorted(w)` 當 key**
+
+<!-- verify: error TypeError -->
+
+```python
+def group_list_key(words):
+    groups = {}
+    for w in words:
+        key = sorted(w)
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return list(groups.values())
+
+print(group_list_key(["eat", "tea"]))
+```
+
+<!-- output -->
+```text
+TypeError: unhashable type: 'list'
+```
+<!-- /output -->
+
+`sorted(w)` 是 list，list 可以改，所以不能當 dict 的 key。要用 `"".join(sorted(w))` 或 `tuple(sorted(w))`。
+
+**錯誤 2：拿 set 當 key**
+
+```python
+def group_set_key(words):
+    groups = {}
+    for w in words:
+        key = frozenset(w)
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return list(groups.values())
+
+print(group_set_key(["aab", "abb", "ab"]))
+print(group_anagrams_sorted(["aab", "abb", "ab"]))
+```
+
+<!-- output -->
+```text
+[['aab', 'abb', 'ab']]
+[['aab'], ['abb'], ['ab']]
+```
+<!-- /output -->
+
+set 會把重複的字母去掉，個數的資訊不見了，跟 4.4 的錯誤 1 一樣。
+
+**錯誤 3：沒先建好空的 list 就 append**
+
+<!-- verify: error KeyError -->
+
+```python
+def group_no_init(words):
+    groups = {}
+    for w in words:
+        key = "".join(sorted(w))
+        groups[key].append(w)
+    return list(groups.values())
+
+print(group_no_init(["eat", "tea"]))
+```
+
+<!-- output -->
+```text
+KeyError: 'aet'
+```
+<!-- /output -->
+
+第一次遇到某個 key 時，dict 裡還沒有它。要先放一個空的 list，或用追問 1 的 `defaultdict`。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：可以少寫「先建空 list」那兩行嗎？**
+
+`collections.defaultdict(list)` 遇到沒看過的 key，會自動先放一個空的 list：
+
+```python
+from collections import defaultdict
+
+def group_anagrams_default(words):
+    groups = defaultdict(list)
+    for w in words:
+        groups["".join(sorted(w))].append(w)
+    return list(groups.values())
+
+print(group_anagrams_default(["eat", "tea", "tan", "ate", "nat", "bat"]))
+```
+
+<!-- output -->
+```text
+[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+```
+<!-- /output -->
+
+**追問 2：排序當 key 和次數當 key，哪個比較好？**
+
+單字很短的時候差不多，排序版比較好寫，面試先寫它。單字很長的時候，次數版每個單字是 O(k)，排序版是 O(k log k)；但次數版要先確定只有小寫字母（或改用 dict 計數，再轉成排好的 tuple）。
 
 </details>
