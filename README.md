@@ -22,7 +22,7 @@ AI 應用工程師技術面試的白板題。面試方式是邊講思路邊寫�
 | **學習** | 開始之前先看一次[小抄第 3 節](cheatsheet.md#3-常用手法與適用題型)，知道有哪幾招；再依[學習順序](#學習順序)讀章節。每一題先看題目，**自己在紙上用小例子推一次再看解法**；卡住就展開「規律與做法」 |
 | **練習** | 打開 `practice/` 的檔案自己寫，用 `scripts/check.py` 驗證（見[下一節](#用-practice-和-tests-自我練習)） |
 | **練口說** | 用[小抄第 1 節](cheatsheet.md#1-答題六步驟每一題都走)每一步的開口第一句，對著題目從讀題講到複雜度，出聲講一次 |
-| **模擬面試** | [mock-interview.md](mock-interview.md) 25 題，分三組難度，計時、出聲，照評分表打分 |
+| **模擬面試** | [mock-interview.md](mock-interview.md) 27 題，分三組難度，計時、出聲，照評分表打分 |
 | **複習狀況** | [my-mistakes.md](my-mistakes.md)：卡住、看錯題目、寫完有 bug 等狀況各一頁（目前是示範，之後換成你自己的紀錄） |
 | **面試前 10 分鐘** | 看 [cheatsheet.md](cheatsheet.md) |
 
@@ -89,22 +89,39 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | # | 章節 | 優先級 | 一句話重點 | 狀態 |
 |---:|---|---|---|:---:|
 | 1 | [印圖形](01-patterns.md) | 【必考】 | 先畫圖列表（第 i 行、空格、符號），公式 = 第 1 行的值 + (i − 1) × 每行變化，最後才寫程式 | ⬜ |
-| 2 | [遞推與遞迴](02-recursion.md) | 【必考】 | 想最後一步找遞推式；遞迴 → 記憶化 → 迴圈 → 只留幾個變數，O(2^n) 降到 O(n) | ⬜ |
+| 2 | [遞推與遞迴](02-recursion.md) | 【必考】 | 想最後一步找遞推式；遞迴 → 記憶化 → 迴圈 → 只留幾個變數，O(2^n) 降到 O(n)；同一套步驟做動態規劃（打家劫舍、零錢兌換、走格子） | ⬜ |
 | 3 | [數字題](03-numbers.md) | 【常考】 | `% k == 0` 判斷整除、`% 10` 拿個位、`// 10` 去個位；先問 0、1、負數 | ⬜ |
 | 4 | [字串題](04-strings.md) | 【常考】 | 字串不能改，迴圈裡收集用 list + `join`；計數用 dict，頭尾比對用雙指標 | ⬜ |
-| 5 | [陣列題](05-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問 | ⬜ |
+| 5 | [陣列題](05-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問；股票題走一次記最低價 | ⬜ |
 | 6 | [二維陣列和矩陣](06-matrix.md) | 【常考】 | `matrix[r][c]`；開新矩陣用 `[[0] * cols for _ in range(rows)]`；轉 90 度 = 轉置 + 每列反轉；螺旋用四個邊界；矩陣乘法三層迴圈 | ⬜ |
-| 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n) | ⬜ |
+| 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n)；區間題先照起點排序再走一次 | ⬜ |
 | 8 | [Linked list](08-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
 | 9 | [Stack 和 Queue](09-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
 | 10 | [常用的資料結構手法](10-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
-| 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；點到為止 | ⬜ |
+| 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；拓撲排序、Trie、`n & (n - 1)` 數 1；點到為止 | ⬜ |
 
 | 其他檔案 | 內容 |
 |---|---|
 | [cheatsheet.md](cheatsheet.md) | 一頁小抄：答題六步驟、印圖形的推導方法、常用手法與適用題型、複雜度速查、每個狀況一句提醒 |
-| [mock-interview.md](mock-interview.md) | 模擬題單 25 題，三組難度，每題有建議時間、評分重點、追問與答案、對應的章節 |
+| [mock-interview.md](mock-interview.md) | 模擬題單 27 題，三組難度，每題有建議時間、評分重點、追問與答案、對應的章節 |
 | [my-mistakes.md](my-mistakes.md) | 面試狀況的一頁式複習：當時的情況、正確的做法、為什麼會那樣、下次開口前要先做的一件事 |
+
+## 和 blind75 的對照
+
+這份講義是入門級。某一章練熟了想往上練，去 [blind75](https://github.com/aj006600/blind75) 對應的資料夾：
+
+| 這份講義 | blind75 |
+|---|---|
+| 第 1 章 印圖形、第 3 章 數字題 | 沒有（blind75 沒有這類入門題） |
+| 第 2 章 遞推與遞迴 | [12-1d-dp](https://github.com/aj006600/blind75/tree/main/12-1d-dp)、[13-2d-dp](https://github.com/aj006600/blind75/tree/main/13-2d-dp) |
+| 第 4 章 字串題 | [01-arrays-hashing](https://github.com/aj006600/blind75/tree/main/01-arrays-hashing)、[02-two-pointers](https://github.com/aj006600/blind75/tree/main/02-two-pointers) |
+| 第 5 章 陣列題 | [01-arrays-hashing](https://github.com/aj006600/blind75/tree/main/01-arrays-hashing)、[02-two-pointers](https://github.com/aj006600/blind75/tree/main/02-two-pointers)、[14-greedy](https://github.com/aj006600/blind75/tree/main/14-greedy) |
+| 第 6 章 二維陣列和矩陣 | [16-math-geometry](https://github.com/aj006600/blind75/tree/main/16-math-geometry) |
+| 第 7 章 搜尋與排序 | [05-binary-search](https://github.com/aj006600/blind75/tree/main/05-binary-search)、[15-intervals](https://github.com/aj006600/blind75/tree/main/15-intervals) |
+| 第 8 章 Linked list | [06-linked-list](https://github.com/aj006600/blind75/tree/main/06-linked-list) |
+| 第 9 章 Stack 和 Queue | [04-stack](https://github.com/aj006600/blind75/tree/main/04-stack) |
+| 第 10 章 常用手法 | [01-arrays-hashing](https://github.com/aj006600/blind75/tree/main/01-arrays-hashing)、[02-two-pointers](https://github.com/aj006600/blind75/tree/main/02-two-pointers)、[03-sliding-window](https://github.com/aj006600/blind75/tree/main/03-sliding-window) |
+| 第 11 章 加分題 | [07-trees](https://github.com/aj006600/blind75/tree/main/07-trees)、[08-tries](https://github.com/aj006600/blind75/tree/main/08-tries)、[09-heap](https://github.com/aj006600/blind75/tree/main/09-heap)、[10-backtracking](https://github.com/aj006600/blind75/tree/main/10-backtracking)、[11-graphs](https://github.com/aj006600/blind75/tree/main/11-graphs)、[17-bit-manipulation](https://github.com/aj006600/blind75/tree/main/17-bit-manipulation) |
 
 ## 學習順序
 
@@ -125,7 +142,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 天 | 讀什麼 |
 |---|---|
 | 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節 + 第 1 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 1.1、1.2、1.3、1.4（變化題也要寫） |
-| 第 2 天 | 第 2 章全部（【必考】）：每題照六步驟出聲講一次；practice 寫 2.1、2.2、2.6。再看第 3、4 章每題的解法和「常見錯誤」 |
+| 第 2 天 | 第 2 章 2.1–2.7（【必考】）：每題照六步驟出聲講一次；practice 寫 2.1、2.2、2.6；再看 2.8–2.10 動態規劃的解法。再看第 3、4 章每題的解法和「常見錯誤」 |
 | 第 3 天 | 第 5、7 章每題的解法和「常見錯誤」；第 6 章 6.1、6.2；第 8 章 8.1、8.2、8.4、8.5（linked list，先畫箭頭圖再寫）；第 9 章 9.1、9.2；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
 
 ### 一週
@@ -134,7 +151,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 |---|---|
 | 第 1 天 | [小抄](cheatsheet.md#1-答題六步驟每一題都走)第 1、5 節：六步驟的開口第一句唸熟；第 1 章 1.1–1.3 和它們的變化題，每題 practice 兩種寫法都寫 |
 | 第 2 天 | 第 1 章 1.4–1.7、第 2 章 2.1–2.3 |
-| 第 3 天 | 第 2 章 2.4–2.7、第 3 章 |
+| 第 3 天 | 第 2 章 2.4–2.11（後四題是動態規劃）、第 3 章 |
 | 第 4 天 | 第 4、5 章：特別注意「用內建 / 不用內建」兩個版本都要會；[mock-interview.md](mock-interview.md) A 組全部 |
 | 第 5 天 | 第 6、7 章 |
 | 第 6 天 | 第 8、9 章（linked list 每題先畫箭頭圖再寫） |
@@ -196,7 +213,7 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ├── 10-techniques.md
 ├── 11-bonus.md
 ├── cheatsheet.md             # 一頁小抄
-├── mock-interview.md         # 模擬題單 25 題
+├── mock-interview.md         # 模擬題單 27 題
 ├── my-mistakes.md            # 面試狀況一頁式複習
 ├── solutions/chNN_MM_*.py    # 參考解答，一題一個檔
 ├── practice/chNN_MM_*.py     # 空白練習檔
