@@ -50,6 +50,8 @@
 | 有沒有出現過、去重複、找配對 | **set（或 dict 存 index）**，查詢 O(1) | [6.3](06-arrays.md#63-去除重複但保留順序常考)、[6.4](06-arrays.md#64-兩數之和常考)、[6.6](06-arrays.md#66-找出缺少的數字常考) |
 | 括號配對、最近一個還沒處理的 | **stack**：左括號 push，右括號 pop 比對，最後要空 | [8.3](08-techniques.md#83-用堆疊解括號配對常考) |
 | 頭尾往中間、兩個已排序的序列、原地搬移 | **雙指標** | [5.1](05-strings.md#51-反轉字串常考)、[5.2](05-strings.md#52-判斷回文常考)、[6.5](06-arrays.md#65-合併兩個已排序的陣列常考)、[6.7](06-arrays.md#67-把零移到最後常考)、[6.9](06-arrays.md#69-反轉陣列常考) |
+| linked list 刪節點、合併、反轉 | 站在**前一個**節點改 `.next`；頭可能被刪或換掉就接 **dummy**，回傳 `dummy.next`；改箭頭前先存下一個 | [9.2](09-linked-list.md#92-刪除指定值的節點常考)、[9.4](09-linked-list.md#94-反轉-linked-list常考)、[9.5](09-linked-list.md#95-合併兩條排序好的-linked-list常考) |
+| linked list 找中間、倒數第 n 個、有沒有環 | **快慢指標**：`fast` 一次兩步，或先走 n 步；條件 `while fast and fast.next` | [9.6](09-linked-list.md#96-找中間節點常考)、[9.7](09-linked-list.md#97-判斷-linked-list-有沒有環常考)、[9.8](09-linked-list.md#98-刪除倒數第-n-個節點加分) |
 | 已排序、找某個值 | **二分搜尋**：`while lo <= hi`、`lo = mid + 1`、`hi = mid - 1` | [7.2](07-search-sort.md#72-二分搜尋常考) |
 | 數字的每一位 | `n % 10` 拿個位、`n // 10` 去個位；負數先 `abs` | [3.7](03-recursion.md#37-數字各位數加總必考)、[4.5](04-numbers.md#45-反轉整數常考) |
 | 整除、倍數 | `n % k == 0` | [4.1](04-numbers.md#41-fizzbuzz常考)、[4.2](04-numbers.md#42-判斷質數常考)、[4.7](04-numbers.md#47-判斷閏年常考) |
@@ -92,3 +94,4 @@
 | `def f(n, memo={})` | 預設值只建立一次，所有呼叫共用；用 `memo=None` |
 | `nums.sort()` | 回傳 `None`，原地排序；要新的 list 用 `sorted(nums)` |
 | `max([])` | `ValueError`；空輸入先處理 |
+| linked list 走訪寫 `while node.next:` | 少算最後一個；`head` 是 `None` 時 `AttributeError`。走訪寫 `while node:` |
