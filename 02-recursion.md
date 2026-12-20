@@ -1,6 +1,6 @@
 # 第 2 章 遞推與遞迴【必考】
 
-> **一句話重點**：這章的題目都是「第 n 個答案可以用前面幾個算出來」。先手算 f(1)、f(2)、f(3)，再想「最後一步」找遞推式（爬樓梯最後一步跨 1 或跨 2，所以 f(n) = f(n-1) + f(n-2)），定好終止條件，最後一路改寫法：遞迴 → 記憶化 → 迴圈 → 只留幾個變數，時間從 O(2^n) 降到 O(n)。
+> **一句話重點**：這章的題目都是「第 n 個答案可以用前面幾個算出來」。先手算 f(1)、f(2)、f(3)，再想「最後一步」找遞推式（爬樓梯最後一步跨 1 或跨 2，所以 f(n) = f(n-1) + f(n-2)），定好終止條件，最後一路改寫法：遞迴 → 記憶化 → 迴圈 → 只留幾個變數，時間從 O(2^n) 降到 O(n)。2.8–2.11 是同一套步驟用在動態規劃（DP）：打家劫舍、零錢兌換、走格子都是「想最後一步、把算過的存起來」。
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|
@@ -11,6 +11,10 @@
 | 2.5 | [階乘](#25-階乘必考) | 【必考】 | n! = n × (n-1)!，0! = 1；遞迴只有一條鏈，不會重複計算 |
 | 2.6 | [次方](#26-次方必考) | 【必考】 | 迴圈乘 exp 次是 O(n)；次方減半（快速冪）是 O(log n) |
 | 2.7 | [數字各位數加總](#27-數字各位數加總必考) | 【必考】 | `% 10` 拿個位數、`// 10` 去掉個位數；負數先取絕對值 |
+| 2.8 | [打家劫舍](#28-打家劫舍常考) | 【常考】 | 最後一間偷或不偷：best(k) = max(best(k-1), best(k-2) + nums[k-1])；跟爬樓梯一樣改到兩個變數 |
+| 2.9 | [零錢兌換](#29-零錢兌換常考) | 【常考】 | 最後一枚試每種面額：dp[a] = min(dp[a - c] + 1)；起點用無限大，湊不出來回傳 -1；先拿最大的不一定對 |
+| 2.10 | [走格子](#210-走格子常考) | 【常考】 | 最後一步從上面或左邊來：每格 = 上面 + 左邊；第一列、第一欄都是 1，只留一列就夠 |
+| 2.11 | [最長遞增子序列](#211-最長遞增子序列加分) | 【加分】 | dp[i] = 以 nums[i] 結尾的最長長度，答案取 max(dp)；子序列不用連續；tails + 二分搜尋是 O(n log n) |
 
 ---
 
@@ -1594,5 +1598,1167 @@ print(digital_root(38), digital_root(9875), digital_root(0))
 **追問 2：反過來，把各位數倒過來排（1234 → 4321）？**
 
 同樣用 `% 10` 拿個位數，但不是加起來，而是「答案乘 10 再加上個位數」，見[第 3 章的反轉整數](03-numbers.md)。
+
+</details>
+
+---
+
+## 2.8 打家劫舍【常考】
+
+<!-- solution: ch02_08_house_robber -->
+
+> 練習：[`practice/ch02_08_house_robber.py`](practice/ch02_08_house_robber.py) · 自我檢查：`python3 scripts/check.py ch02_08`
+
+### 題目
+
+一排房子，`nums[i]` 是第 i 間裡的錢。相鄰的兩間不能都偷（會觸發警報），一個晚上最多能偷到多少錢？（LeetCode 198）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `[1, 2, 3, 1]` | `4` | 偷第 0、2 間：1 + 3 |
+| `[2, 7, 9, 3, 1]` | `12` | 偷第 0、2、4 間：2 + 9 + 1 |
+| `[2, 1, 1, 2]` | `4` | 偷頭尾：2 + 2，中間連跳兩間 |
+| `[]` | `0` | |
+
+### 解法
+
+**解法一：遞迴**（最直覺，照遞推式寫）
+
+```python
+def rob_recursive(nums):
+    def best(k):
+        if k == 0:
+            return 0
+        if k == 1:
+            return nums[0]
+        return max(best(k - 1), best(k - 2) + nums[k - 1])
+    return best(len(nums))
+```
+
+**解法二：記憶化**（算過的存起來）
+
+```python
+def rob_memo(nums):
+    memo = {}
+
+    def best(k):
+        if k == 0:
+            return 0
+        if k == 1:
+            return nums[0]
+        if k not in memo:
+            memo[k] = max(best(k - 1), best(k - 2) + nums[k - 1])
+        return memo[k]
+    return best(len(nums))
+```
+
+**解法三：迴圈存 list**（從小算到大）
+
+```python
+def rob_list(nums):
+    n = len(nums)
+    if n == 0:
+        return 0
+    dp = [0] * (n + 1)
+    dp[1] = nums[0]
+    for k in range(2, n + 1):
+        dp[k] = max(dp[k - 1], dp[k - 2] + nums[k - 1])
+    return dp[n]
+```
+
+**解法四：只用兩個變數**（面試的最終版）
+
+```python
+def rob_two_vars(nums):
+    a, b = 0, 0
+    for x in nums:
+        a, b = b, max(b, a + x)
+    return b
+```
+
+```python
+for nums in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [2, 1, 1, 2], [5], []):
+    print(nums, rob_recursive(nums), rob_memo(nums), rob_list(nums), rob_two_vars(nums))
+```
+
+<!-- output -->
+```text
+[1, 2, 3, 1] 4 4 4 4
+[2, 7, 9, 3, 1] 12 12 12 12
+[2, 1, 1, 2] 4 4 4 4
+[5] 5 5 5 5
+[] 0 0 0 0
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 不是「隔一間偷一間」：`[2, 1, 1, 2]` 最好的是偷頭尾，中間連跳兩間（見錯誤 1）。
+- 要回傳的是最多能偷**多少錢**，不是偷了哪幾間（要哪幾間見追問 2）。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 空的 list 回傳什麼？ | 沒有房子可以偷 | 0 |
+| 錢會有負數嗎？ | 有負數的話寧可不偷，要確認寫法還成立 | 都 >= 0 |
+| 房子排成一列，還是圍成一圈（頭尾也相鄰）？ | 圍成一圈是 LeetCode 213，要拆成兩次算（見追問 1） | 排成一列 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+**遞推式**：best(k) = max(best(k-1), best(k-2) + nums[k-1])
+
+- **白話**：best(k) 是「只看前 k 間」最多能偷多少。想最後一間（第 k 間）偷不偷：
+  - 不偷：跟只看前 k-1 間一樣，是 best(k-1)。
+  - 偷：前一間就不能偷，所以是前 k-2 間的最好結果，再加上這一間的錢 nums[k-1]。
+- **終止條件**：best(0) = 0（沒有房子）、best(1) = nums[0]（只有一間就偷它）。
+
+跟 [2.1 爬樓梯](#21-爬樓梯必考) 是同一個套路：只用到前兩項，所以寫法可以從遞迴一路改到兩個變數。差別只在爬樓梯是把兩種來源**加起來**，這題是兩種選擇取**比較大**的。
+
+**解法一：遞迴**（最直覺，照遞推式寫）
+
+- 裡面的 `best(k)` 是函式裡的函式，可以直接讀外面的 `nums`。
+- 每一層分兩支，同一個 best(k) 會被算很多次，跟爬樓梯的純遞迴一樣是指數時間。
+
+**解法二：記憶化**（算過的存起來）
+
+- `memo` 開在外層函式裡，每次呼叫 `rob_memo` 都是新的 dict，不會拿到上一題的答案。
+
+**解法三：迴圈存 list**（從小算到大）
+
+- `dp` 開 n + 1 格，`dp[k]` 對應「前 k 間」，`dp[0] = 0` 就是沒有房子。
+- 空的 list 要先擋掉，不然 `dp[1] = nums[0]` 會出錯（見錯誤 3）。
+
+**解法四：只用兩個變數**（面試的最終版）
+
+- `a` 是 best(k-2)、`b` 是 best(k-1)，一開始都是 0，等於「前面還沒有房子」。
+- `a, b = b, max(b, a + x)` 是同時更新，右邊用的都是舊的值。
+- 空的 list 迴圈一次都不跑，直接回傳 0，不用另外處理。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 解法一：遞迴 | O(2^n)（每層分兩支） | O(n)（遞迴深度） |
+| 解法二：記憶化 | O(n) | O(n) |
+| 解法三：迴圈存 list | O(n) | O(n) |
+| 解法四：兩個變數 | O(n) | O(1) |
+
+**一句話怎麼講**：「每間房子只看一次、只跟前兩個答案比，時間 O(n)；因為只需要前兩項，用兩個變數空間是 O(1)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：以為是隔一間偷一間**
+
+```python
+def rob_alternate(nums):
+    return max(sum(nums[0::2]), sum(nums[1::2]))
+
+print(rob_alternate([2, 1, 1, 2]), rob_two_vars([2, 1, 1, 2]))
+```
+
+<!-- output -->
+```text
+3 4
+```
+<!-- /output -->
+
+偶數位是 2 + 1、奇數位是 1 + 2，都是 3。最好的是偷頭尾 2 + 2 = 4，中間連跳兩間；「隔一間偷一間」只是其中兩種選法。
+
+**錯誤 2：兩個變數分兩行更新**
+
+```python
+def rob_two_lines(nums):
+    a, b = 0, 0
+    for x in nums:
+        a = b
+        b = max(b, a + x)
+    return b
+
+print(rob_two_lines([2, 7, 9, 3, 1]), rob_two_vars([2, 7, 9, 3, 1]))
+```
+
+<!-- output -->
+```text
+22 12
+```
+<!-- /output -->
+
+`a = b` 先執行，下一行的 `a + x` 用到的已經是新的 `a`（也就是 best(k-1)），等於前一間也偷了，結果變成全部加起來：2 + 7 + 9 + 3 + 1 = 22。
+
+**錯誤 3：list 版沒擋空的 list**
+
+<!-- verify: error IndexError -->
+
+```python
+def rob_list_no_check(nums):
+    n = len(nums)
+    dp = [0] * (n + 1)
+    dp[1] = nums[0]
+    for k in range(2, n + 1):
+        dp[k] = max(dp[k - 1], dp[k - 2] + nums[k - 1])
+    return dp[n]
+
+print(rob_list_no_check([2, 7, 9, 3, 1]))
+print(rob_list_no_check([]))
+```
+
+<!-- output -->
+```text
+12
+IndexError: list index out of range
+```
+<!-- /output -->
+
+空的 list 沒有 `nums[0]`，`dp[1] = nums[0]` 這一行在讀 `nums[0]` 時就出錯了。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：房子圍成一圈，第一間和最後一間也相鄰？**（LeetCode 213）
+
+頭尾不能同時偷，就拆成兩種情況：不偷最後一間（`nums[:-1]`）、不偷第一間（`nums[1:]`），各算一次取大的。只有一間時要先擋掉，不然兩種情況都是空的：
+
+```python
+def rob_circle(nums):
+    if len(nums) == 1:
+        return nums[0]
+    return max(rob_two_vars(nums[:-1]), rob_two_vars(nums[1:]))
+
+print(rob_circle([2, 3, 2]), rob_circle([1, 2, 3, 1]), rob_circle([5]))
+```
+
+<!-- output -->
+```text
+3 4 5
+```
+<!-- /output -->
+
+**追問 2：要知道偷了哪幾間？**
+
+用 list 版，從 `dp[n]` 倒著找：`dp[k] == dp[k - 1]` 代表第 k 間沒偷，往前一間；不然就是偷了，記下它再往前跳兩間。
+
+```python
+def rob_houses(nums):
+    n = len(nums)
+    dp = [0] * (n + 1)
+    if n > 0:
+        dp[1] = nums[0]
+    for k in range(2, n + 1):
+        dp[k] = max(dp[k - 1], dp[k - 2] + nums[k - 1])
+    picked = []
+    k = n
+    while k >= 1:
+        if dp[k] == dp[k - 1]:
+            k -= 1
+        else:
+            picked.append(k - 1)
+            k -= 2
+    return dp[n], picked[::-1]
+
+print(rob_houses([2, 7, 9, 3, 1]), rob_houses([2, 1, 1, 2]))
+```
+
+<!-- output -->
+```text
+(12, [0, 2, 4]) (4, [0, 3])
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 2.9 零錢兌換【常考】
+
+<!-- solution: ch02_09_coin_change -->
+
+> 練習：[`practice/ch02_09_coin_change.py`](practice/ch02_09_coin_change.py) · 自我檢查：`python3 scripts/check.py ch02_09`
+
+### 題目
+
+`coins` 是硬幣的面額，每種都有無限多個。湊出 `amount` 最少要幾個硬幣？湊不出來回傳 -1。（LeetCode 322）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `coins = [1, 2, 5], amount = 11` | `3` | 5 + 5 + 1 |
+| `coins = [1, 3, 4], amount = 6` | `2` | 3 + 3 |
+| `coins = [2], amount = 3` | `-1` | 湊不出來 |
+| `coins = [1], amount = 0` | `0` | 不用任何硬幣 |
+
+### 解法
+
+**解法一：遞迴**（最直覺，會重複計算）
+
+```python
+def coin_change_recursive(coins, amount):
+    def fewest(a):
+        if a == 0:
+            return 0
+        best = float("inf")
+        for c in coins:
+            if c <= a:
+                best = min(best, fewest(a - c) + 1)
+        return best
+    answer = fewest(amount)
+    return answer if answer != float("inf") else -1
+```
+
+**解法二：記憶化**（算過的存起來）
+
+```python
+def coin_change_memo(coins, amount):
+    memo = {}
+
+    def fewest(a):
+        if a == 0:
+            return 0
+        if a not in memo:
+            best = float("inf")
+            for c in coins:
+                if c <= a:
+                    best = min(best, fewest(a - c) + 1)
+            memo[a] = best
+        return memo[a]
+    answer = fewest(amount)
+    return answer if answer != float("inf") else -1
+```
+
+**解法三：迴圈**（面試的主解）
+
+```python
+def coin_change(coins, amount):
+    dp = [0] + [float("inf")] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount] if dp[amount] != float("inf") else -1
+```
+
+```python
+for coins, amount in (([1, 2, 5], 11), ([1, 3, 4], 6), ([2], 3), ([1], 0)):
+    print(coins, amount, coin_change_recursive(coins, amount), coin_change_memo(coins, amount), coin_change(coins, amount))
+print(coin_change([186, 419, 83, 408], 6249))
+```
+
+<!-- output -->
+```text
+[1, 2, 5] 11 3 3 3
+[1, 3, 4] 6 2 2 2
+[2] 3 -1 -1 -1
+[1] 0 0 0 0
+20
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要的是**最少幾個硬幣**，不是「有幾種湊法」（有幾種湊法見追問 1）。
+- 每種面額可以用無限多次。
+- 湊不出來要回傳 -1，不是 0，也不是無限大。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 每種硬幣可以用幾次？ | 只能用一次就是另一題（0/1 背包） | 無限次 |
+| 湊不出來回傳什麼？ | 決定最後怎麼轉換 | -1 |
+| amount 會是 0 嗎？ | 不用任何硬幣就湊好了 | 回傳 0 |
+| 面額會有 0 或負數嗎？ | 0 元硬幣會讓遞迴停不下來 | 都是正整數 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+**遞推式**：fewest(a) = 1 + min(fewest(a - c))，對每個 c <= a 的面額取最小；fewest(0) = 0
+
+- **白話**：湊出 a 的最後一枚硬幣一定是某個面額 c，拿掉它之後，剩下的 a - c 也要用最少的硬幣湊出來。每種 c 都試一次，取最少的，再加上最後那一枚。
+- **跟爬樓梯的差別**：爬樓梯是把每種最後一步的走法數**加起來**，這題是在每種最後一枚裡取**最少**的。
+- **湊不出來怎麼表示**：用 `float("inf")`。它比任何整數都大，`min` 的時候會被真正湊得出來的答案取代，而且 `inf + 1` 還是 `inf`；最後再換成題目要的 -1。也可以用 `amount + 1` 代替：面額最小是 1，任何湊法最多用 amount 個，所以 amount + 1 一定比真正的答案大，好處是全程都是整數。
+
+**解法一：遞迴**（最直覺，會重複計算）
+
+- fewest(11) 會去算 fewest(10)、fewest(9)、fewest(6)，fewest(10) 又會再算一次 fewest(9)……同一個金額被算很多次。
+
+**解法二：記憶化**（算過的存起來）
+
+- `memo[a]` 存 fewest(a)，連「湊不出來」的無限大也存，下次遇到同一個金額直接查。
+
+**解法三：迴圈**（面試的主解）
+
+- `dp[a]` 是湊出 a 最少幾個硬幣。`dp[0] = 0`，其他先設成無限大（還不知道湊不湊得出來）。
+- a 從 1 算到 amount，`dp[a - c]` 一定已經算好了，因為 a - c 比 a 小。
+
+`coins = [1, 3, 4]`、`amount = 6` 時，dp 從 0 算到 6：
+
+```python
+coins, amount = [1, 3, 4], 6
+dp = [0] + [float("inf")] * amount
+for a in range(1, amount + 1):
+    for c in coins:
+        if c <= a:
+            dp[a] = min(dp[a], dp[a - c] + 1)
+print(dp)
+```
+
+<!-- output -->
+```text
+[0, 1, 2, 1, 1, 2, 2]
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+k 是面額的種類數：
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 解法一：遞迴 | 指數級（每層分 k 支） | O(amount)（遞迴深度） |
+| 解法二：記憶化 | O(amount × k) | O(amount) |
+| 解法三：迴圈 | O(amount × k) | O(amount) |
+
+**一句話怎麼講**：「從 1 到 amount 每個金額都試一遍每種面額，時間 O(amount × k)；dp 陣列長度 amount + 1，空間 O(amount)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：先拿最大的（貪心）**
+
+```python
+def coin_change_greedy(coins, amount):
+    count = 0
+    for c in sorted(coins, reverse=True):
+        count += amount // c
+        amount %= c
+    return count if amount == 0 else -1
+
+print(coin_change_greedy([1, 3, 4], 6), coin_change([1, 3, 4], 6))
+print(coin_change_greedy([2, 5], 6), coin_change([2, 5], 6))
+```
+
+<!-- output -->
+```text
+3 2
+-1 3
+```
+<!-- /output -->
+
+湊 6 元時先拿 4，剩下 2 只能用兩個 1，共 3 個；其實 3 + 3 只要 2 個。`[2, 5]` 湊 6 更糟：先拿 5 剩 1 就湊不出來了，但 2 + 2 + 2 可以。貪心只在某些面額組合下剛好是對的，題目給的面額不一定是。
+
+**錯誤 2：dp 的初始值用 0**
+
+```python
+def coin_change_zero_init(coins, amount):
+    dp = [0] * (amount + 1)
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount]
+
+print(coin_change_zero_init([1, 2, 5], 11), coin_change([1, 2, 5], 11))
+```
+
+<!-- output -->
+```text
+0 3
+```
+<!-- /output -->
+
+求最小值時，起點是 0 的話 `min` 永遠不會比 0 大，每一格都停在 0。求最小值的起點要用「不可能」的大值。
+
+**錯誤 3：最後忘了把無限大換成 -1**
+
+```python
+def coin_change_no_convert(coins, amount):
+    dp = [0] + [float("inf")] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount]
+
+print(coin_change_no_convert([2], 3), coin_change_no_convert([1, 2, 5], 11))
+```
+
+<!-- output -->
+```text
+inf 3
+```
+<!-- /output -->
+
+湊得出來時答案正確，湊不出來時回傳的是 `inf`，不是題目要的 -1。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：改問有幾種湊法？**（LeetCode 518）
+
+`min` 換成加總、初始值 `ways[0] = 1`（什麼都不放也是一種）。要注意兩層迴圈的順序：
+
+```python
+def coin_combinations(coins, amount):
+    ways = [1] + [0] * amount
+    for c in coins:
+        for a in range(c, amount + 1):
+            ways[a] += ways[a - c]
+    return ways[amount]
+
+
+def coin_orderings(coins, amount):
+    ways = [1] + [0] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                ways[a] += ways[a - c]
+    return ways[amount]
+
+print(coin_combinations([1, 2, 5], 5), coin_orderings([1, 2, 5], 5))
+```
+
+<!-- output -->
+```text
+4 9
+```
+<!-- /output -->
+
+外層跑面額時，每種組合只會照面額的順序數一次：5、2+2+1、2+1+1+1、1+1+1+1+1，共 4 種。外層跑金額時，1+2+2 和 2+1+2 會被當成不同，數的是排列。[2.1 爬樓梯](#21-爬樓梯必考) 就是後者：1+2 和 2+1 算兩種走法。
+
+**追問 2：amount 很大時記憶化版會怎樣？**
+
+<!-- verify: error RecursionError -->
+
+```python
+print(coin_change([1], 5000))
+print(coin_change_memo([1], 5000))
+```
+
+<!-- output -->
+```text
+5000
+RecursionError: maximum recursion depth exceeded
+```
+<!-- /output -->
+
+只有 1 元硬幣時，記憶化版要從 fewest(5000) 一路遞迴到 fewest(0)，深度 5000，超過 Python 的遞迴深度上限；迴圈版沒有這個問題。
+
+</details>
+
+---
+
+## 2.10 走格子【常考】
+
+<!-- solution: ch02_10_unique_paths -->
+
+> 練習：[`practice/ch02_10_unique_paths.py`](practice/ch02_10_unique_paths.py) · 自我檢查：`python3 scripts/check.py ch02_10`
+
+### 題目
+
+m 列、n 欄的格子，從左上角走到右下角，每一步只能**往右**或**往下**，總共有幾種不同的走法？（LeetCode 62）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `m = 3, n = 7` | `28` | |
+| `m = 3, n = 2` | `3` | 右下下、下右下、下下右 |
+| `m = 3, n = 3` | `6` | |
+| `m = 1, n = 1` | `1` | 起點就是終點 |
+
+### 解法
+
+**解法一：遞迴**（最直覺，照遞推式寫）
+
+```python
+def unique_paths_recursive(m, n):
+    if m == 1 or n == 1:
+        return 1
+    return unique_paths_recursive(m - 1, n) + unique_paths_recursive(m, n - 1)
+```
+
+**解法二：記憶化**（算過的存起來）
+
+```python
+def unique_paths_memo(m, n, memo=None):
+    if memo is None:
+        memo = {}
+    if m == 1 or n == 1:
+        return 1
+    if (m, n) not in memo:
+        memo[(m, n)] = unique_paths_memo(m - 1, n, memo) + unique_paths_memo(m, n - 1, memo)
+    return memo[(m, n)]
+```
+
+**解法三：二維表格**（從左上算到右下）
+
+```python
+def unique_paths_table(m, n):
+    grid = [[1] * n for _ in range(m)]
+    for r in range(1, m):
+        for c in range(1, n):
+            grid[r][c] = grid[r - 1][c] + grid[r][c - 1]
+    return grid[m - 1][n - 1]
+```
+
+**解法四：只留一列**（面試的最終版）
+
+```python
+def unique_paths_row(m, n):
+    row = [1] * n
+    for _ in range(1, m):
+        for c in range(1, n):
+            row[c] += row[c - 1]
+    return row[-1]
+```
+
+```python
+for rows, cols in ((3, 7), (3, 2), (3, 3), (1, 1)):
+    print(rows, cols, unique_paths_recursive(rows, cols), unique_paths_memo(rows, cols),
+          unique_paths_table(rows, cols), unique_paths_row(rows, cols))
+```
+
+<!-- output -->
+```text
+3 7 28 28 28 28
+3 2 3 3 3 3
+3 3 6 6 6 6
+1 1 1 1 1 1
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- m 是列數（往下的方向）、n 是欄數（往右的方向）。這題 m、n 對調答案一樣，但寫表格時 `grid[r][c]` 的 r、c 不能搞混。
+- 起點和終點都算格子：1 × 1 的答案是 1，不是 0。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| m、n 最小是多少？ | 決定終止條件 | 都 >= 1 |
+| 只能往右、往下嗎？ | 可以往上、往左就會繞圈，是另一題 | 只能往右、往下 |
+| 格子裡有障礙物嗎？ | 有的話每一格要多判斷（見追問 2） | 沒有 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+**遞推式**：paths(m, n) = paths(m - 1, n) + paths(m, n - 1)
+
+- **白話**：走到右下角的最後一步，只可能從上面那格下來，或從左邊那格過來。所以走法數 = 走到上面那格的走法 + 走到左邊那格的走法。
+- **終止條件**：只有一列（m = 1）或只有一欄（n = 1）時，只能一路直走，1 種。
+- 跟 [2.1 爬樓梯](#21-爬樓梯必考) 一樣是「最後一步有兩種來源，加起來」，只是從一維變成二維。
+
+**解法一：遞迴**（最直覺，照遞推式寫）
+
+3 × 3 的呼叫樹，同一個大小的格子被算了好幾次：
+
+<!-- gen: calls(unique_paths_recursive(3, 3)) -->
+
+```text
+unique_paths_recursive(3, 3) → 6
+├── unique_paths_recursive(2, 3) → 3
+│   ├── unique_paths_recursive(1, 3) → 1
+│   └── unique_paths_recursive(2, 2) → 2
+│       ├── unique_paths_recursive(1, 2) → 1
+│       └── unique_paths_recursive(2, 1) → 1
+└── unique_paths_recursive(3, 2) → 3
+    ├── unique_paths_recursive(2, 2) → 2   ← 重複
+    │   ├── unique_paths_recursive(1, 2) → 1   ← 重複
+    │   └── unique_paths_recursive(2, 1) → 1   ← 重複
+    └── unique_paths_recursive(3, 1) → 1
+
+共呼叫 11 次，其中 3 次的參數之前已經算過
+```
+
+<!-- /gen -->
+
+**解法二：記憶化**（算過的存起來）
+
+- key 是 `(m, n)` 這個 tuple，兩個數字一起才代表一個子問題。
+- `memo=None` 再在函式裡建新的 dict，原因跟 2.1 的 `climb_memo` 一樣。
+
+**解法三：二維表格**（從左上算到右下）
+
+- `grid[r][c]` 是走到第 r 列第 c 欄的走法數。第一列和第一欄都只有 1 種，所以整張表先填 1，再從 `grid[1][1]` 開始填。
+- 每一格 = 上面一格 + 左邊一格。3 × 4 的表：
+
+```python
+m, n = 3, 4
+grid = [[1] * n for _ in range(m)]
+for r in range(1, m):
+    for c in range(1, n):
+        grid[r][c] = grid[r - 1][c] + grid[r][c - 1]
+for row in grid:
+    print(row)
+```
+
+<!-- output -->
+```text
+[1, 1, 1, 1]
+[1, 2, 3, 4]
+[1, 3, 6, 10]
+```
+<!-- /output -->
+
+**解法四：只留一列**（面試的最終版）
+
+- 算第 r 列時只需要第 r - 1 列，所以只留一列。
+- 更新 `row[c]` 之前，它還是上一列的值（上面那格）；`row[c - 1]` 已經更新成這一列（左邊那格），所以 `row[c] += row[c - 1]` 就是「上面 + 左邊」。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 解法一：遞迴 | 指數級（每層分兩支） | O(m + n)（遞迴深度） |
+| 解法二：記憶化 | O(m × n) | O(m × n) |
+| 解法三：二維表格 | O(m × n) | O(m × n) |
+| 解法四：只留一列 | O(m × n) | O(n) |
+
+**一句話怎麼講**：「每一格只算一次，時間 O(m × n)；算下一列只需要上一列，所以空間可以降到 O(n)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：終止條件只寫 `m == 1`**
+
+<!-- verify: error RecursionError -->
+
+```python
+def unique_paths_one_base(m, n):
+    if m == 1:
+        return 1
+    return unique_paths_one_base(m - 1, n) + unique_paths_one_base(m, n - 1)
+
+print(unique_paths_one_base(3, 2))
+```
+
+<!-- output -->
+```text
+RecursionError: maximum recursion depth exceeded
+```
+<!-- /output -->
+
+n 那一支沒有終止條件，會一直減成 0、-1、-2……永遠停不下來。只有一欄時也只有 1 種走法，`n == 1` 也要寫。
+
+**錯誤 2：表格的內層迴圈從 0 開始**
+
+```python
+def unique_paths_from_zero(m, n):
+    grid = [[1] * n for _ in range(m)]
+    for r in range(1, m):
+        for c in range(n):
+            grid[r][c] = grid[r - 1][c] + grid[r][c - 1]
+    return grid[m - 1][n - 1]
+
+print(unique_paths_from_zero(3, 3), unique_paths_table(3, 3))
+```
+
+<!-- output -->
+```text
+10 6
+```
+<!-- /output -->
+
+c = 0 時 `grid[r][c - 1]` 是 `grid[r][-1]`，拿到的是同一列的最後一格。不會報錯，但第一欄被改成不是 1，後面全錯。第一欄本來就只有 1 種走法，內層要從 c = 1 開始。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：可以直接用公式算嗎？**
+
+可以。不管怎麼走，總共都要往下 m - 1 步、往右 n - 1 步，共 m + n - 2 步；不同的走法就是「哪幾步是往下」，所以答案是組合數 C(m + n - 2, m - 1)：
+
+```python
+import math
+
+def unique_paths_comb(m, n):
+    return math.comb(m + n - 2, m - 1)
+
+print(unique_paths_comb(3, 7), unique_paths_comb(3, 3), unique_paths_comb(23, 12))
+```
+
+<!-- output -->
+```text
+28 6 193536720
+```
+<!-- /output -->
+
+面試時先講 DP，再補「其實有公式」，兩個都會最好。
+
+**追問 2：格子裡有障礙物？**（LeetCode 63）
+
+`grid` 裡 1 是障礙物、0 是空地。障礙物那格是 0 種走法；第一列、第一欄不能再直接填 1，因為障礙物後面就過不去了，所以每一格都照「上面 + 左邊」算，超出邊界的當 0：
+
+```python
+def unique_paths_obstacles(grid):
+    m, n = len(grid), len(grid[0])
+    ways = [[0] * n for _ in range(m)]
+    for r in range(m):
+        for c in range(n):
+            if grid[r][c] == 1:
+                ways[r][c] = 0
+            elif r == 0 and c == 0:
+                ways[r][c] = 1
+            else:
+                up = ways[r - 1][c] if r > 0 else 0
+                left = ways[r][c - 1] if c > 0 else 0
+                ways[r][c] = up + left
+    return ways[m - 1][n - 1]
+
+print(unique_paths_obstacles([[0, 0, 0], [0, 1, 0], [0, 0, 0]]))
+print(unique_paths_obstacles([[0, 1, 0], [0, 0, 0]]))
+```
+
+<!-- output -->
+```text
+2
+1
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 2.11 最長遞增子序列【加分】
+
+<!-- solution: ch02_11_longest_increasing_subsequence -->
+
+> 練習：[`practice/ch02_11_longest_increasing_subsequence.py`](practice/ch02_11_longest_increasing_subsequence.py) · 自我檢查：`python3 scripts/check.py ch02_11`
+
+### 題目
+
+回傳 `nums` 裡最長的**嚴格遞增子序列**有多長。子序列可以跳著選，但要維持原本的先後順序。（LeetCode 300）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `[10, 9, 2, 5, 3, 7, 101, 18]` | `4` | 例如 2, 3, 7, 18 |
+| `[0, 1, 0, 3, 2, 3]` | `4` | 0, 1, 2, 3 |
+| `[7, 7, 7, 7]` | `1` | 相等不算遞增 |
+| `[]` | `0` | |
+
+### 解法
+
+**解法一：DP，O(n²)**（面試的主解）
+
+```python
+def lis_dp(nums):
+    if not nums:
+        return 0
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] < nums[i]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)
+```
+
+**解法二：二分搜尋，O(n log n)**（加分）
+
+```python
+from bisect import bisect_left
+
+def lis_bisect(nums):
+    tails = []
+    for x in nums:
+        i = bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+```
+
+```python
+for nums in ([10, 9, 2, 5, 3, 7, 101, 18], [0, 1, 0, 3, 2, 3], [7, 7, 7, 7], []):
+    print(nums, lis_dp(nums), lis_bisect(nums))
+```
+
+<!-- output -->
+```text
+[10, 9, 2, 5, 3, 7, 101, 18] 4 4
+[0, 1, 0, 3, 2, 3] 4 4
+[7, 7, 7, 7] 1 1
+[] 0 0
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- **子序列**可以跳著選（2, 5, 7, 101 跳過了 3）；**子陣列**才要連續。看成子陣列就變成另一題（見錯誤 2）。
+- 嚴格遞增：相等不算，`[7, 7, 7, 7]` 的答案是 1。
+- 回傳的是長度，不是子序列本身（要序列見追問 1）。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 嚴格遞增，還是可以相等？ | `<` 和 `<=` 只差一個字，答案不同（見錯誤 3） | 嚴格遞增 |
+| 要長度，還是子序列本身？ | 要序列的話要多記每個數接在誰後面 | 長度 |
+| 空的 list 回傳什麼？ | `max([])` 會出錯，要先擋 | 0 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+**遞推式**：dp[i] = 1 + max(dp[j])，j < i 而且 nums[j] < nums[i]；找不到這樣的 j 時 dp[i] = 1
+
+- **白話**：dp[i] 是「以 nums[i] 結尾」的最長遞增子序列長度。nums[i] 可以接在前面任何一個比它小的數後面，挑接上去最長的那條。
+- **答案是 max(dp)**，不是 dp[-1]：最長的那條不一定以最後一個數結尾（見錯誤 1）。
+- 跟前面幾題的差別：前面只看前一兩項，這題要往前看全部，所以是兩層迴圈 O(n²)。
+
+**解法一：DP，O(n²)**（面試的主解）
+
+`[10, 9, 2, 5, 3, 7, 101, 18]` 每個位置的 dp：
+
+```python
+nums = [10, 9, 2, 5, 3, 7, 101, 18]
+dp = [1] * len(nums)
+for i in range(len(nums)):
+    for j in range(i):
+        if nums[j] < nums[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+print(nums)
+print(dp)
+```
+
+<!-- output -->
+```text
+[10, 9, 2, 5, 3, 7, 101, 18]
+[1, 1, 1, 2, 2, 3, 4, 4]
+```
+<!-- /output -->
+
+**解法二：二分搜尋，O(n log n)**（加分）
+
+- `tails[k]` 是「長度 k + 1 的遞增子序列裡，最小的結尾」。結尾越小，後面越容易再接上去。
+- 每來一個 x：比 `tails` 裡全部都大，就接在最後面（最長的長度多 1）；不然用 `bisect_left` 找到第一個 >= x 的位置，換成 x（同樣長度，結尾變小）。
+- `tails` 一定是遞增的，所以可以用二分搜尋。`bisect_left` 找的是「第一個 >= x」，相等的數會被換掉、不會接上去，所以是嚴格遞增。
+
+同一個例子，每一步之後的 `tails`：
+
+```python
+from bisect import bisect_left
+
+tails = []
+for x in [10, 9, 2, 5, 3, 7, 101, 18]:
+    i = bisect_left(tails, x)
+    if i == len(tails):
+        tails.append(x)
+    else:
+        tails[i] = x
+    print(x, tails)
+```
+
+<!-- output -->
+```text
+10 [10]
+9 [9]
+2 [2]
+5 [2, 5]
+3 [2, 3]
+7 [2, 3, 7]
+101 [2, 3, 7, 101]
+18 [2, 3, 7, 18]
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 解法一：DP | O(n²)（兩層迴圈） | O(n) |
+| 解法二：二分搜尋 | O(n log n)（每個數做一次二分搜尋） | O(n) |
+
+**一句話怎麼講**：「每個位置都往前看一遍，時間 O(n²)、空間 O(n)；用 tails 加二分搜尋可以降到 O(n log n)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：回傳 `dp[-1]`**
+
+```python
+def lis_last(nums):
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] < nums[i]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return dp[-1]
+
+print(lis_last([1, 3, 6, 7, 2]), lis_dp([1, 3, 6, 7, 2]))
+```
+
+<!-- output -->
+```text
+2 4
+```
+<!-- /output -->
+
+`dp[-1]` 是「以最後一個數 2 結尾」的長度。最長的 1, 3, 6, 7 是以 7 結尾，要取整個 dp 的最大值。
+
+**錯誤 2：當成連續的子陣列**
+
+```python
+def longest_increasing_run(nums):
+    best = cur = 1
+    for i in range(1, len(nums)):
+        cur = cur + 1 if nums[i] > nums[i - 1] else 1
+        best = max(best, cur)
+    return best
+
+print(longest_increasing_run([10, 9, 2, 5, 3, 7, 101, 18]), lis_dp([10, 9, 2, 5, 3, 7, 101, 18]))
+```
+
+<!-- output -->
+```text
+3 4
+```
+<!-- /output -->
+
+這是「最長的連續遞增子陣列」，最長只有 3, 7, 101 這一段。子序列可以跳過中間不要的數，例如 2, 5, 7, 101，所以答案是 4。
+
+**錯誤 3：嚴格遞增寫成可以相等**
+
+```python
+from bisect import bisect_right
+
+def lis_non_strict(nums):
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] <= nums[i]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)
+
+
+def lis_bisect_right(nums):
+    tails = []
+    for x in nums:
+        i = bisect_right(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+
+print(lis_non_strict([7, 7, 7, 7]), lis_bisect_right([7, 7, 7, 7]), lis_dp([7, 7, 7, 7]))
+```
+
+<!-- output -->
+```text
+4 4 1
+```
+<!-- /output -->
+
+`<=`、`bisect_right` 都會讓相等的數接上去，四個 7 被當成長度 4 的遞增子序列；嚴格遞增的答案是 1。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：要印出子序列本身？**
+
+多一個 `prev[i]` 記下 nums[i] 接在哪一個位置後面，最後從 dp 最大的位置倒著走回去：
+
+```python
+def lis_sequence(nums):
+    if not nums:
+        return []
+    dp = [1] * len(nums)
+    prev = [-1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] < nums[i] and dp[j] + 1 > dp[i]:
+                dp[i] = dp[j] + 1
+                prev[i] = j
+    i = dp.index(max(dp))
+    seq = []
+    while i != -1:
+        seq.append(nums[i])
+        i = prev[i]
+    return seq[::-1]
+
+print(lis_sequence([10, 9, 2, 5, 3, 7, 101, 18]))
+```
+
+<!-- output -->
+```text
+[2, 5, 7, 101]
+```
+<!-- /output -->
+
+**追問 2：二分搜尋版最後的 `tails` 就是那個子序列嗎？**
+
+不一定。`tails` 的長度是對的，但裡面的數不一定能照原本的順序排出來：
+
+```python
+tails = []
+for x in [3, 4, 1]:
+    i = bisect_left(tails, x)
+    if i == len(tails):
+        tails.append(x)
+    else:
+        tails[i] = x
+print(tails, lis_bisect([3, 4, 1]))
+```
+
+<!-- output -->
+```text
+[1, 4] 2
+```
+<!-- /output -->
+
+`[1, 4]` 長度 2 是對的，但原本的 1 在 4 後面，`[1, 4]` 不是 `[3, 4, 1]` 的子序列。真正的答案是 `[3, 4]`。要印出序列的話，用追問 1 的 DP 版比較直接。
 
 </details>
