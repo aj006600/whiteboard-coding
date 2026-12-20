@@ -22,7 +22,7 @@ AI 應用工程師技術面試的白板題。面試方式是邊講思路邊寫�
 | **學習** | 依[學習順序](#學習順序)讀章節。每一題先看第 1–3 部分（題目、確認、規律與做法），**自己在紙上用小例子推一次再往下看程式** |
 | **練習** | 打開 `practice/` 的檔案自己寫，用 `scripts/check.py` 驗證（見[下一節](#用-practice-和-tests-自我練習)） |
 | **練口說** | 用[第 1 章](01-answer-flow.md)每一步的句子，對著題目從讀題講到複雜度，出聲講一次 |
-| **模擬面試** | [mock-interview.md](mock-interview.md) 22 題，分三組難度，計時、出聲，照評分表打分 |
+| **模擬面試** | [mock-interview.md](mock-interview.md) 25 題，分三組難度，計時、出聲，照評分表打分 |
 | **複習狀況** | [my-mistakes.md](my-mistakes.md)：卡住、看錯題目、寫完有 bug 等狀況各一頁（目前是示範，之後換成你自己的紀錄） |
 | **面試前 10 分鐘** | 看 [cheatsheet.md](cheatsheet.md) |
 
@@ -69,8 +69,8 @@ python3 scripts/check.py ch02_02
 | 版本 | 和講義的差別 |
 |---|---|
 | 3.13、3.12 | 完全相同 |
-| 3.11 | 2 個錯誤訊息用字不同：`RecursionError` 多了 `in comparison`；`max()` 遇到空序列是 `max() arg is an empty sequence` |
-| 3.10 | 同 3.11，另外還有幾個 `RecursionError` 和 `ZeroDivisionError: integer division or modulo by zero` 的用字不同，共 9 處 |
+| 3.11 | 少數錯誤訊息用字不同，例如 `RecursionError` 有時多了 `in comparison`、`max()` 遇到空序列是 `max() arg is an empty sequence` |
+| 3.10 | 同 3.11，另外還有幾個 `RecursionError` 和 `ZeroDivisionError: integer division or modulo by zero` 的用字不同 |
 
 面試時錯誤訊息的逐字內容不重要，**錯誤類型和原因**才是重點。
 
@@ -105,7 +105,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 其他檔案 | 內容 |
 |---|---|
 | [cheatsheet.md](cheatsheet.md) | 一頁小抄：答題六步驟、印圖形的推導方法、常用手法與適用題型、複雜度速查、每個狀況一句提醒 |
-| [mock-interview.md](mock-interview.md) | 模擬題單 22 題，三組難度，每題有建議時間、評分重點、追問與答案、對應的章節 |
+| [mock-interview.md](mock-interview.md) | 模擬題單 25 題，三組難度，每題有建議時間、評分重點、追問與答案、對應的章節 |
 | [my-mistakes.md](my-mistakes.md) | 面試狀況的一頁式複習：當時的情況、正確的做法、為什麼會那樣、下次開口前要先做的一件事 |
 
 ## 學習順序
@@ -129,7 +129,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 |---|---|
 | 第 1 天 | 第 0、1 章 + 第 2 章全部（【必考】）：每一題先自己畫表推公式，再對照；practice 至少寫 2.1、2.2、2.3、2.4（變化題也要寫） |
 | 第 2 天 | 第 3 章全部（【必考】）：每題照六步驟出聲講一次；practice 寫 3.1、3.2、3.6。再看第 4、5 章每題的第 3、4、6 部分 |
-| 第 3 天 | 第 6、7、8 章每題的第 3、4、6 部分；第 9 章 9.1、9.2、9.4、9.5（linked list，先畫箭頭圖再寫）；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
+| 第 3 天 | 第 6、7、8 章每題的第 3、4、6 部分；第 9 章 9.1、9.2、9.4、9.5（linked list，先畫箭頭圖再寫）；第 10 章 10.1、10.2；第 11 章 11.1、11.2；[mock-interview.md](mock-interview.md) A、B 組各抽兩題計時做；[my-mistakes.md](my-mistakes.md)；最後看 cheatsheet |
 
 ### 一週
 
@@ -139,9 +139,9 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 第 2 天 | 第 2 章 2.1–2.3 和它們的變化題：每題 practice 兩種寫法都寫 |
 | 第 3 天 | 第 2 章 2.4–2.7、第 3 章 3.1–3.3 |
 | 第 4 天 | 第 3 章 3.4–3.7、第 4 章 |
-| 第 5 天 | 第 5、6 章：特別注意「用內建 / 不用內建」兩個版本都要會 |
-| 第 6 天 | 第 7、8 章、第 9 章 9.1–9.4（每題先畫箭頭圖再寫）；[mock-interview.md](mock-interview.md) A 組全部 |
-| 第 7 天 | 第 9 章 9.5–9.8、第 10 章；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；[my-mistakes.md](my-mistakes.md)；cheatsheet |
+| 第 5 天 | 第 5、6 章：特別注意「用內建 / 不用內建」兩個版本都要會；[mock-interview.md](mock-interview.md) A 組全部 |
+| 第 6 天 | 第 7、8 章、第 9 章（linked list，每題先畫箭頭圖再寫） |
+| 第 7 天 | 第 10、11 章，第 12 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；[my-mistakes.md](my-mistakes.md)；cheatsheet |
 
 ## 每一題的結構
 
@@ -186,7 +186,7 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ├── README.md                 # 導覽、練習方法、學習順序、版本、驗證
 ├── 00-basics.md              # 第 0 章：迴圈與遞迴、變數表、複雜度
 ├── 01-answer-flow.md         # 第 1 章：答題六步驟與現場狀況
-├── 02-patterns.md            # 第 2–10 章：題目，每題 7 個部分
+├── 02-patterns.md            # 第 2–12 章：題目，每題 7 個部分
 ├── 03-recursion.md
 ├── 04-numbers.md
 ├── 05-strings.md
@@ -198,7 +198,7 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ├── 11-matrix.md
 ├── 12-bonus.md
 ├── cheatsheet.md             # 一頁小抄
-├── mock-interview.md         # 模擬題單 22 題
+├── mock-interview.md         # 模擬題單 25 題
 ├── my-mistakes.md            # 面試狀況一頁式複習
 ├── solutions/chNN_MM_*.py    # 參考解答，一題一個檔
 ├── practice/chNN_MM_*.py     # 空白練習檔

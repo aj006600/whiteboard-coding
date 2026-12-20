@@ -48,10 +48,14 @@
 | 第 n 個答案跟前幾個有關、「有幾種走法」 | **遞推**：想最後一步；遞迴 → 記憶化 → 迴圈 → 只留幾個變數 | [3.1 爬樓梯](03-recursion.md#31-爬樓梯必考)、[3.4 費氏](03-recursion.md#34-費氏數列必考) |
 | 每個東西出現幾次、最多 / 第一個不重複、字母重排 | **dict 計數** `count[x] = count.get(x, 0) + 1` | [5.3](05-strings.md#53-統計每個字元出現次數常考)、[5.4](05-strings.md#54-判斷兩個字串是否為相同字母重排常考)、[5.5](05-strings.md#55-找第一個不重複的字元常考)、[6.8](06-arrays.md#68-找出現最多次的元素常考) |
 | 有沒有出現過、去重複、找配對 | **set（或 dict 存 index）**，查詢 O(1) | [6.3](06-arrays.md#63-去除重複但保留順序常考)、[6.4](06-arrays.md#64-兩數之和常考)、[6.6](06-arrays.md#66-找出缺少的數字常考) |
-| 括號配對、最近一個還沒處理的 | **stack**：左括號 push，右括號 pop 比對，最後要空 | [10.2](10-stack-queue.md#102-括號配對常考) |
+| 括號配對、最近一個還沒處理的、隨時要拿最小值、運算式求值 | **stack**：push 放、pop 拿最上面；要記額外資訊就多一個 stack 一起 push、pop | [10.2](10-stack-queue.md#102-括號配對常考)、[10.3](10-stack-queue.md#103-最小值-stack常考)、[10.5](10-stack-queue.md#105-後綴運算式求值常考) |
+| 先來先處理、排隊、一層一層往外 | **queue**：`deque` 的 `append` + `popleft()` | [10.1](10-stack-queue.md#101-用-list-和-deque-實作-stack-和-queue常考)、[12.1](12-bonus.md#121-二元樹的走訪加分) |
 | 頭尾往中間、兩個已排序的序列、原地搬移 | **雙指標** | [5.1](05-strings.md#51-反轉字串常考)、[5.2](05-strings.md#52-判斷回文常考)、[6.5](06-arrays.md#65-合併兩個已排序的陣列常考)、[6.7](06-arrays.md#67-把零移到最後常考)、[6.9](06-arrays.md#69-反轉陣列常考) |
+| 連續的一段：長度 k 的子陣列、最長不重複的子字串 | **滑動視窗**：右邊加進來、左邊移出去；長度固定就加新減舊，長度會變就在不合規定時縮左邊 | [8.5](08-techniques.md#85-長度-k-的子陣列最大和常考)、[8.6](08-techniques.md#86-最長不重複子字串常考) |
 | linked list 刪節點、合併、反轉 | 站在**前一個**節點改 `.next`；頭可能被刪或換掉就接 **dummy**，回傳 `dummy.next`；改箭頭前先存下一個 | [9.2](09-linked-list.md#92-刪除指定值的節點常考)、[9.4](09-linked-list.md#94-反轉-linked-list常考)、[9.5](09-linked-list.md#95-合併兩條排序好的-linked-list常考) |
 | linked list 找中間、倒數第 n 個、有沒有環 | **快慢指標**：`fast` 一次兩步，或先走 n 步；條件 `while fast and fast.next` | [9.6](09-linked-list.md#96-找中間節點常考)、[9.7](09-linked-list.md#97-判斷-linked-list-有沒有環常考)、[9.8](09-linked-list.md#98-刪除倒數第-n-個節點加分) |
+| 二維陣列：轉置、旋轉、螺旋、矩陣乘法 | `matrix[r][c]`；順時針 90 度 = 轉置 + 每列反轉；螺旋用 `top`、`bottom`、`left`、`right` 四個邊界 | [11.1](11-matrix.md#111-轉置矩陣常考)、[11.2](11-matrix.md#112-順時針轉-90-度常考)、[11.3](11-matrix.md#113-螺旋走訪常考)、[11.4](11-matrix.md#114-矩陣乘法不用-numpy常考) |
+| 網格上相連的一塊（島嶼） | **DFS / BFS**：先檢查出界，用 `seen` 記走過的；要改 grid 先問 | [12.7](12-bonus.md#127-島嶼數量加分) |
 | 已排序、找某個值 | **二分搜尋**：`while lo <= hi`、`lo = mid + 1`、`hi = mid - 1` | [7.2](07-search-sort.md#72-二分搜尋常考) |
 | 數字的每一位 | `n % 10` 拿個位、`n // 10` 去個位；負數先 `abs` | [3.7](03-recursion.md#37-數字各位數加總必考)、[4.5](04-numbers.md#45-反轉整數常考) |
 | 整除、倍數 | `n % k == 0` | [4.1](04-numbers.md#41-fizzbuzz常考)、[4.2](04-numbers.md#42-判斷質數常考)、[4.7](04-numbers.md#47-判斷閏年常考) |
@@ -89,9 +93,11 @@
 | `range(1, n)` | 不含 n；要含 n 寫 `range(1, n + 1)` |
 | `a = b` 再 `b = a + b` | 第二行用到新的 a；同時更新要寫 `a, b = b, a + b` |
 | `nums[i - step]` 而 `i - step` 是負的 | 不報錯，從尾巴倒著拿 |
-| `-1 // 10`、`-507 % 10` | `-1`、`3`（往負無窮取整） |
+| `-1 // 10`、`-507 % 10` | `-1`、`3`（往負無窮取整）；要往 0 捨去用 `int(a / b)` |
 | `"abc" + 1` | `TypeError`，要 `str(1)` |
 | `def f(n, memo={})` | 預設值只建立一次，所有呼叫共用；用 `memo=None` |
 | `nums.sort()` | 回傳 `None`，原地排序；要新的 list 用 `sorted(nums)` |
 | `max([])` | `ValueError`；空輸入先處理 |
+| `[[0] * n] * m` | m 列是同一個 list，改一格整欄都跟著變；開新矩陣用 `[[0] * n for _ in range(m)]` |
+| `list.pop(0)` 當 queue | 每次後面全部往前搬，O(n)；用 `deque.popleft()` |
 | linked list 走訪寫 `while node.next:` | 少算最後一個；`head` 是 `None` 時 `AttributeError`。走訪寫 `while node:` |
