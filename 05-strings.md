@@ -271,29 +271,7 @@ TypeError: 'str' object does not support item assignment
 <details>
 <summary>答案</summary>
 
-拿掉 `list(s)` 和 `join`，直接在傳進來的 list 上交換。函式回傳 `None`，改動會反映在呼叫者的 list 上：
-
-```python
-def reverse_in_place(chars):
-    left, right = 0, len(chars) - 1
-    while left < right:
-        chars[left], chars[right] = chars[right], chars[left]
-        left += 1
-        right -= 1
-
-letters = ["h", "e", "l", "l", "o"]
-print(reverse_in_place(letters))
-print(letters)
-```
-
-<!-- output -->
-```text
-None
-['o', 'l', 'l', 'e', 'h']
-```
-<!-- /output -->
-
-這時額外空間是 O(1)。
+拿掉 `list(s)` 和 `join`，直接在傳進來的 list 上用同一組 `left`、`right` 交換，函式回傳 `None`，額外空間 O(1)。這就是 [6.9 反轉陣列](06-arrays.md#69-反轉陣列常考) 的原地版本，程式和執行結果在那裡。
 
 </details>
 
