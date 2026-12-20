@@ -14,6 +14,8 @@
 | 5.8 | [找出現最多次的元素](#58-找出現最多次的元素常考) | 【常考】 | dict 計數走一次，再找次數最多的；同票用 `>` 才會留下先出現的 |
 | 5.9 | [反轉陣列](#59-反轉陣列常考) | 【常考】 | 左右兩端交換往中間走，`left < right` 就停 |
 | 5.10 | [最大連續子陣列和](#510-最大連續子陣列和加分) | 【加分】 | Kadane：前面累積的和如果是負的，就從自己重新開始 |
+| 5.11 | [買賣股票的最佳時機](#511-買賣股票的最佳時機常考) | 【常考】 | 走一次，記住到今天為止的最低價，今天賣的利潤 = 今天價格 - 最低價；初始值用無限大不用 0 |
+| 5.12 | [三數之和](#512-三數之和加分) | 【加分】 | 排序後固定一個數，另外兩個用左右雙指標；一樣的數字跳過才不會重複 |
 
 ---
 
@@ -1955,5 +1957,462 @@ print(total, (s, e), nums[s:e + 1])
 6 (3, 6) [4, -1, 2, 1]
 ```
 <!-- /output -->
+
+</details>
+
+---
+
+## 5.11 買賣股票的最佳時機【常考】
+
+<!-- solution: ch05_11_best_time_to_buy_sell_stock -->
+
+> 練習：[`practice/ch05_11_best_time_to_buy_sell_stock.py`](practice/ch05_11_best_time_to_buy_sell_stock.py) · 自我檢查：`python3 scripts/check.py ch05_11`
+
+### 題目
+
+`prices[i]` 是第 i 天的股價。只能買一次、賣一次，而且要先買才能賣。回傳最多能賺多少；怎麼買賣都賺不到錢就回傳 0。（LeetCode 121）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `[7, 1, 5, 3, 6, 4]` | `5` | 用 1 買、用 6 賣 |
+| `[7, 6, 4, 3, 1]` | `0` | 一路跌，不買 |
+| `[]` | `0` | |
+
+### 解法
+
+**最直覺：每一天買、之後的每一天賣，全部試過**
+
+```python
+def max_profit_brute(prices):
+    best = 0
+    for i in range(len(prices)):
+        for j in range(i + 1, len(prices)):
+            best = max(best, prices[j] - prices[i])
+    return best
+```
+
+**解法：走一次，記住到今天為止的最低價**（面試的主解）
+
+```python
+def max_profit(prices):
+    lowest = float("inf")
+    best = 0
+    for p in prices:
+        lowest = min(lowest, p)
+        best = max(best, p - lowest)
+    return best
+```
+
+```python
+for prices in ([7, 1, 5, 3, 6, 4], [7, 6, 4, 3, 1], [], [5]):
+    print(prices, max_profit_brute(prices), max_profit(prices))
+```
+
+<!-- output -->
+```text
+[7, 1, 5, 3, 6, 4] 5 5
+[7, 6, 4, 3, 1] 0 0
+[] 0 0
+[5] 0 0
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要**先買後賣**：不是「最高價減最低價」，最高價出現在最低價前面時不能這樣賣（見錯誤 1）。
+- 賺不到錢時回傳 0，不是負數。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 只能買賣一次，還是可以很多次？ | 很多次是另一題（追問 1） | 一次 |
+| 賺不到錢回傳什麼？ | 0 還是最少的虧損 | 0 |
+| 同一天買賣算嗎？ | 算的話利潤是 0，不影響答案 | 算 |
+| 空的 list、只有一天？ | 沒辦法買賣 | 回傳 0 |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 如果今天賣，最好的買點一定是「今天以前最便宜的那天」。所以走一次，邊走邊記住目前看過的最低價 `lowest`，今天賣的利潤就是 `p - lowest`，再跟目前最好的 `best` 比。
+- 先更新 `lowest` 再算利潤也沒關係：今天就是最低價時，算出來的利潤是 0，不會比 `best` 大。
+- 這就是陣列題的老套路：把「兩層迴圈試每一對」換成「走一次，邊走邊記住某個東西」。
+
+**解法：走一次，記住到今天為止的最低價**（面試的主解）
+
+`float("inf")` 是無限大，任何價格都比它小，第一天一定會更新 `lowest`；空的 list 也不用特別處理，直接回傳 0。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 兩層迴圈 | O(n²) | O(1) |
+| 記住最低價 | O(n) | O(1) |
+
+**一句話怎麼講**：「每一天只看一次，記住目前的最低價和最大利潤兩個變數，時間 O(n)、空間 O(1)。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：最高價減最低價**
+
+```python
+def max_profit_max_minus_min(prices):
+    return max(prices) - min(prices)
+
+print(max_profit_max_minus_min([7, 1, 5, 3, 6, 4]), max_profit([7, 1, 5, 3, 6, 4]))
+print(max_profit_max_minus_min([7, 6, 4, 3, 1]), max_profit([7, 6, 4, 3, 1]))
+```
+
+<!-- output -->
+```text
+6 5
+6 0
+```
+<!-- /output -->
+
+最高價 7 在最低價 1 前面，不能先用 1 買、再回到第一天用 7 賣。一路跌的時候還會算出正的利潤。
+
+**錯誤 2：最低價從 0 開始**
+
+```python
+def max_profit_low_zero(prices):
+    lowest = 0
+    best = 0
+    for p in prices:
+        lowest = min(lowest, p)
+        best = max(best, p - lowest)
+    return best
+
+print(max_profit_low_zero([7, 1, 5, 3, 6, 4]), max_profit([7, 1, 5, 3, 6, 4]))
+```
+
+<!-- output -->
+```text
+7 5
+```
+<!-- /output -->
+
+股價都比 0 大，`lowest` 永遠是 0，算出來的是「最高價」。初始值要用 `float("inf")` 或第一天的價格，跟 5.1 找最小值是同一個坑。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：可以買賣很多次（同一時間只能持有一股）？**（LeetCode 122）
+
+只要明天比今天貴，就今天買、明天賣，把所有上漲的差價加起來：
+
+```python
+def max_profit_many(prices):
+    total = 0
+    for i in range(1, len(prices)):
+        if prices[i] > prices[i - 1]:
+            total += prices[i] - prices[i - 1]
+    return total
+
+print(max_profit_many([7, 1, 5, 3, 6, 4]), max_profit_many([1, 2, 3, 4, 5]))
+```
+
+<!-- output -->
+```text
+7 4
+```
+<!-- /output -->
+
+**追問 2：跟 5.10 最大連續子陣列和有什麼關係？**
+
+把每天的漲跌算出來（今天減昨天），「第 i 天買、第 j 天賣的利潤」剛好是這段漲跌的總和。所以這題就是漲跌陣列的最大連續子陣列和，再跟 0 取大的：
+
+```python
+def max_profit_kadane(prices):
+    best = 0
+    current = 0
+    for i in range(1, len(prices)):
+        diff = prices[i] - prices[i - 1]
+        current = max(diff, current + diff)
+        best = max(best, current)
+    return best
+
+print(max_profit_kadane([7, 1, 5, 3, 6, 4]), max_profit_kadane([7, 6, 4, 3, 1]))
+```
+
+<!-- output -->
+```text
+5 0
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 5.12 三數之和【加分】
+
+<!-- solution: ch05_12_three_sum -->
+
+> 練習：[`practice/ch05_12_three_sum.py`](practice/ch05_12_three_sum.py) · 自我檢查：`python3 scripts/check.py ch05_12`
+
+### 題目
+
+找出 `nums` 裡所有「三個數加起來是 0」的組合。每個組合由小到大排好，組合之間不能重複，整個答案也由小到大排好。（LeetCode 15）
+
+| 輸入 | 輸出 |
+|---|---|
+| `[-1, 0, 1, 2, -1, -4]` | `[[-1, -1, 2], [-1, 0, 1]]` |
+| `[0, 1, 1]` | `[]` |
+| `[0, 0, 0, 0]` | `[[0, 0, 0]]` |
+
+### 解法
+
+**最直覺：三層迴圈，用 set 去掉重複**
+
+```python
+def three_sum_brute(nums):
+    found = set()
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                if nums[i] + nums[j] + nums[k] == 0:
+                    found.add(tuple(sorted((nums[i], nums[j], nums[k]))))
+    return sorted(list(t) for t in found)
+```
+
+**解法：排序後固定一個，另外兩個用左右雙指標**（面試的主解）
+
+```python
+def three_sum(nums):
+    nums = sorted(nums)
+    result = []
+    n = len(nums)
+    for i in range(n - 2):
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue
+        left, right = i + 1, n - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if total < 0:
+                left += 1
+            elif total > 0:
+                right -= 1
+            else:
+                result.append([nums[i], nums[left], nums[right]])
+                left += 1
+                right -= 1
+                while left < right and nums[left] == nums[left - 1]:
+                    left += 1
+    return result
+```
+
+```python
+for nums in ([-1, 0, 1, 2, -1, -4], [0, 1, 1], [0, 0, 0, 0], [-2, 0, 0, 2, 2]):
+    print(nums, three_sum_brute(nums), three_sum(nums))
+```
+
+<!-- output -->
+```text
+[-1, 0, 1, 2, -1, -4] [[-1, -1, 2], [-1, 0, 1]] [[-1, -1, 2], [-1, 0, 1]]
+[0, 1, 1] [] []
+[0, 0, 0, 0] [[0, 0, 0]] [[0, 0, 0]]
+[-2, 0, 0, 2, 2] [[-2, 0, 2]] [[-2, 0, 2]]
+```
+<!-- /output -->
+
+<details>
+<summary>容易看錯的地方</summary>
+
+- 要的是**數值**的組合，不是 index；而且同樣的組合只能出現一次，`[-1, 0, 1, 2, -1, -4]` 裡有兩個 -1，但 `[-1, 0, 1]` 只算一次。
+
+</details>
+
+<details>
+<summary>該反問的邊界</summary>
+
+| 問什麼 | 為什麼要問 | 沒得問時的假設 |
+|---|---|---|
+| 回傳數值還是 index？ | index 的話不能排序（會打亂位置） | 數值 |
+| 答案的順序有要求嗎？ | 自己寫測試時要固定 | 每組由小到大、整體也由小到大 |
+| 可以改輸入的 list 嗎？ | 排序會改到原本的 list | 不改，用 `sorted` 排一份新的 |
+| 數字不到三個呢？ | 沒有組合 | 回傳 `[]` |
+
+</details>
+
+<details>
+<summary>規律與做法</summary>
+
+- 排好序之後，固定第一個數 `nums[i]`，剩下就是「在 `i` 右邊找兩個數，加起來等於 `-nums[i]`」，跟 [5.4 兩數之和](#54-兩數之和常考) 一樣；因為排好序了，可以用左右雙指標：總和太小就 `left` 右移，太大就 `right` 左移。
+- 去掉重複：
+  - 第一個數跟前一個一樣（`nums[i] == nums[i - 1]`）就跳過，它能找到的組合前一個都找過了。
+  - 找到一組之後，`left` 繼續往右跳過一樣的數字，才不會用同一個數字再湊出同一組。
+- 最直覺的三層迴圈是 O(n³)，靠 set 去重複；排序加雙指標是 O(n²)。
+
+</details>
+
+<details>
+<summary>複雜度</summary>
+
+| 寫法 | 時間 | 空間 |
+|---|---|---|
+| 三層迴圈 + set | O(n³) | O(答案的組數) |
+| 排序 + 雙指標 | O(n²)（排序的 O(n log n) 比較小） | O(n)（排好的那份 list） |
+
+**一句話怎麼講**：「外層固定一個數跑 n 次，裡面雙指標走一次 O(n)，總共 O(n²)；排序 O(n log n) 被蓋過去。」
+
+</details>
+
+<details>
+<summary>常見錯誤</summary>
+
+**錯誤 1：第一個數沒有跳過重複**
+
+```python
+def three_sum_dup_first(nums):
+    nums = sorted(nums)
+    result = []
+    n = len(nums)
+    for i in range(n - 2):
+        left, right = i + 1, n - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if total < 0:
+                left += 1
+            elif total > 0:
+                right -= 1
+            else:
+                result.append([nums[i], nums[left], nums[right]])
+                left += 1
+                right -= 1
+                while left < right and nums[left] == nums[left - 1]:
+                    left += 1
+    return result
+
+print(three_sum_dup_first([-1, 0, 1, 2, -1, -4]))
+```
+
+<!-- output -->
+```text
+[[-1, -1, 2], [-1, 0, 1], [-1, 0, 1]]
+```
+<!-- /output -->
+
+兩個 -1 都當過第一個數，第二個 -1 又找到一次 `[-1, 0, 1]`。
+
+**錯誤 2：找到一組後沒有跳過一樣的 `left`**
+
+```python
+def three_sum_dup_left(nums):
+    nums = sorted(nums)
+    result = []
+    n = len(nums)
+    for i in range(n - 2):
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue
+        left, right = i + 1, n - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if total < 0:
+                left += 1
+            elif total > 0:
+                right -= 1
+            else:
+                result.append([nums[i], nums[left], nums[right]])
+                left += 1
+                right -= 1
+    return result
+
+print(three_sum_dup_left([-2, 0, 0, 2, 2]))
+```
+
+<!-- output -->
+```text
+[[-2, 0, 2], [-2, 0, 2]]
+```
+<!-- /output -->
+
+`[-2, 0, 2]` 被兩個 0 各湊出一次。
+
+**錯誤 3：沒排序就用雙指標**
+
+```python
+def three_sum_unsorted(nums):
+    result = []
+    n = len(nums)
+    for i in range(n - 2):
+        left, right = i + 1, n - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if total < 0:
+                left += 1
+            elif total > 0:
+                right -= 1
+            else:
+                result.append([nums[i], nums[left], nums[right]])
+                left += 1
+                right -= 1
+    return result
+
+print(three_sum_unsorted([-1, 0, 1, 2, -1, -4]), three_sum([-1, 0, 1, 2, -1, -4]))
+```
+
+<!-- output -->
+```text
+[] [[-1, -1, 2], [-1, 0, 1]]
+```
+<!-- /output -->
+
+雙指標靠的是「左邊比較小、右邊比較大」：總和太小就讓 `left` 右移變大。沒排序時右移不一定變大，指標的方向沒有道理，這個例子兩組都漏掉了。
+
+</details>
+
+<details>
+<summary>追問與變化題</summary>
+
+**追問 1：找三個數的和最接近 target（LeetCode 16）？**
+
+一樣排序加雙指標，只是每算出一個總和就跟目前最接近的比：
+
+```python
+def three_sum_closest(nums, target):
+    nums = sorted(nums)
+    best = nums[0] + nums[1] + nums[2]
+    for i in range(len(nums) - 2):
+        left, right = i + 1, len(nums) - 1
+        while left < right:
+            total = nums[i] + nums[left] + nums[right]
+            if abs(total - target) < abs(best - target):
+                best = total
+            if total < target:
+                left += 1
+            elif total > target:
+                right -= 1
+            else:
+                return total
+    return best
+
+print(three_sum_closest([-1, 2, 1, -4], 1), three_sum_closest([0, 0, 0], 1))
+```
+
+<!-- output -->
+```text
+2 0
+```
+<!-- /output -->
+
+**追問 2：為什麼不像 5.4 一樣用 dict？**
+
+也可以：固定第一個數，剩下用 5.4 的 dict 找兩數之和，一樣是 O(n²)。但去重複比較麻煩，要另外用 set 收集排好的組合；排序加雙指標的寫法，重複的數字排在一起，跳過就好，也不用額外的 dict。
 
 </details>
