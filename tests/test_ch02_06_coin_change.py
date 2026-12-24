@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_07_coin_change")
+m = load("ch02_06_coin_change")
 FUNCS = ["coin_change_recursive", "coin_change_memo", "coin_change"]
 FAST = ["coin_change_memo", "coin_change"]
 

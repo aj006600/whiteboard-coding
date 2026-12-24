@@ -1,4 +1,4 @@
-"""2.7 零錢兌換【常考】
+"""2.6 零錢兌換【常考】
 
 coins 是硬幣的面額（每種都有無限多個），回傳湊出 amount 最少要幾個硬幣；
 湊不出來回傳 -1。（LeetCode 322）
@@ -12,7 +12,7 @@ coins 是硬幣的面額（每種都有無限多個），回傳湊出 amount 最
 假設面額都是正整數，amount >= 0。
 
 講義：02-recursion.md
-自我檢查：python3 scripts/check.py ch02_07
+自我檢查：python3 scripts/check.py ch02_06
 """
 
 

@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_03_factorial")
+m = load("ch02_02_factorial")
 FUNCS = ["factorial_recursive", "factorial_loop"]
 
 

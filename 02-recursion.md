@@ -3,13 +3,13 @@
 | # | 題目 | 優先級 |
 |---|---|---|
 | 2.1 | [爬樓梯與費氏數列](#21-爬樓梯與費氏數列必考) | 【必考】 |
-| 2.2 | [每階有成本，求最小成本](#22-爬樓梯變化每階有成本求最小成本加分) | 【加分】 |
-| 2.3 | [階乘](#23-階乘必考) | 【必考】 |
-| 2.4 | [次方](#24-次方必考) | 【必考】 |
-| 2.5 | [數字各位數加總](#25-數字各位數加總必考) | 【必考】 |
-| 2.6 | [打家劫舍](#26-打家劫舍常考) | 【常考】 |
-| 2.7 | [零錢兌換](#27-零錢兌換常考) | 【常考】 |
-| 2.8 | [走格子](#28-走格子常考) | 【常考】 |
+| 2.2 | [階乘](#22-階乘必考) | 【必考】 |
+| 2.3 | [次方](#23-次方必考) | 【必考】 |
+| 2.4 | [數字各位數加總](#24-數字各位數加總必考) | 【必考】 |
+| 2.5 | [打家劫舍](#25-打家劫舍常考) | 【常考】 |
+| 2.6 | [零錢兌換](#26-零錢兌換常考) | 【常考】 |
+| 2.7 | [走格子](#27-走格子常考) | 【常考】 |
+| 2.8 | [每階有成本，求最小成本](#28-爬樓梯變化每階有成本求最小成本加分) | 【加分】 |
 | 2.9 | [最長遞增子序列](#29-最長遞增子序列加分) | 【加分】 |
 
 ---
@@ -39,9 +39,10 @@
 | `n = 6` | `8` |
 | `n = 10` | `55` |
 
-變化題：一次可以走 1、2、3 階，在解法的最後。
+變化題：一次可以走 1、2、3 階。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **爬樓梯，解法一：遞迴**（最直覺，照公式寫；O(2^n) 時間、O(n) 空間）
 
@@ -142,6 +143,11 @@ for n in (0, 1, 6, 10):
 ```
 <!-- /output -->
 
+</details>
+
+<details>
+<summary>變化題</summary>
+
 **變化題：一次可以走 1、2 或 3 階，遞迴**（O(3^n) 時間、O(n) 空間）
 
 ```python
@@ -183,65 +189,15 @@ for n in range(1, 8):
 ```
 <!-- /output -->
 
----
-
-## 2.2 爬樓梯變化：每階有成本，求最小成本【加分】
-
-<!-- solution: ch02_02_min_cost_stairs -->
-
-> 練習：[`practice/ch02_02_min_cost_stairs.py`](practice/ch02_02_min_cost_stairs.py) · 自我檢查：`python3 scripts/check.py ch02_02`
-
-### 題目
-
-`cost[i]` 是踩上第 i 階要付的錢。可以從第 0 階或第 1 階開始，每次走 1 或 2 階，要走到**頂端**（最後一階再往上一步）。最少要付多少錢？（LeetCode 746）
-
-| 輸入 | 輸出 | 說明 |
-|---|---|---|
-| `cost = [10, 15, 20]` | `15` | 從第 1 階開始，付 15，跨 2 階到頂端 |
-| `cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]` | `6` | 避開所有 100 |
-
-### 解法
-
-**解法一：list**（O(n) 時間、O(n) 空間）
-
-```python
-def min_cost_list(cost):
-    n = len(cost)
-    best = [0] * (n + 1)
-    for i in range(2, n + 1):
-        best[i] = min(best[i - 1] + cost[i - 1], best[i - 2] + cost[i - 2])
-    return best[n]
-```
-
-**解法二：只留最後兩個數字**（O(n) 時間、O(1) 空間）
-
-```python
-def min_cost_two_vars(cost):
-    a, b = 0, 0
-    for i in range(2, len(cost) + 1):
-        a, b = b, min(b + cost[i - 1], a + cost[i - 2])
-    return b
-```
-
-```python
-print(min_cost_list([10, 15, 20]), min_cost_two_vars([10, 15, 20]))
-print(min_cost_list([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), min_cost_two_vars([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
-```
-
-<!-- output -->
-```text
-15 15
-6 6
-```
-<!-- /output -->
+</details>
 
 ---
 
-## 2.3 階乘【必考】
+## 2.2 階乘【必考】
 
-<!-- solution: ch02_03_factorial -->
+<!-- solution: ch02_02_factorial -->
 
-> 練習：[`practice/ch02_03_factorial.py`](practice/ch02_03_factorial.py) · 自我檢查：`python3 scripts/check.py ch02_03`
+> 練習：[`practice/ch02_02_factorial.py`](practice/ch02_02_factorial.py) · 自我檢查：`python3 scripts/check.py ch02_02`
 
 ### 題目
 
@@ -253,7 +209,8 @@ print(min_cost_list([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), min_cost_two_vars([1,
 | `n = 1` | `1` |
 | `n = 0` | `1` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **寫法一：遞迴**（O(n) 時間、O(n) 空間）
 
@@ -274,13 +231,15 @@ def factorial_loop(n):
     return result
 ```
 
+</details>
+
 ---
 
-## 2.4 次方【必考】
+## 2.3 次方【必考】
 
-<!-- solution: ch02_04_power -->
+<!-- solution: ch02_03_power -->
 
-> 練習：[`practice/ch02_04_power.py`](practice/ch02_04_power.py) · 自我檢查：`python3 scripts/check.py ch02_04`
+> 練習：[`practice/ch02_03_power.py`](practice/ch02_03_power.py) · 自我檢查：`python3 scripts/check.py ch02_03`
 
 ### 題目
 
@@ -292,7 +251,8 @@ def factorial_loop(n):
 | `base = 3, exp = 0` | `1` |
 | `base = -2, exp = 3` | `-8` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建**（面試官沒禁止時）
 
@@ -335,13 +295,15 @@ print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 2.5 數字各位數加總【必考】
+## 2.4 數字各位數加總【必考】
 
-<!-- solution: ch02_05_digit_sum -->
+<!-- solution: ch02_04_digit_sum -->
 
-> 練習：[`practice/ch02_05_digit_sum.py`](practice/ch02_05_digit_sum.py) · 自我檢查：`python3 scripts/check.py ch02_05`
+> 練習：[`practice/ch02_04_digit_sum.py`](practice/ch02_04_digit_sum.py) · 自我檢查：`python3 scripts/check.py ch02_04`
 
 ### 題目
 
@@ -353,7 +315,8 @@ print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
 | `n = 0` | `0` |
 | `n = -507` | `12` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：轉成字串**（O(位數) 時間、O(位數) 空間）
 
@@ -398,13 +361,15 @@ for n in (1234, 0, -507, 9):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 2.6 打家劫舍【常考】
+## 2.5 打家劫舍【常考】
 
-<!-- solution: ch02_06_house_robber -->
+<!-- solution: ch02_05_house_robber -->
 
-> 練習：[`practice/ch02_06_house_robber.py`](practice/ch02_06_house_robber.py) · 自我檢查：`python3 scripts/check.py ch02_06`
+> 練習：[`practice/ch02_05_house_robber.py`](practice/ch02_05_house_robber.py) · 自我檢查：`python3 scripts/check.py ch02_05`
 
 ### 題目
 
@@ -417,7 +382,8 @@ for n in (1234, 0, -507, 9):
 | `[2, 1, 1, 2]` | `4` | 偷頭尾：2 + 2，中間連跳兩間 |
 | `[]` | `0` | |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：遞迴**（最直覺，照遞推式寫；O(2^n) 時間、O(n) 空間）
 
@@ -488,13 +454,15 @@ for nums in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [2, 1, 1, 2], [5], []):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 2.7 零錢兌換【常考】
+## 2.6 零錢兌換【常考】
 
-<!-- solution: ch02_07_coin_change -->
+<!-- solution: ch02_06_coin_change -->
 
-> 練習：[`practice/ch02_07_coin_change.py`](practice/ch02_07_coin_change.py) · 自我檢查：`python3 scripts/check.py ch02_07`
+> 練習：[`practice/ch02_06_coin_change.py`](practice/ch02_06_coin_change.py) · 自我檢查：`python3 scripts/check.py ch02_06`
 
 ### 題目
 
@@ -507,7 +475,8 @@ for nums in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [2, 1, 1, 2], [5], []):
 | `coins = [2], amount = 3` | `-1` | 湊不出來 |
 | `coins = [1], amount = 0` | `0` | 不用任何硬幣 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：遞迴**（最直覺，會重複計算；指數 時間、O(amount) 空間）
 
@@ -573,13 +542,15 @@ print(coin_change([186, 419, 83, 408], 6249))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 2.8 走格子【常考】
+## 2.7 走格子【常考】
 
-<!-- solution: ch02_08_unique_paths -->
+<!-- solution: ch02_07_unique_paths -->
 
-> 練習：[`practice/ch02_08_unique_paths.py`](practice/ch02_08_unique_paths.py) · 自我檢查：`python3 scripts/check.py ch02_08`
+> 練習：[`practice/ch02_07_unique_paths.py`](practice/ch02_07_unique_paths.py) · 自我檢查：`python3 scripts/check.py ch02_07`
 
 ### 題目
 
@@ -592,7 +563,8 @@ m 列、n 欄的格子，從左上角走到右下角，每一步只能**往右**
 | `m = 3, n = 3` | `6` | |
 | `m = 1, n = 1` | `1` | 起點就是終點 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：遞迴**（最直覺，照遞推式寫；指數 時間、O(m + n) 空間）
 
@@ -653,6 +625,63 @@ for rows, cols in ((3, 7), (3, 2), (3, 3), (1, 1)):
 ```
 <!-- /output -->
 
+</details>
+
+---
+
+## 2.8 爬樓梯變化：每階有成本，求最小成本【加分】
+
+<!-- solution: ch02_08_min_cost_stairs -->
+
+> 練習：[`practice/ch02_08_min_cost_stairs.py`](practice/ch02_08_min_cost_stairs.py) · 自我檢查：`python3 scripts/check.py ch02_08`
+
+### 題目
+
+`cost[i]` 是踩上第 i 階要付的錢。可以從第 0 階或第 1 階開始，每次走 1 或 2 階，要走到**頂端**（最後一階再往上一步）。最少要付多少錢？（LeetCode 746）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `cost = [10, 15, 20]` | `15` | 從第 1 階開始，付 15，跨 2 階到頂端 |
+| `cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]` | `6` | 避開所有 100 |
+
+<details>
+<summary>解法</summary>
+
+**解法一：list**（O(n) 時間、O(n) 空間）
+
+```python
+def min_cost_list(cost):
+    n = len(cost)
+    best = [0] * (n + 1)
+    for i in range(2, n + 1):
+        best[i] = min(best[i - 1] + cost[i - 1], best[i - 2] + cost[i - 2])
+    return best[n]
+```
+
+**解法二：只留最後兩個數字**（O(n) 時間、O(1) 空間）
+
+```python
+def min_cost_two_vars(cost):
+    a, b = 0, 0
+    for i in range(2, len(cost) + 1):
+        a, b = b, min(b + cost[i - 1], a + cost[i - 2])
+    return b
+```
+
+```python
+print(min_cost_list([10, 15, 20]), min_cost_two_vars([10, 15, 20]))
+print(min_cost_list([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), min_cost_two_vars([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
+```
+
+<!-- output -->
+```text
+15 15
+6 6
+```
+<!-- /output -->
+
+</details>
+
 ---
 
 ## 2.9 最長遞增子序列【加分】
@@ -672,7 +701,8 @@ for rows, cols in ((3, 7), (3, 2), (3, 3), (1, 1)):
 | `[7, 7, 7, 7]` | `1` | 相等不算遞增 |
 | `[]` | `0` | |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：DP，O(n²)**（面試的主解；O(n) 空間）
 
@@ -717,3 +747,5 @@ for nums in ([10, 9, 2, 5, 3, 7, 101, 18], [0, 1, 0, 3, 2, 3], [7, 7, 7, 7], [])
 [] 0 0
 ```
 <!-- /output -->
+
+</details>
