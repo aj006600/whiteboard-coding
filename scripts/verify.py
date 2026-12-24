@@ -23,11 +23,11 @@ What is checked:
        A section right after a block is that block's output. A section inside <details> belongs
        to the blocks above the <details> that print something, in order.
     5. Regions between <!-- gen: ... --> and <!-- /gen --> are exactly what scripts/docgen.py
-       produces (call trees, printed output, tables).
+       produces (the printed pictures in the problem statements).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
-    7. Problem sections (a ## section with "### 題目") carry 【必考】, 【常考】 or 【加分】, have
-       "### 題目" then "### 解法", then the folds 容易看錯的地方 (optional), 該反問的邊界, 規律與做法,
-       複雜度, 常見錯誤, 追問與變化題 in that order. 解法 holds only labels, code and outputs.
+    7. Problem sections (a ## section with "### 題目") carry 【必考】, 【常考】 or 【加分】 and have
+       only "### 題目" then "### 解法". 解法 holds only labels (with the complexity in brackets),
+       code and outputs: no prose and no <details> folds.
 
 Markers on the line before a ```python block:
     <!-- verify: error IndexError -->  the block must stop with this exception; its output ends
@@ -65,12 +65,9 @@ OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
 PARTS = ["題目", "解法"]
-FOLDS = ["該反問的邊界", "規律與做法", "複雜度", "常見錯誤", "追問與變化題"]
-OPTIONAL_FOLD = "容易看錯的地方"
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
 PART_HEADING = re.compile(r"^###\s+(.+?)\s*$")
-SUMMARY_LINE = re.compile(r"^<summary>(.+)</summary>\s*$")
 LABEL_LINE = re.compile(r"^\*\*[^*]+\*\*(（[^）]*）)?$")
 
 # Runs one block: preload the solution module, then exec the block as main.py.
@@ -348,7 +345,7 @@ def parse(lines: list[str], rel: str, sols: Solutions, failures: list[str]) -> l
 
 
 def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
-    """Problem sections: priority tag, 題目 and 解法 shown, the folds in order, 解法 only code."""
+    """Problem sections: priority tag, only 題目 and 解法, 解法 only labels, code and output."""
     ticks = ""
     fence_line = [False] * len(lines)
     for i, line in enumerate(lines):
@@ -380,14 +377,8 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
         if [h for _, h in heads] != PARTS:
             failures.append(f"{where}: headings should be {PARTS}, found {[h for _, h in heads]}")
             continue
-        folds = [SUMMARY_LINE.match(lines[i].strip()).group(1) for i in range(s, e)
-                 if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
-        if folds[:1] == [OPTIONAL_FOLD]:
-            folds = folds[1:]
-        if folds and folds != FOLDS:
-            failures.append(f"{where}: folds should be {FOLDS} (after an optional {OPTIONAL_FOLD}), found {folds}")
         code_start = heads[1][0] + 1
-        code_end = next((i for i in range(code_start, e) if not fence_line[i] and lines[i].strip() in ("<details>", "---")), e)
+        code_end = next((i for i in range(code_start, e) if not fence_line[i] and lines[i].strip() == "---"), e)
         for i in range(code_start, code_end):
             text = lines[i].strip()
             if fence_line[i]:
@@ -399,7 +390,7 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
                 continue
             if not text or LABEL_LINE.match(text) or text in (OUTPUT_BEGIN, OUTPUT_END) or MARKER.match(text):
                 continue
-            failures.append(f"{rel}:{i + 1}: 解法 should only hold labels, code and output; move this to 規律與做法: {text[:40]}")
+            failures.append(f"{rel}:{i + 1}: 解法 should only hold labels, code and output (no prose, no folds): {text[:40]}")
 
 
 # --------------------------------------------------------------------------- links
