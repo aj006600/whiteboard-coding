@@ -61,7 +61,8 @@ print(head.val, head.next.val, head.next.next.val, head.next.next.next)
 ```
 <!-- /output -->
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：第一個節點特別處理**（O(n) 時間、O(n) 空間）
 
@@ -139,6 +140,8 @@ None [] 0
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.2 刪除指定值的節點【常考】
@@ -158,7 +161,8 @@ None [] 0
 | `7 → 7`，`val = 7` | `None` |
 | `None`，`val = 1` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：先跳過開頭要刪的節點**（O(n) 時間、O(1) 空間）
 
@@ -205,6 +209,8 @@ None None
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.3 刪除排序 linked list 裡的重複值【常考】
@@ -224,7 +230,8 @@ None None
 | `2 → 2 → 2` | `2` |
 | `None` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：用 set 記住看過的值**（O(n) 時間、O(n) 空間）
 
@@ -274,6 +281,8 @@ None
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.4 反轉 linked list【常考】
@@ -294,7 +303,8 @@ None
 
 節點的定義和 `build_list` 見 [8.1](#81-建立和走訪-linked-list常考)。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：倒進 list 再重建**（O(n) 時間、O(n) 空間）
 
@@ -352,6 +362,8 @@ None 7
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.5 合併兩條排序好的 linked list【常考】
@@ -372,7 +384,8 @@ None 7
 
 陣列的版本是 [5.5 合併兩個已排序的陣列](05-arrays.md#55-合併兩個已排序的陣列常考)，想法一樣。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：倒進 list 排序再重建**（O((m + n) log(m + n)) 時間、O(m + n) 空間）
 
@@ -430,6 +443,8 @@ print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.6 找中間節點【常考】
@@ -449,7 +464,8 @@ print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 | `7` | 節點 7 |
 | `None` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：先數長度**（O(n) 時間、O(1) 空間）
 
@@ -495,6 +511,8 @@ print(middle_node(build_list([7])).val, middle_node(None))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.7 判斷 linked list 有沒有環【常考】
@@ -532,7 +550,8 @@ print()
 ```
 <!-- /output -->
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：set 記住走過的節點**（O(n) 時間、O(n) 空間）
 
@@ -580,6 +599,8 @@ False False
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 8.8 刪除倒數第 n 個節點【加分】
@@ -598,7 +619,8 @@ False False
 | `1 → 2 → 3 → 4 → 5`，`n = 5` | `2 → 3 → 4 → 5`（刪的是頭） |
 | `1`，`n = 1` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：先數長度**（O(L) 時間、O(1) 空間，L 是節點數）
 
@@ -647,3 +669,5 @@ None
 1 → 2 → 3 → 5
 ```
 <!-- /output -->
+
+</details>
