@@ -96,7 +96,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n)；區間題先照起點排序再走一次 | ⬜ |
 | 8 | [Linked list](08-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
 | 9 | [Stack 和 Queue](09-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
-| 10 | [常用的資料結構手法](10-techniques.md) | 【常考】 | dict 計數、set 判斷出現過、雙指標、滑動視窗；看到什麼題目該想到哪一個 | ⬜ |
+| 10 | [滑動視窗](10-sliding-window.md) | 【常考】 | 連續的一段用 `left`、`right` 夾住，右邊加進來、左邊移出去；長度固定就加新減舊，長度會變就在不合規定時縮左邊 | ⬜ |
 | 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；拓撲排序、Trie、`n & (n - 1)` 數 1；點到為止 | ⬜ |
 
 | 其他檔案 | 內容 |
@@ -117,7 +117,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 第 7 章 搜尋與排序 | [05-binary-search](https://github.com/aj006600/blind75/tree/main/05-binary-search)、[15-intervals](https://github.com/aj006600/blind75/tree/main/15-intervals) |
 | 第 8 章 Linked list | [06-linked-list](https://github.com/aj006600/blind75/tree/main/06-linked-list) |
 | 第 9 章 Stack 和 Queue | [04-stack](https://github.com/aj006600/blind75/tree/main/04-stack) |
-| 第 10 章 常用手法 | [01-arrays-hashing](https://github.com/aj006600/blind75/tree/main/01-arrays-hashing)、[02-two-pointers](https://github.com/aj006600/blind75/tree/main/02-two-pointers)、[03-sliding-window](https://github.com/aj006600/blind75/tree/main/03-sliding-window) |
+| 第 10 章 滑動視窗 | [03-sliding-window](https://github.com/aj006600/blind75/tree/main/03-sliding-window) |
 | 第 11 章 加分題 | [07-trees](https://github.com/aj006600/blind75/tree/main/07-trees)、[08-tries](https://github.com/aj006600/blind75/tree/main/08-tries)、[09-heap](https://github.com/aj006600/blind75/tree/main/09-heap)、[10-backtracking](https://github.com/aj006600/blind75/tree/main/10-backtracking)、[11-graphs](https://github.com/aj006600/blind75/tree/main/11-graphs)、[17-bit-manipulation](https://github.com/aj006600/blind75/tree/main/17-bit-manipulation) |
 
 ## 學習順序
@@ -152,7 +152,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 第 4 天 | 第 4、5 章：特別注意「用內建 / 不用內建」兩個版本都要會；[模擬面試](#模擬面試) A 組全部 |
 | 第 5 天 | 第 6、7 章 |
 | 第 6 天 | 第 8、9 章（linked list 每題先畫箭頭圖再寫） |
-| 第 7 天 | 第 10 章（手法總整理），第 11 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；cheatsheet |
+| 第 7 天 | 第 10 章（滑動視窗），第 11 章看過就好；mock B、C 組計時、錄音、照評分表打分；重做狀態是 🟨 的題目；cheatsheet |
 
 ## 模擬面試
 
@@ -198,7 +198,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | M23 | C 進階 | 次方（快速冪） | [2.4 次方](02-recursion.md#24-次方必考) | 20 分 |
 | M24 | C 進階 | 最大連續子陣列和 | [5.9 最大連續子陣列和](05-arrays.md#59-最大連續子陣列和加分) | 20 分 |
 | M25 | C 進階 | 合併兩條排序好的 linked list | [8.5 合併兩條排序好的 linked list](08-linked-list.md#85-合併兩條排序好的-linked-list常考) | 20 分 |
-| M26 | C 進階 | 最長不重複子字串 | [10.6 最長不重複子字串](10-techniques.md#106-最長不重複子字串常考) | 20 分 |
+| M26 | C 進階 | 最長不重複子字串 | [10.2 最長不重複子字串](10-sliding-window.md#102-最長不重複子字串常考) | 20 分 |
 | M27 | C 進階 | 矩陣乘法（不用 numpy） | [6.4 矩陣乘法（不用 numpy）](06-matrix.md#64-矩陣乘法不用-numpy常考) | 20 分 |
 
 ## 每一題的結構
@@ -254,7 +254,7 @@ uv run --python 3.13 --no-project scripts/verify.py --python python3.10  # 用�
 ├── 07-search-sort.md
 ├── 08-linked-list.md
 ├── 09-stack-queue.md
-├── 10-techniques.md
+├── 10-sliding-window.md
 ├── 11-bonus.md
 ├── cheatsheet.md             # 一頁小抄
 ├── solutions/chNN_MM_*.py    # 參考解答，一題一個檔

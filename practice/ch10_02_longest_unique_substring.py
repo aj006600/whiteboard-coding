@@ -1,4 +1,4 @@
-"""10.6 最長不重複子字串【常考】
+"""10.2 最長不重複子字串【常考】
 
 給一個字串 s，回傳「沒有重複字元的連續子字串」最長有多長。（LeetCode 3）
 
@@ -8,8 +8,8 @@
     "pwwkew"    →  3（"wke"；"pwke" 不連續，不算）
     ""          →  0
 
-講義：10-techniques.md
-自我檢查：python3 scripts/check.py ch10_06
+講義：10-sliding-window.md
+自我檢查：python3 scripts/check.py ch10_02
 """
 
 

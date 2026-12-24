@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch10_05_max_sum_subarray")
+m = load("ch10_01_max_sum_subarray")
 FUNCS = ["max_sum_brute", "max_sum_window"]
 
 

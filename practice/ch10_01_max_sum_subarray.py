@@ -1,4 +1,4 @@
-"""10.5 長度 k 的子陣列最大和【常考】
+"""10.1 長度 k 的子陣列最大和【常考】
 
 給一個整數 list nums 和整數 k，回傳「長度剛好是 k 的連續子陣列」裡最大的和。
 k 小於等於 0，或比 nums 的長度大時，回傳 None。
@@ -9,8 +9,8 @@ k 小於等於 0，或比 nums 的長度大時，回傳 None。
     [1, 2]，k = 3              →  None
     []，k = 1                  →  None
 
-講義：10-techniques.md
-自我檢查：python3 scripts/check.py ch10_05
+講義：10-sliding-window.md
+自我檢查：python3 scripts/check.py ch10_01
 """
 
 

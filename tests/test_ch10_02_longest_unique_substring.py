@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch10_06_longest_unique_substring")
+m = load("ch10_02_longest_unique_substring")
 FUNCS = ["longest_unique_brute", "longest_unique_set", "longest_unique_dict"]
 
 
