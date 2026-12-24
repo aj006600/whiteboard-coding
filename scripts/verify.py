@@ -25,9 +25,9 @@ What is checked:
     5. Regions between <!-- gen: ... --> and <!-- /gen --> are exactly what scripts/docgen.py
        produces (the printed pictures in the problem statements).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
-    7. Problem sections (a ## section with "### 題目") carry 【必考】, 【常考】 or 【加分】 and have
-       only "### 題目" then "### 解法". 解法 holds only labels (with the complexity in brackets),
-       code and outputs: no prose and no <details> folds.
+    7. Problem sections (a ## section with "### 題目") carry 【必考】, 【常考】 or 【加分】. The only
+       heading is "### 題目"; after it come the folds 解法 and, optionally, 變化題. The folds hold
+       only labels (with the complexity in brackets), code and outputs: no prose.
 
 Markers on the line before a ```python block:
     <!-- verify: error IndexError -->  the block must stop with this exception; its output ends
@@ -65,7 +65,6 @@ OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
 PARTS = ["題目"]
-OLD_PARTS = ["題目", "解法"]
 FOLDS = (["解法"], ["解法", "變化題"])
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
@@ -348,7 +347,7 @@ def parse(lines: list[str], rel: str, sols: Solutions, failures: list[str]) -> l
 
 
 def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
-    """Problem sections: priority tag, only 題目 and 解法, 解法 only labels, code and output."""
+    """Problem sections: priority tag, 題目 shown, then the 解法 and 變化題 folds with only labels, code and output."""
     ticks = ""
     fence_line = [False] * len(lines)
     for i, line in enumerate(lines):
@@ -378,9 +377,7 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
         if not PRIORITY.search(lines[s]):
             failures.append(f"{where}: problem heading needs 【必考】, 【常考】 or 【加分】")
         names = [h for _, h in heads]
-        if names == OLD_PARTS:  # transitional: chapters not converted yet
-            body_start = heads[1][0] + 1
-        elif names == PARTS:
+        if names == PARTS:
             folds = [SUMMARY_LINE.match(lines[i].strip()).group(1) for i in range(s, e)
                      if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
             if folds not in FOLDS:
