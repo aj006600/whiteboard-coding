@@ -24,7 +24,8 @@
 | `[1, 2]`，`k = 3` | `None` |
 | `[]`，`k = 1` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：每個視窗重新加一次**（O(n·k) 時間、O(1) 空間）
 
@@ -66,6 +67,8 @@ None None None
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 10.2 最長不重複子字串【常考】
@@ -85,7 +88,8 @@ None None None
 | `"pwwkew"` | `3`（`"wke"`；`"pwke"` 不連續，不算） |
 | `""` | `0` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：每個起點往右延伸**（O(n²) 時間、O(k) 空間，k 是不同字元的個數）
 
@@ -147,3 +151,5 @@ for s in ("abcabcbb", "bbbbb", "pwwkew", "", "abba"):
 'abba' 2 2 2
 ```
 <!-- /output -->
+
+</details>
