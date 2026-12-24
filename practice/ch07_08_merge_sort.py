@@ -1,4 +1,4 @@
-"""7.6 合併排序與快速排序【加分】
+"""7.8 合併排序與快速排序【加分】
 
 不用 sorted() 和 list.sort()，回傳由小到大排好的新 list，不改到 nums。
 平均時間要 O(n log n)。
@@ -9,7 +9,7 @@
     [] → []
 
 講義：07-search-sort.md
-自我檢查：python3 scripts/check.py ch07_06
+自我檢查：python3 scripts/check.py ch07_08
 """
 
 

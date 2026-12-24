@@ -7,9 +7,9 @@
 | 7.3 | [氣泡排序](#73-氣泡排序常考) | 【常考】 |
 | 7.4 | [選擇排序](#74-選擇排序常考) | 【常考】 |
 | 7.5 | [插入排序](#75-插入排序常考) | 【常考】 |
-| 7.6 | [合併排序與快速排序](#76-合併排序與快速排序加分) | 【加分】 |
-| 7.7 | [合併區間](#77-合併區間常考) | 【常考】 |
-| 7.8 | [會議室](#78-會議室常考) | 【常考】 |
+| 7.6 | [合併區間](#76-合併區間常考) | 【常考】 |
+| 7.7 | [會議室](#77-會議室常考) | 【常考】 |
+| 7.8 | [合併排序與快速排序](#78-合併排序與快速排序加分) | 【加分】 |
 
 ---
 
@@ -29,7 +29,8 @@
 | `nums = [4, 2, 7, 2], target = 5` | `-1` | 找不到 |
 | `nums = [], target = 1` | `-1` | 空 list |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建**（O(n) 時間、O(1) 空間）
 
@@ -64,6 +65,8 @@ print(linear_search_builtin([], 1), linear_search_loop([], 1))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 7.2 二分搜尋【常考】
@@ -82,7 +85,8 @@ print(linear_search_builtin([], 1), linear_search_loop([], 1))
 | `nums = [1, 3, 5, 7, 9, 11], target = 4` | `-1` |
 | `nums = [], target = 1` | `-1` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：`bisect_left`**（O(log n) 時間、O(1) 空間）
 
@@ -147,6 +151,8 @@ print(binary_search_loop([], 1), binary_search_loop([5], 5))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 7.3 氣泡排序【常考】
@@ -165,7 +171,8 @@ print(binary_search_loop([], 1), binary_search_loop([5], 5))
 | `[3, 3, 1]` | `[1, 3, 3]` |
 | `[]` | `[]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：基本版**（O(n²) 時間、O(1) 空間）
 
@@ -212,6 +219,8 @@ print(nums, result is nums)
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 7.4 選擇排序【常考】
@@ -230,7 +239,8 @@ print(nums, result is nums)
 | `[2, 1, 2]` | `[1, 2, 2]` |
 | `[]` | `[]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一（直覺）：每次挑出最小值放進新的 list**（O(n²) 時間、O(n) 空間）
 
@@ -277,6 +287,8 @@ print(selection_sort_in_place([2, 1, 2]), selection_sort_new_list([]))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 7.5 插入排序【常考】
@@ -295,7 +307,8 @@ print(selection_sort_in_place([2, 1, 2]), selection_sort_new_list([]))
 | `[3, 3, 1]` | `[1, 3, 3]` |
 | `[]` | `[]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一（直覺）：一路往左交換**（最壞 O(n²)、已排好 O(n) 時間、O(1) 空間）
 
@@ -340,13 +353,149 @@ print(nums, result is nums)
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 7.6 合併排序與快速排序【加分】
+## 7.6 合併區間【常考】
 
-<!-- solution: ch07_06_merge_sort -->
+<!-- solution: ch07_06_merge_intervals -->
 
-> 練習：[`practice/ch07_06_merge_sort.py`](practice/ch07_06_merge_sort.py) · 自我檢查：`python3 scripts/check.py ch07_06`
+> 練習：[`practice/ch07_06_merge_intervals.py`](practice/ch07_06_merge_intervals.py) · 自我檢查：`python3 scripts/check.py ch07_06`
+
+### 題目
+
+`intervals` 是一串 `[start, end]`，把有重疊的區間合併，回傳合併後、照起點排好的新 list。只碰到邊的（`[1, 4]` 和 `[4, 5]`）也算重疊。（LeetCode 56）
+
+| 輸入 | 輸出 |
+|---|---|
+| `[[1, 3], [2, 6], [8, 10], [15, 18]]` | `[[1, 6], [8, 10], [15, 18]]` |
+| `[[1, 4], [4, 5]]` | `[[1, 5]]` |
+| `[[1, 4], [2, 3]]` | `[[1, 4]]` |
+| `[]` | `[]` |
+
+<details>
+<summary>解法</summary>
+
+**解法：照起點排序，走一次**（O(n log n) 時間、O(n) 空間）
+
+```python
+def merge_intervals(intervals):
+    result = []
+    for start, end in sorted(intervals):
+        if result and start <= result[-1][1]:
+            result[-1][1] = max(result[-1][1], end)
+        else:
+            result.append([start, end])
+    return result
+```
+
+```python
+print(merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]))
+print(merge_intervals([[1, 4], [4, 5]]), merge_intervals([[1, 4], [2, 3]]), merge_intervals([]))
+print(merge_intervals([[8, 10], [1, 3], [2, 6]]))
+```
+
+<!-- output -->
+```text
+[[1, 6], [8, 10], [15, 18]]
+[[1, 5]] [[1, 4]] []
+[[1, 6], [8, 10]]
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 7.7 會議室【常考】
+
+<!-- solution: ch07_07_meeting_rooms -->
+
+> 練習：[`practice/ch07_07_meeting_rooms.py`](practice/ch07_07_meeting_rooms.py) · 自我檢查：`python3 scripts/check.py ch07_07`
+
+### 題目
+
+`meetings` 是一串 `[start, end]`，會議在 `end` 那一刻結束，所以 `[1, 5]` 和 `[5, 10]` 不衝突。
+
+1. `can_attend_all`：一個人能不能參加全部的會議？（LeetCode 252）
+2. `min_meeting_rooms`：最少要幾間會議室，才排得下全部的會議？（LeetCode 253）
+
+| 輸入 | 能全參加嗎 | 最少幾間 |
+|---|---|---|
+| `[[0, 30], [5, 10], [15, 20]]` | `False` | `2` |
+| `[[7, 10], [2, 4]]` | `True` | `1` |
+| `[]` | `True` | `0` |
+
+<details>
+<summary>解法</summary>
+
+**會議室 I：照開始時間排序，檢查相鄰兩場**（O(n log n) 時間、O(n) 空間）
+
+```python
+def can_attend_all(meetings):
+    meetings = sorted(meetings)
+    for i in range(1, len(meetings)):
+        if meetings[i][0] < meetings[i - 1][1]:
+            return False
+    return True
+```
+
+**會議室 II，解法一：開始、結束時間各自排序**（面試的主解；O(n log n) 時間、O(n) 空間）
+
+```python
+def min_meeting_rooms(meetings):
+    starts = sorted(m[0] for m in meetings)
+    ends = sorted(m[1] for m in meetings)
+    rooms = 0
+    j = 0
+    for s in starts:
+        if s >= ends[j]:
+            j += 1
+        else:
+            rooms += 1
+    return rooms
+```
+
+**會議室 II，解法二：heap 放每間會議室的結束時間**（O(n log n) 時間、O(n) 空間）
+
+```python
+import heapq
+
+def min_meeting_rooms_heap(meetings):
+    heap = []
+    for start, end in sorted(meetings):
+        if heap and heap[0] <= start:
+            heapq.heapreplace(heap, end)
+        else:
+            heapq.heappush(heap, end)
+    return len(heap)
+```
+
+```python
+for meetings in ([[0, 30], [5, 10], [15, 20]], [[7, 10], [2, 4]], [], [[1, 5], [5, 10]], [[1, 10], [2, 9], [3, 8]]):
+    print(meetings, can_attend_all(meetings), min_meeting_rooms(meetings), min_meeting_rooms_heap(meetings))
+```
+
+<!-- output -->
+```text
+[[0, 30], [5, 10], [15, 20]] False 2 2
+[[7, 10], [2, 4]] True 1 1
+[] True 0 0
+[[1, 5], [5, 10]] True 1 1
+[[1, 10], [2, 9], [3, 8]] False 3 3
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 7.8 合併排序與快速排序【加分】
+
+<!-- solution: ch07_08_merge_sort -->
+
+> 練習：[`practice/ch07_08_merge_sort.py`](practice/ch07_08_merge_sort.py) · 自我檢查：`python3 scripts/check.py ch07_08`
 
 ### 題目
 
@@ -360,7 +509,8 @@ print(nums, result is nums)
 
 入門面試很少要你在白板上寫這兩個，比較常見的是被追問「有沒有比 O(n²) 更快的排序？」。講得出做法和複雜度就及格，寫得出來是加分。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **合併兩個排好的 list**（O(m + n) 時間、O(m + n) 空間）
 
@@ -420,130 +570,4 @@ print(merge_sort([3, 3, 1]), quick_sort([]), merge_sort([7]))
 ```
 <!-- /output -->
 
----
-
-## 7.7 合併區間【常考】
-
-<!-- solution: ch07_07_merge_intervals -->
-
-> 練習：[`practice/ch07_07_merge_intervals.py`](practice/ch07_07_merge_intervals.py) · 自我檢查：`python3 scripts/check.py ch07_07`
-
-### 題目
-
-`intervals` 是一串 `[start, end]`，把有重疊的區間合併，回傳合併後、照起點排好的新 list。只碰到邊的（`[1, 4]` 和 `[4, 5]`）也算重疊。（LeetCode 56）
-
-| 輸入 | 輸出 |
-|---|---|
-| `[[1, 3], [2, 6], [8, 10], [15, 18]]` | `[[1, 6], [8, 10], [15, 18]]` |
-| `[[1, 4], [4, 5]]` | `[[1, 5]]` |
-| `[[1, 4], [2, 3]]` | `[[1, 4]]` |
-| `[]` | `[]` |
-
-### 解法
-
-**解法：照起點排序，走一次**（O(n log n) 時間、O(n) 空間）
-
-```python
-def merge_intervals(intervals):
-    result = []
-    for start, end in sorted(intervals):
-        if result and start <= result[-1][1]:
-            result[-1][1] = max(result[-1][1], end)
-        else:
-            result.append([start, end])
-    return result
-```
-
-```python
-print(merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]))
-print(merge_intervals([[1, 4], [4, 5]]), merge_intervals([[1, 4], [2, 3]]), merge_intervals([]))
-print(merge_intervals([[8, 10], [1, 3], [2, 6]]))
-```
-
-<!-- output -->
-```text
-[[1, 6], [8, 10], [15, 18]]
-[[1, 5]] [[1, 4]] []
-[[1, 6], [8, 10]]
-```
-<!-- /output -->
-
----
-
-## 7.8 會議室【常考】
-
-<!-- solution: ch07_08_meeting_rooms -->
-
-> 練習：[`practice/ch07_08_meeting_rooms.py`](practice/ch07_08_meeting_rooms.py) · 自我檢查：`python3 scripts/check.py ch07_08`
-
-### 題目
-
-`meetings` 是一串 `[start, end]`，會議在 `end` 那一刻結束，所以 `[1, 5]` 和 `[5, 10]` 不衝突。
-
-1. `can_attend_all`：一個人能不能參加全部的會議？（LeetCode 252）
-2. `min_meeting_rooms`：最少要幾間會議室，才排得下全部的會議？（LeetCode 253）
-
-| 輸入 | 能全參加嗎 | 最少幾間 |
-|---|---|---|
-| `[[0, 30], [5, 10], [15, 20]]` | `False` | `2` |
-| `[[7, 10], [2, 4]]` | `True` | `1` |
-| `[]` | `True` | `0` |
-
-### 解法
-
-**會議室 I：照開始時間排序，檢查相鄰兩場**（O(n log n) 時間、O(n) 空間）
-
-```python
-def can_attend_all(meetings):
-    meetings = sorted(meetings)
-    for i in range(1, len(meetings)):
-        if meetings[i][0] < meetings[i - 1][1]:
-            return False
-    return True
-```
-
-**會議室 II，解法一：開始、結束時間各自排序**（面試的主解；O(n log n) 時間、O(n) 空間）
-
-```python
-def min_meeting_rooms(meetings):
-    starts = sorted(m[0] for m in meetings)
-    ends = sorted(m[1] for m in meetings)
-    rooms = 0
-    j = 0
-    for s in starts:
-        if s >= ends[j]:
-            j += 1
-        else:
-            rooms += 1
-    return rooms
-```
-
-**會議室 II，解法二：heap 放每間會議室的結束時間**（O(n log n) 時間、O(n) 空間）
-
-```python
-import heapq
-
-def min_meeting_rooms_heap(meetings):
-    heap = []
-    for start, end in sorted(meetings):
-        if heap and heap[0] <= start:
-            heapq.heapreplace(heap, end)
-        else:
-            heapq.heappush(heap, end)
-    return len(heap)
-```
-
-```python
-for meetings in ([[0, 30], [5, 10], [15, 20]], [[7, 10], [2, 4]], [], [[1, 5], [5, 10]], [[1, 10], [2, 9], [3, 8]]):
-    print(meetings, can_attend_all(meetings), min_meeting_rooms(meetings), min_meeting_rooms_heap(meetings))
-```
-
-<!-- output -->
-```text
-[[0, 30], [5, 10], [15, 20]] False 2 2
-[[7, 10], [2, 4]] True 1 1
-[] True 0 0
-[[1, 5], [5, 10]] True 1 1
-[[1, 10], [2, 9], [3, 8]] False 3 3
-```
-<!-- /output -->
+</details>

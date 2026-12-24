@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch07_06_merge_sort")
+m = load("ch07_08_merge_sort")
 FUNCS = ["merge_sort", "quick_sort"]
 CASES = [
     [38, 27, 43, 3, 9, 82, 10],

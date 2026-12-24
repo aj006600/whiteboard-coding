@@ -183,7 +183,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | M16 | B 標準 | 反轉 linked list | [8.4 反轉 linked list](08-linked-list.md#84-反轉-linked-list常考) | 15 分 |
 | M17 | B 標準 | 用兩個 stack 做 queue | [9.4 用兩個 stack 做 queue](09-stack-queue.md#94-用兩個-stack-做-queue常考) | 15 分 |
 | M18 | B 標準 | 打家劫舍 | [2.5 打家劫舍](02-recursion.md#25-打家劫舍常考) | 15 分 |
-| M19 | B 標準 | 合併區間 | [7.7 合併區間](07-search-sort.md#77-合併區間常考) | 15 分 |
+| M19 | B 標準 | 合併區間 | [7.6 合併區間](07-search-sort.md#76-合併區間常考) | 15 分 |
 | M20 | C 進階 | 空心直角三角形 | [1.3 空心直角三角形](01-patterns.md#13-空心直角三角形必考) | 20 分 |
 | M21 | C 進階 | 二分搜尋 | [7.2 二分搜尋](07-search-sort.md#72-二分搜尋常考) | 20 分 |
 | M22 | C 進階 | 合併兩個已排序的陣列 | [5.5 合併兩個已排序的陣列](05-arrays.md#55-合併兩個已排序的陣列常考) | 20 分 |

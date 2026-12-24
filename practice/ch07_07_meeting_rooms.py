@@ -1,4 +1,4 @@
-"""7.8 會議室【常考】
+"""7.7 會議室【常考】
 
 meetings 是一串 [start, end]，會議在 end 那一刻結束，所以 [1, 5] 和 [5, 10] 不衝突。
 
@@ -11,7 +11,7 @@ meetings 是一串 [start, end]，會議在 end 那一刻結束，所以 [1, 5] 
     [] → 可以；0 間
 
 講義：07-search-sort.md
-自我檢查：python3 scripts/check.py ch07_08
+自我檢查：python3 scripts/check.py ch07_07
 """
 
 

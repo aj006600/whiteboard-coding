@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch07_08_meeting_rooms")
+m = load("ch07_07_meeting_rooms")
 ROOMS = ["min_meeting_rooms", "min_meeting_rooms_heap"]
 
 

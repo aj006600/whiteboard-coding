@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch07_07_merge_intervals")
+m = load("ch07_06_merge_intervals")
 
 
 class TestMergeIntervals(unittest.TestCase):
