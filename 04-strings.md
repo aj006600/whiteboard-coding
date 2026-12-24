@@ -9,8 +9,8 @@
 | 4.5 | [找第一個不重複的字元](#45-找第一個不重複的字元常考) | 【常考】 |
 | 4.6 | [計算母音個數](#46-計算母音個數常考) | 【常考】 |
 | 4.7 | [反轉句子裡的單字順序](#47-反轉句子裡的單字順序常考) | 【常考】 |
-| 4.8 | [字串壓縮](#48-字串壓縮加分) | 【加分】 |
-| 4.9 | [字母重排分組](#49-字母重排分組常考) | 【常考】 |
+| 4.8 | [字母重排分組](#48-字母重排分組常考) | 【常考】 |
+| 4.9 | [字串壓縮](#49-字串壓縮加分) | 【加分】 |
 
 ---
 
@@ -38,7 +38,8 @@
 | `[1, 2]` | `[2, 1]` |
 | `[]` | `[]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **字串，用內建**（面試官沒禁止時；O(n) 時間、O(n) 空間）
 
@@ -108,6 +109,8 @@ None [5, 4, 3, 2, 1]
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 4.2 判斷回文【常考】
@@ -128,7 +131,8 @@ None [5, 4, 3, 2, 1]
 | `"Aba"` | `False` | 大小寫不同 |
 | `""` | `True` | 空字串反過來還是空字串 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：跟反轉後的自己比**（O(n) 時間、O(n) 空間）
 
@@ -165,6 +169,8 @@ for s in ["racecar", "abba", "abc", "Aba", ""]:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 4.3 統計每個字元出現次數【常考】
@@ -183,7 +189,8 @@ for s in ["racecar", "abba", "abc", "Aba", ""]:
 | `"aA a"` | `{'a': 2, 'A': 1, ' ': 1}` |
 | `""` | `{}` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：`Counter`**（O(n) 時間、O(k) 空間，k 是不同字元的個數）
 
@@ -228,6 +235,8 @@ for s in ["banana", "aA a", ""]:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 4.4 判斷兩個字串是否為相同字母重排【常考】
@@ -247,7 +256,8 @@ for s in ["banana", "aA a", ""]:
 | `"aab"`, `"abb"` | `False` | 字母種類一樣，但個數不同 |
 | `""`, `""` | `True` | |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：排序後比較**（O(n log n) 時間、O(n) 空間）
 
@@ -286,6 +296,8 @@ for a, b in [("listen", "silent"), ("rat", "car"), ("aab", "abb"), ("", "")]:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 4.5 找第一個不重複的字元【常考】
@@ -306,7 +318,8 @@ for a, b in [("listen", "silent"), ("rat", "car"), ("aab", "abb"), ("", "")]:
 | `"aabb"` | `None` |
 | `""` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：每個字元都去數**（O(n²) 時間、O(1) 空間）
 
@@ -346,6 +359,8 @@ for s in ["leetcode", "loveleetcode", "swiss", "aabb", ""]:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 4.6 計算母音個數【常考】
@@ -366,7 +381,8 @@ for s in ["leetcode", "loveleetcode", "swiss", "aabb", ""]:
 | `"rhythm"` | `0` |
 | `""` | `0` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：一個一個字元檢查**（O(n) 時間、O(1) 空間）
 
@@ -401,6 +417,8 @@ for s in ["hello", "Hello World", "AEIOU", "rhythm", ""]:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 4.7 反轉句子裡的單字順序【常考】
@@ -420,7 +438,8 @@ for s in ["hello", "Hello World", "AEIOU", "rhythm", ""]:
 | `"a good   example"` | `"example good a"` |
 | `""` | `""` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建**（O(n) 時間、O(n) 空間）
 
@@ -464,83 +483,15 @@ for s in ["the sky is blue", "  hello world  ", "a good   example", ""]:
 ```
 <!-- /output -->
 
----
-
-## 4.8 字串壓縮【加分】
-
-<!-- solution: ch04_08_compress_string -->
-
-> 練習：[`practice/ch04_08_compress_string.py`](practice/ch04_08_compress_string.py) · 自我檢查：`python3 scripts/check.py ch04_08`
-
-### 題目
-
-把連續重複的字元寫成「字元 + 連續的個數」。
-
-| 輸入 | 輸出 |
-|---|---|
-| `"aaabb"` | `"a3b2"` |
-| `"aabcccccaaa"` | `"a2b1c5a3"` |
-| `"abc"` | `"a1b1c1"` |
-| `""` | `""` |
-
-### 解法
-
-**解法一：跟目前這段的字元比**（最壞 O(n²) 時間、O(n) 空間）
-
-```python
-def compress_concat(s):
-    if s == "":
-        return ""
-    result = ""
-    current = s[0]
-    count = 1
-    for ch in s[1:]:
-        if ch == current:
-            count += 1
-        else:
-            result += current + str(count)
-            current = ch
-            count = 1
-    result += current + str(count)
-    return result
-```
-
-**解法二：找出每一段的頭和尾**（O(n) 時間、O(n) 空間）
-
-```python
-def compress_list(s):
-    parts = []
-    i = 0
-    while i < len(s):
-        j = i
-        while j < len(s) and s[j] == s[i]:
-            j += 1
-        parts.append(s[i] + str(j - i))
-        i = j
-    return "".join(parts)
-```
-
-```python
-for s in ["aaabb", "aabcccccaaa", "abc", ""]:
-    print(repr(s), repr(compress_concat(s)), repr(compress_list(s)))
-```
-
-<!-- output -->
-```text
-'aaabb' 'a3b2' 'a3b2'
-'aabcccccaaa' 'a2b1c5a3' 'a2b1c5a3'
-'abc' 'a1b1c1' 'a1b1c1'
-'' '' ''
-```
-<!-- /output -->
+</details>
 
 ---
 
-## 4.9 字母重排分組【常考】
+## 4.8 字母重排分組【常考】
 
-<!-- solution: ch04_09_group_anagrams -->
+<!-- solution: ch04_08_group_anagrams -->
 
-> 練習：[`practice/ch04_09_group_anagrams.py`](practice/ch04_09_group_anagrams.py) · 自我檢查：`python3 scripts/check.py ch04_09`
+> 練習：[`practice/ch04_08_group_anagrams.py`](practice/ch04_08_group_anagrams.py) · 自我檢查：`python3 scripts/check.py ch04_08`
 
 ### 題目
 
@@ -552,7 +503,8 @@ for s in ["aaabb", "aabcccccaaa", "abc", ""]:
 | `[""]` | `[[""]]` |
 | `[]` | `[]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：跟已經有的組一個一個比**（最壞 O(n² k log k) 時間、O(nk) 空間，n 個單字、每個最長 k 個字母）
 
@@ -616,3 +568,78 @@ print(group_anagrams_sorted([""]), group_anagrams_sorted([]))
 [['']] []
 ```
 <!-- /output -->
+
+</details>
+
+---
+
+## 4.9 字串壓縮【加分】
+
+<!-- solution: ch04_09_compress_string -->
+
+> 練習：[`practice/ch04_09_compress_string.py`](practice/ch04_09_compress_string.py) · 自我檢查：`python3 scripts/check.py ch04_09`
+
+### 題目
+
+把連續重複的字元寫成「字元 + 連續的個數」。
+
+| 輸入 | 輸出 |
+|---|---|
+| `"aaabb"` | `"a3b2"` |
+| `"aabcccccaaa"` | `"a2b1c5a3"` |
+| `"abc"` | `"a1b1c1"` |
+| `""` | `""` |
+
+<details>
+<summary>解法</summary>
+
+**解法一：跟目前這段的字元比**（最壞 O(n²) 時間、O(n) 空間）
+
+```python
+def compress_concat(s):
+    if s == "":
+        return ""
+    result = ""
+    current = s[0]
+    count = 1
+    for ch in s[1:]:
+        if ch == current:
+            count += 1
+        else:
+            result += current + str(count)
+            current = ch
+            count = 1
+    result += current + str(count)
+    return result
+```
+
+**解法二：找出每一段的頭和尾**（O(n) 時間、O(n) 空間）
+
+```python
+def compress_list(s):
+    parts = []
+    i = 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]:
+            j += 1
+        parts.append(s[i] + str(j - i))
+        i = j
+    return "".join(parts)
+```
+
+```python
+for s in ["aaabb", "aabcccccaaa", "abc", ""]:
+    print(repr(s), repr(compress_concat(s)), repr(compress_list(s)))
+```
+
+<!-- output -->
+```text
+'aaabb' 'a3b2' 'a3b2'
+'aabcccccaaa' 'a2b1c5a3' 'a2b1c5a3'
+'abc' 'a1b1c1' 'a1b1c1'
+'' '' ''
+```
+<!-- /output -->
+
+</details>

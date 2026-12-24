@@ -1,4 +1,4 @@
-"""4.8 字串壓縮【加分】
+"""4.9 字串壓縮【加分】
 
 把連續重複的字元寫成「字元 + 連續的個數」。
 
@@ -10,7 +10,7 @@
     s = "" → ""
 
 講義：04-strings.md
-自我檢查：python3 scripts/check.py ch04_08
+自我檢查：python3 scripts/check.py ch04_09
 """
 
 

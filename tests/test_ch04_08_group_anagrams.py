@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch04_09_group_anagrams")
+m = load("ch04_08_group_anagrams")
 FUNCS = ["group_anagrams_compare", "group_anagrams_sorted", "group_anagrams_count"]
 
 

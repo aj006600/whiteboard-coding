@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch04_08_compress_string")
+m = load("ch04_09_compress_string")
 FUNCS = ["compress_concat", "compress_list"]
 
 
