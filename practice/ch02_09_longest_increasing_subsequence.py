@@ -1,4 +1,4 @@
-"""2.11 最長遞增子序列【加分】
+"""2.9 最長遞增子序列【加分】
 
 回傳 nums 裡最長的嚴格遞增子序列有多長。
 子序列可以跳著選，但要維持原本的先後順序。（LeetCode 300）
@@ -10,7 +10,7 @@
     [] → 0
 
 講義：02-recursion.md
-自我檢查：python3 scripts/check.py ch02_11
+自我檢查：python3 scripts/check.py ch02_09
 """
 
 from bisect import bisect_left

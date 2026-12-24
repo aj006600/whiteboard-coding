@@ -1,4 +1,4 @@
-"""2.6 次方【必考】
+"""2.4 次方【必考】
 
 不用 ** 和 pow()，回傳 base 的 exp 次方。
 
@@ -10,7 +10,7 @@
 假設 exp 是 >= 0 的整數。
 
 講義：02-recursion.md
-自我檢查：python3 scripts/check.py ch02_06
+自我檢查：python3 scripts/check.py ch02_04
 """
 
 

@@ -1,24 +1,22 @@
 # 第 2 章 遞推與遞迴【必考】
 
-> **一句話重點**：這章的題目都是「第 n 個答案可以用前面幾個算出來」。先手算 f(1)、f(2)、f(3)，再想「最後一步」找遞推式（爬樓梯最後一步跨 1 或跨 2，所以 f(n) = f(n-1) + f(n-2)），定好終止條件，最後一路改寫法：遞迴 → 記憶化 → 迴圈 → 只留幾個變數，時間從 O(2^n) 降到 O(n)。2.8–2.11 是同一套步驟用在動態規劃（DP）：打家劫舍、零錢兌換、走格子都是「想最後一步、把算過的存起來」。
+> **一句話重點**：這章的題目都是「第 n 個答案可以用前面幾個算出來」。先手算 f(1)、f(2)、f(3)，再想「最後一步」找遞推式（爬樓梯最後一步跨 1 或跨 2，所以 f(n) = f(n-1) + f(n-2)），定好終止條件，最後一路改寫法：遞迴 → 記憶化 → 迴圈 → 只留幾個變數，時間從 O(2^n) 降到 O(n)。2.6–2.9 是同一套步驟用在動態規劃（DP）：打家劫舍、零錢兌換、走格子都是「想最後一步、把算過的存起來」。
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|
-| 2.1 | [爬樓梯](#21-爬樓梯必考) | 【必考】 | 最後一步跨 1 或跨 2，f(n) = f(n-1) + f(n-2)；兩個變數 O(n) 時間、O(1) 空間 |
-| 2.2 | [一次可以走 1、2、3 階](#22-爬樓梯變化一次可以走-123-階必考) | 【必考】 | 多加一項 f(n-3)；終止條件改成「剛好走到 0 算 1 種，走過頭算 0 種」 |
-| 2.3 | [每階有成本，求最小成本](#23-爬樓梯變化每階有成本求最小成本加分) | 【加分】 | 加總換成取 min：best(i) = min(從 i-1 上來, 從 i-2 上來) |
-| 2.4 | [費氏數列](#24-費氏數列必考) | 【必考】 | 爬樓梯的原型；爬樓梯的 f(n) 就是費氏的 F(n+1) |
-| 2.5 | [階乘](#25-階乘必考) | 【必考】 | n! = n × (n-1)!，0! = 1；遞迴只有一條鏈，不會重複計算 |
-| 2.6 | [次方](#26-次方必考) | 【必考】 | 迴圈乘 exp 次是 O(n)；次方減半（快速冪）是 O(log n) |
-| 2.7 | [數字各位數加總](#27-數字各位數加總必考) | 【必考】 | `% 10` 拿個位數、`// 10` 去掉個位數；負數先取絕對值 |
-| 2.8 | [打家劫舍](#28-打家劫舍常考) | 【常考】 | 最後一間偷或不偷：best(k) = max(best(k-1), best(k-2) + nums[k-1])；跟爬樓梯一樣改到兩個變數 |
-| 2.9 | [零錢兌換](#29-零錢兌換常考) | 【常考】 | 最後一枚試每種面額：dp[a] = min(dp[a - c] + 1)；起點用無限大，湊不出來回傳 -1；先拿最大的不一定對 |
-| 2.10 | [走格子](#210-走格子常考) | 【常考】 | 最後一步從上面或左邊來：每格 = 上面 + 左邊；第一列、第一欄都是 1，只留一列就夠 |
-| 2.11 | [最長遞增子序列](#211-最長遞增子序列加分) | 【加分】 | dp[i] = 以 nums[i] 結尾的最長長度，答案取 max(dp)；子序列不用連續；tails + 二分搜尋是 O(n log n) |
+| 2.1 | [爬樓梯與費氏數列](#21-爬樓梯與費氏數列必考) | 【必考】 | 最後一步跨 1 或跨 2，f(n) = f(n-1) + f(n-2)；費氏是同一個數列，爬樓梯的 f(n) 就是費氏的 F(n+1)；兩個變數 O(n) 時間、O(1) 空間 |
+| 2.2 | [每階有成本，求最小成本](#22-爬樓梯變化每階有成本求最小成本加分) | 【加分】 | 加總換成取 min：best(i) = min(從 i-1 上來, 從 i-2 上來) |
+| 2.3 | [階乘](#23-階乘必考) | 【必考】 | n! = n × (n-1)!，0! = 1；遞迴只有一條鏈，不會重複計算 |
+| 2.4 | [次方](#24-次方必考) | 【必考】 | 迴圈乘 exp 次是 O(n)；次方減半（快速冪）是 O(log n) |
+| 2.5 | [數字各位數加總](#25-數字各位數加總必考) | 【必考】 | `% 10` 拿個位數、`// 10` 去掉個位數；負數先取絕對值 |
+| 2.6 | [打家劫舍](#26-打家劫舍常考) | 【常考】 | 最後一間偷或不偷：best(k) = max(best(k-1), best(k-2) + nums[k-1])；跟爬樓梯一樣改到兩個變數 |
+| 2.7 | [零錢兌換](#27-零錢兌換常考) | 【常考】 | 最後一枚試每種面額：dp[a] = min(dp[a - c] + 1)；起點用無限大，湊不出來回傳 -1；先拿最大的不一定對 |
+| 2.8 | [走格子](#28-走格子常考) | 【常考】 | 最後一步從上面或左邊來：每格 = 上面 + 左邊；第一列、第一欄都是 1，只留一列就夠 |
+| 2.9 | [最長遞增子序列](#29-最長遞增子序列加分) | 【加分】 | dp[i] = 以 nums[i] 結尾的最長長度，答案取 max(dp)；子序列不用連續；tails + 二分搜尋是 O(n log n) |
 
 ---
 
-## 2.1 爬樓梯【必考】
+## 2.1 爬樓梯與費氏數列【必考】
 
 <!-- solution: ch02_01_climb_stairs -->
 
@@ -26,18 +24,28 @@
 
 ### 題目
 
-有 n 階樓梯，每次可以走 1 階或 2 階，走到頂端共有幾種不同的走法？
+1. **爬樓梯**：有 n 階樓梯，每次可以走 1 階或 2 階，走到頂端共有幾種不同的走法？
+2. **費氏數列**：回傳第 n 個費氏數：F(0) = 0、F(1) = 1，之後每一項是前兩項的和。
 
-| 輸入 | 輸出 | 說明 |
+| 爬樓梯 | 輸出 | 說明 |
 |---|---|---|
 | `n = 1` | `1` | 1 |
 | `n = 2` | `2` | 1+1、2 |
 | `n = 3` | `3` | 1+1+1、1+2、2+1 |
 | `n = 5` | `8` | |
 
+| 費氏數列 | 輸出 |
+|---|---|
+| `n = 0` | `0` |
+| `n = 1` | `1` |
+| `n = 6` | `8` |
+| `n = 10` | `55` |
+
+一次可以走 1、2、3 階的版本在下面「追問與變化題」的變化 1。
+
 ### 解法
 
-**解法一：遞迴**（最直覺，照公式寫）
+**爬樓梯，解法一：遞迴**（最直覺，照公式寫）
 
 ```python
 def climb_recursive(n):
@@ -46,7 +54,7 @@ def climb_recursive(n):
     return climb_recursive(n - 1) + climb_recursive(n - 2)
 ```
 
-**解法二：記憶化**（算過的存起來）
+**爬樓梯，解法二：記憶化**（算過的存起來）
 
 ```python
 def climb_memo(n, memo=None):
@@ -60,7 +68,7 @@ def climb_memo(n, memo=None):
     return memo[n]
 ```
 
-**解法三：迴圈存 list**（從小算到大）
+**爬樓梯，解法三：迴圈存 list**（從小算到大）
 
 ```python
 def climb_list(n):
@@ -74,7 +82,7 @@ def climb_list(n):
     return ways[n]
 ```
 
-**解法四：只用兩個變數**（面試的最終版）
+**爬樓梯，解法四：只用兩個變數**（面試的最終版）
 
 ```python
 def climb_two_vars(n):
@@ -103,11 +111,44 @@ for n in range(1, 8):
 ```
 <!-- /output -->
 
+**費氏數列，解法一：照定義寫遞迴**
+
+```python
+def fib_recursive(n):
+    if n <= 1:
+        return n
+    return fib_recursive(n - 1) + fib_recursive(n - 2)
+```
+
+**費氏數列，解法二：迴圈，只留最後兩個數字**
+
+```python
+def fib_loop(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+```
+
+```python
+for n in (0, 1, 6, 10):
+    print(n, fib_recursive(n), fib_loop(n))
+```
+
+<!-- output -->
+```text
+0 0 0
+1 1 1
+6 8 8
+10 55 55
+```
+<!-- /output -->
+
 <details>
 <summary>容易看錯的地方</summary>
 
 - **順序不同就算不同走法**：1+2 和 2+1 是兩種。當成「組合」來數，答案會完全不一樣。
-- 問的是**有幾種走法**，不是「最少走幾步」。
+- 爬樓梯問的是**有幾種走法**，不是「最少走幾步」。
 
 </details>
 
@@ -116,10 +157,12 @@ for n in range(1, 8):
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
-| n 最小是多少？會給 0 嗎？ | 決定終止條件怎麼寫 | n >= 1 |
-| n 最大到多少？ | n 很大時，純遞迴會慢到跑不完，記憶化遞迴會超過 Python 的遞迴深度上限 | n <= 45（LeetCode 的範圍） |
-| 一次只能走 1 或 2 階嗎？ | 變化題最常改這裡（見 [2.2](#22-爬樓梯變化一次可以走-123-階必考)） | 只有 1、2 |
+| n 最小是多少？會給 0 嗎？ | 決定終止條件怎麼寫 | 爬樓梯 n >= 1，費氏 n >= 0 |
+| n 最大到多少？ | n 很大時，純遞迴會慢到跑不完，記憶化遞迴會超過 Python 的遞迴深度上限 | 爬樓梯 n <= 45（LeetCode 的範圍）；n 可能很大就用迴圈 |
+| 一次只能走 1 或 2 階嗎？ | 變化題最常改這裡（見變化 1） | 只有 1、2 |
 | 回傳數量就好，還是要列出每一種走法？ | 列出走法是另一題，複雜度完全不同 | 只要數量 |
+| 費氏從 F(0) = 0 開始，還是 F(1) = 1、F(2) = 1 開始？ | 有些題目從 1 開始編號，整個數列會差一格 | F(0) = 0、F(1) = 1 |
+| 費氏要回傳第 n 個，還是印出前 n 個？ | 輸出格式不同（印出前 n 個見追問 5） | 回傳第 n 個 |
 
 </details>
 
@@ -131,6 +174,8 @@ for n in range(1, 8):
 - **白話**：要站上第 n 階，最後一步只可能從第 n-1 階跨 1 階上來，或從第 n-2 階跨 2 階上來。
 - **終止條件**：f(1) = 1、f(2) = 2。從第 3 階開始才用公式。
 
+**費氏數列是同一個遞推式**，題目直接給了 F(n) = F(n-1) + F(n-2)，只是起點不同：F(0) = 0、F(1) = 1。費氏是 0、1、1、2、3、5、8，爬樓梯是 1、2、3、5、8，所以**爬樓梯的 f(n) 就是費氏的 F(n+1)**。下面四種寫法兩題都能用，費氏的兩個解法就是解法一和解法四。
+
 有了遞推式，寫法有四種，一個比一個省：
 
 | 寫法 | 做法 | 缺點 |
@@ -140,7 +185,7 @@ for n in range(1, 8):
 | 解法三：迴圈存 list | 從 f(1) 算到 f(n)，每格只算一次 | 要 O(n) 空間存整個 list |
 | 解法四：兩個變數 | f(i) 只需要前兩項，所以只留兩個數字 | 沒有，面試的最終版 |
 
-**解法一：遞迴**（最直覺，照公式寫）
+**爬樓梯，解法一：遞迴**（最直覺，照公式寫）
 
 **為什麼會重複計算**：把 `climb_recursive(5)` 的呼叫樹畫出來（每個節點的 `→` 後面是回傳值）：
 
@@ -176,7 +221,7 @@ climb_recursive(5) → 8
 
 <!-- /gen -->
 
-**解法二：記憶化**（算過的存起來）
+**爬樓梯，解法二：記憶化**（算過的存起來）
 
 - `memo` 是一個 dict：key 是 n，value 是 f(n)。
 - `memo=None` 再在函式裡建新的 dict，不要寫成 `memo={}`：預設值只會建立一次，所有呼叫會共用同一個 dict。
@@ -199,18 +244,22 @@ climb_memo(5) → 8
 
 <!-- /gen -->
 
-**解法三：迴圈存 list**（從小算到大）
+**爬樓梯，解法三：迴圈存 list**（從小算到大）
 
 - list 開 `n + 1` 格，讓 `ways[i]` 剛好對應第 i 階，`ways[0]` 用不到。
 - `range(3, n + 1)` 才會跑到 n（含頭不含尾）。
 
-**解法四：只用兩個變數**（面試的最終版）
+**爬樓梯，解法四：只用兩個變數**（面試的最終版）
 
 - 進迴圈前：`a` 是 f(1)、`b` 是 f(2)。
 - 每一圈結束後：`a` 是 f(i-1)、`b` 是 f(i)。
 - `a, b = b, a + b` 會**先算完右邊**（舊的 `b` 和舊的 `a + b`），再同時指定給左邊，所以不會用到改到一半的值。
 
-四種寫法的答案一樣：
+**費氏數列，解法二：迴圈，只留最後兩個數字**
+
+- 開始時 `a` 是 F(0)、`b` 是 F(1)。
+- 每跑一圈往前推一格；跑 n 圈之後，`a` 是 F(n)。
+- 迴圈變數用不到，所以寫 `_`。
 
 </details>
 
@@ -223,6 +272,8 @@ climb_memo(5) → 8
 | 解法二：記憶化 | O(n)（每個 n 只算一次） | O(n)（dict + 遞迴深度） |
 | 解法三：迴圈存 list | O(n) | O(n) |
 | 解法四：兩個變數 | O(n) | O(1) |
+
+費氏的遞迴和迴圈，分別跟解法一、解法四一樣。
 
 **一句話怎麼講**：「純遞迴每次分兩支，而且會重複算，大約是 O(2 的 n 次方)；記憶化或迴圈讓每一階只算一次，是 O(n)；因為只需要前兩項，用兩個變數就把空間降到 O(1)。」
 
@@ -252,7 +303,7 @@ RecursionError: maximum recursion depth exceeded
 ```
 <!-- /output -->
 
-`climb_wrong_base(2)` 會去算 `climb_wrong_base(0)`，0 再往下變成 -1、-2……永遠碰不到 `n == 1`，直到超過遞迴深度上限。**終止條件要擋住所有會往下走到的值**，這題是 1 和 2。
+`climb_wrong_base(2)` 會去算 `climb_wrong_base(0)`，0 再往下變成 -1、-2……永遠碰不到 `n == 1`，直到超過遞迴深度上限。**終止條件要擋住所有會往下走到的值**，這題是 1 和 2。費氏只寫 `n == 0` 也一樣：F(1) 會去算 F(-1)，一路往負數走。
 
 **錯誤 2：迴圈少跑一圈（差一錯誤）**
 
@@ -302,6 +353,28 @@ print(climb_split_update(5), climb_two_vars(5))
 **錯誤 4：n 很大還用純遞迴**
 
 答案沒錯，但呼叫次數是指數成長（見「規律與做法」裡的表），n = 45 時要好幾十億次，面試現場等不到結果。寫完遞迴一定要主動講「這會重複計算」，再改成迴圈。
+
+**錯誤 5：費氏的迴圈版回傳 `b` 而不是 `a`**
+
+```python
+def fib_return_b(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return b
+
+print([fib_return_b(n) for n in range(7)])
+print([fib_loop(n) for n in range(7)])
+```
+
+<!-- output -->
+```text
+[1, 1, 2, 3, 5, 8, 13]
+[0, 1, 1, 2, 3, 5, 8]
+```
+<!-- /output -->
+
+整個數列往前錯了一格。寫完拿 n = 0、1 代進去檢查最快：F(0) 應該是 0。
 
 </details>
 
@@ -359,11 +432,101 @@ print(len(str(climb_two_vars(5000))), "位數")
 
 **追問 3：n = 0 要回傳什麼？**
 
-題目通常保證 n >= 1，所以先問。這份解答會回傳 0（`if n <= 2: return n`）。如果面試官說「站在原地不動也算一種」，就回傳 1，這也是 2.2 的遞迴把 f(0) 定成 1 的原因。重點是**主動講出你的假設**。
+題目通常保證 n >= 1，所以先問。這份解答會回傳 0（`if n <= 2: return n`）。如果面試官說「站在原地不動也算一種」，就回傳 1，這也是變化 1 的遞迴把 f(0) 定成 1 的原因。重點是**主動講出你的假設**。
+
+**追問 4：遞迴版可以不改成迴圈，但變快嗎？**
+
+加記憶化。Python 內建 `functools.cache`，掛在函式上就會自動把算過的結果存起來：
+
+```python
+from functools import cache
+
+@cache
+def fib_cached(n):
+    if n <= 1:
+        return n
+    return fib_cached(n - 1) + fib_cached(n - 2)
+
+print(fib_cached(50))
+```
+
+<!-- output -->
+```text
+12586269025
+```
+<!-- /output -->
+
+時間變 O(n)，但遞迴深度一樣是 n，n 太大還是會超過遞迴深度上限。面試時先問能不能用內建工具；不行就自己用 dict 存（見解法二）。
+
+**追問 5：印出前 n 個費氏數？**
+
+```python
+def fib_first(n):
+    result = []
+    a, b = 0, 1
+    for _ in range(n):
+        result.append(a)
+        a, b = b, a + b
+    return result
+
+print(fib_first(10))
+print(fib_first(0))
+```
+
+<!-- output -->
+```text
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+[]
+```
+<!-- /output -->
 
 **變化 1：一次可以走 1、2 或 3 階？**
 
-最後一步多一種可能，遞推式多一項：f(n) = f(n-1) + f(n-2) + f(n-3)。完整解法見 [2.2](#22-爬樓梯變化一次可以走-123-階必考)。
+最後一步多一種可能，遞推式多一項：f(n) = f(n-1) + f(n-2) + f(n-3)。終止條件不能照抄 `if n <= 2: return n`：f(3) 要用到 f(0)，這樣寫的 f(0) 是 0，少算了「直接跨 3 階」那一種，f(3) 會得到 3 而不是 4。比較不會錯的想法是：**剛好走到第 0 階算 1 種**（什麼都不走也是一種走法），**走過頭（n < 0）算 0 種**。這樣步數再怎麼變，都不用改終止條件：
+
+```python
+def climb3_recursive(n):
+    if n == 0:
+        return 1
+    if n < 0:
+        return 0
+    return climb3_recursive(n - 1) + climb3_recursive(n - 2) + climb3_recursive(n - 3)
+```
+
+迴圈版一樣讓 `ways[0] = 1`，每一階把「可以跨上來的那幾階」加總：
+
+```python
+def climb3_list(n):
+    ways = [0] * (n + 1)
+    ways[0] = 1
+    for i in range(1, n + 1):
+        for step in (1, 2, 3):
+            if i - step >= 0:
+                ways[i] += ways[i - step]
+    return ways[n]
+```
+
+```python
+for n in range(1, 8):
+    print(n, climb3_recursive(n), climb3_list(n))
+```
+
+<!-- output -->
+```text
+1 1 1
+2 2 2
+3 4 4
+4 7 7
+5 13 13
+6 24 24
+7 44 44
+```
+<!-- /output -->
+
+- `i - step >= 0` 一定要檢查：`i - step` 是負數時 Python 不會報錯，而是從 list 的尾巴倒著拿（`ways[-1]` 是最後一格），n = 1、2 的答案會變大，n 大一點又碰巧是對的。
+- 把 `(1, 2, 3)` 換成參數 `steps` 就是通用版，例如 `steps = [1, 3, 5]`；`steps = [1, 2]` 就是原題。時間是 O(n × 步數種類)。
+- 也可以像解法四一樣只留最後三個數字（`a, b, c = b, c, a + b + c`），空間 O(1)。
+- 遞迴每層分三支，大約是 O(3^n)，n 稍微大一點就要改用迴圈。
 
 **變化 2：有些階壞掉不能踩？**
 
@@ -418,243 +581,15 @@ print(list_ways(4))
 
 走法的數量本身是指數成長，所以這題光是輸出就要指數時間，沒辦法更快。
 
-**變化 4：為什麼這題跟費氏數列一樣？**
-
-遞推式一樣，只是起點不同。費氏是 0、1、1、2、3、5、8，爬樓梯是 1、2、3、5、8，所以爬樓梯的 f(n) 就是費氏的 F(n+1)。見 [2.4](#24-費氏數列必考)。
-
 </details>
 
 ---
 
-## 2.2 爬樓梯變化：一次可以走 1、2、3 階【必考】
+## 2.2 爬樓梯變化：每階有成本，求最小成本【加分】
 
-<!-- solution: ch02_02_climb_stairs_123 -->
+<!-- solution: ch02_02_min_cost_stairs -->
 
-> 練習：[`practice/ch02_02_climb_stairs_123.py`](practice/ch02_02_climb_stairs_123.py) · 自我檢查：`python3 scripts/check.py ch02_02`
-
-### 題目
-
-有 n 階樓梯，每次可以走 1、2 或 3 階，走到頂端有幾種走法？
-
-| 輸入 | 輸出 | 說明 |
-|---|---|---|
-| `n = 1` | `1` | 1 |
-| `n = 2` | `2` | 1+1、2 |
-| `n = 3` | `4` | 1+1+1、1+2、2+1、3 |
-| `n = 4` | `7` | |
-| `n = 5` | `13` | |
-
-### 解法
-
-**解法一：遞迴**
-
-```python
-def climb3_recursive(n):
-    if n == 0:
-        return 1
-    if n < 0:
-        return 0
-    return climb3_recursive(n - 1) + climb3_recursive(n - 2) + climb3_recursive(n - 3)
-```
-
-**解法二：迴圈，每一階加總「從哪幾階可以跨上來」**（改進版，也是通用版）
-
-```python
-def climb3_list(n):
-    ways = [0] * (n + 1)
-    ways[0] = 1
-    for i in range(1, n + 1):
-        for step in (1, 2, 3):
-            if i - step >= 0:
-                ways[i] += ways[i - step]
-    return ways[n]
-```
-
-**解法三：只留最後三個數字**
-
-```python
-def climb3_three_vars(n):
-    if n <= 2:
-        return n
-    a, b, c = 1, 1, 2
-    for i in range(3, n + 1):
-        a, b, c = b, c, a + b + c
-    return c
-```
-
-```python
-for n in range(1, 8):
-    print(n, climb3_recursive(n), climb3_list(n), climb3_three_vars(n))
-```
-
-<!-- output -->
-```text
-1 1 1 1
-2 2 2 2
-3 4 4 4
-4 7 7 7
-5 13 13 13
-6 24 24 24
-7 44 44 44
-```
-<!-- /output -->
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 照抄 2.1 的終止條件 `if n <= 2: return n` 會錯：f(3) 要用到 f(0)，而 f(0) 不是 0（見常見錯誤 1）。
-- 一樣是順序不同算不同走法。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| n 最小是多少？ | 決定終止條件 | n >= 1 |
-| 能走的步數會不會再變？例如 1、3、5？ | 如果會變，直接寫通用版（步數當參數） | 先寫 1、2、3，再提通用版 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-**遞推式**：f(n) = f(n-1) + f(n-2) + f(n-3)
-
-終止條件最容易寫錯。2.1 用「f(1) = 1、f(2) = 2」當起點，這題如果照抄，算 f(3) 時會用到 f(0)。比較不會錯的想法是：
-
-- **剛好走到第 0 階（也就是已經到頂了）算 1 種**：什麼都不走，這本身就是一種走法。
-- **走過頭（n < 0）算 0 種**：這條路不存在。
-
-這樣一來，遞迴不用特別處理 n = 1、2、3，所有情況都用同一條公式，**步數再怎麼變都不用改終止條件**。
-
-迴圈版也一樣：`ways[0] = 1`，然後每一階把「可以跨上來的那幾階」加總。
-
-**解法二：迴圈，每一階加總「從哪幾階可以跨上來」**（改進版，也是通用版）
-
-把 `(1, 2, 3)` 換成任何步數組合都能用，這就是追問 1 的答案。
-
-**解法三：只留最後三個數字**
-
-`a, b, c` 一開始是 f(0)、f(1)、f(2)，每一圈往前推一格。n = 1、2 時答案剛好等於 n，所以可以直接回傳。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-| 寫法 | 時間 | 空間 |
-|---|---|---|
-| 解法一：遞迴 | O(3^n)（每層分三支） | O(n) |
-| 解法二：迴圈存 list | O(n × k)，k 是步數有幾種（這題 k = 3，就是 O(n)） | O(n) |
-| 解法三：三個變數 | O(n) | O(1) |
-
-**一句話怎麼講**：「遞迴每層分三支，是 O(3 的 n 次方)；迴圈每一階看三個前面的值，是 O(n)；只留最後三個數字的話空間是 O(1)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：照抄 2.1 的終止條件**
-
-```python
-def climb3_wrong_base(n):
-    if n <= 2:
-        return n
-    return climb3_wrong_base(n - 1) + climb3_wrong_base(n - 2) + climb3_wrong_base(n - 3)
-
-print(climb3_wrong_base(3), climb3_recursive(3))
-```
-
-<!-- output -->
-```text
-3 4
-```
-<!-- /output -->
-
-f(3) = f(2) + f(1) + f(0)，這個寫法的 f(0) 回傳 0，少算了「直接跨 3 階」那一種。
-
-**錯誤 2：忘了檢查 `i - step >= 0`**
-
-```python
-def climb3_no_check(n):
-    ways = [0] * (n + 1)
-    ways[0] = 1
-    for i in range(1, n + 1):
-        for step in (1, 2, 3):
-            ways[i] += ways[i - step]
-    return ways[n]
-
-print([climb3_no_check(n) for n in range(1, 6)])
-print([climb3_list(n) for n in range(1, 6)])
-```
-
-<!-- output -->
-```text
-[3, 6, 4, 7, 13]
-[1, 2, 4, 7, 13]
-```
-<!-- /output -->
-
-`i - step` 變成負數時，Python 不會報錯，而是**從 list 的尾巴倒著取**（`ways[-1]` 是最後一格）。n 小的時候會讀到已經填好的格子，答案變大；n 大一點時尾巴剛好都還是 0，答案又「碰巧」是對的。沒有錯誤訊息、有時對有時錯，這種錯最難抓，所以測試一定要包含 n = 1、2 這種邊界。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：如果可以走的步數是參數，例如 `steps = [1, 3, 5]`？**
-
-把解法二的 `(1, 2, 3)` 換成參數就好：
-
-```python
-def climb_steps(n, steps):
-    ways = [0] * (n + 1)
-    ways[0] = 1
-    for i in range(1, n + 1):
-        for step in steps:
-            if i - step >= 0:
-                ways[i] += ways[i - step]
-    return ways[n]
-
-print(climb_steps(5, [1, 2]), climb_steps(5, [1, 2, 3]), climb_steps(5, [1, 3, 5]))
-```
-
-<!-- output -->
-```text
-8 13 5
-```
-<!-- /output -->
-
-`steps = [1, 2]` 就是 2.1 的答案。時間是 O(n × 步數種類)。
-
-**追問 2：n = 30 時遞迴版要多久？**
-
-每層分三支，呼叫次數大約是 3 的 n 次方的量級。實際數一下：
-
-<!-- gen: table((["n", "答案", "遞迴呼叫次數"], [[n, climb3_list(n), call_count(climb3_recursive, n)] for n in (5, 10, 15)])) -->
-
-| n | 答案 | 遞迴呼叫次數 |
-|---|---|---|
-| 5 | 13 | 46 |
-| 10 | 274 | 979 |
-| 15 | 5768 | 20617 |
-
-<!-- /gen -->
-
-n 每多 5，呼叫次數就變成 20 倍左右，n = 30 已經等不到結果，所以要改用迴圈。
-
-</details>
-
----
-
-## 2.3 爬樓梯變化：每階有成本，求最小成本【加分】
-
-<!-- solution: ch02_03_min_cost_stairs -->
-
-> 練習：[`practice/ch02_03_min_cost_stairs.py`](practice/ch02_03_min_cost_stairs.py) · 自我檢查：`python3 scripts/check.py ch02_03`
+> 練習：[`practice/ch02_02_min_cost_stairs.py`](practice/ch02_02_min_cost_stairs.py) · 自我檢查：`python3 scripts/check.py ch02_02`
 
 ### 題目
 
@@ -794,204 +729,11 @@ print(min_cost_route([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
 
 ---
 
-## 2.4 費氏數列【必考】
+## 2.3 階乘【必考】
 
-<!-- solution: ch02_04_fibonacci -->
+<!-- solution: ch02_03_factorial -->
 
-> 練習：[`practice/ch02_04_fibonacci.py`](practice/ch02_04_fibonacci.py) · 自我檢查：`python3 scripts/check.py ch02_04`
-
-### 題目
-
-回傳第 n 個費氏數：F(0) = 0、F(1) = 1，之後每一項是前兩項的和。
-
-| 輸入 | 輸出 |
-|---|---|
-| `n = 0` | `0` |
-| `n = 1` | `1` |
-| `n = 6` | `8` |
-| `n = 10` | `55` |
-
-### 解法
-
-**解法一：照定義寫遞迴**
-
-```python
-def fib_recursive(n):
-    if n <= 1:
-        return n
-    return fib_recursive(n - 1) + fib_recursive(n - 2)
-```
-
-**解法二：迴圈，只留最後兩個數字**
-
-```python
-def fib_loop(n):
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, a + b
-    return a
-```
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 從 F(0) = 0 開始，還是 F(1) = 1、F(2) = 1 開始？ | 有些題目從 1 開始編號，整個數列會差一格 | F(0) = 0、F(1) = 1 |
-| 回傳第 n 個，還是印出前 n 個？ | 輸出格式不同 | 回傳第 n 個 |
-| n 最大多少？ | 決定能不能用遞迴 | n 可能很大，用迴圈 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-題目已經給了遞推式 F(n) = F(n-1) + F(n-2)，終止條件是 F(0) = 0、F(1) = 1。
-
-- 照定義寫遞迴：最直覺，但跟爬樓梯一樣會重複計算。
-- 從小算到大：只需要前兩項，所以用兩個變數 `a`、`b`，每一圈往前推一格。
-
-這題和爬樓梯是同一個數列：爬樓梯是 1、2、3、5、8，費氏是 0、1、1、2、3、5、8，**爬樓梯的 f(n) = F(n+1)**。
-
-**解法二：迴圈，只留最後兩個數字**
-
-- 開始時 `a` 是 F(0)、`b` 是 F(1)。
-- 每跑一圈往前推一格；跑 n 圈之後，`a` 是 F(n)。
-- 迴圈變數用不到，所以寫 `_`。
-
-遞迴的呼叫次數：
-
-<!-- gen: table((["n", "F(n)", "fib_recursive 呼叫次數"], [[n, fib_loop(n), call_count(fib_recursive, n)] for n in (5, 10, 15, 20)])) -->
-
-| n | F(n) | fib_recursive 呼叫次數 |
-|---|---|---|
-| 5 | 5 | 15 |
-| 10 | 55 | 177 |
-| 15 | 610 | 1973 |
-| 20 | 6765 | 21891 |
-
-<!-- /gen -->
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-| 寫法 | 時間 | 空間 |
-|---|---|---|
-| 遞迴 | O(2^n) | O(n) |
-| 迴圈 | O(n) | O(1) |
-
-**一句話怎麼講**：「照定義遞迴會重複算，是指數時間；改成迴圈只留前兩項，時間 O(n)、空間 O(1)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：回傳 `b` 而不是 `a`**
-
-```python
-def fib_return_b(n):
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, a + b
-    return b
-
-print([fib_return_b(n) for n in range(7)])
-print([fib_loop(n) for n in range(7)])
-```
-
-<!-- output -->
-```text
-[1, 1, 2, 3, 5, 8, 13]
-[0, 1, 1, 2, 3, 5, 8]
-```
-<!-- /output -->
-
-整個數列往前錯了一格。寫完拿 n = 0、1 代進去檢查最快：F(0) 應該是 0。
-
-**錯誤 2：終止條件只寫 `n == 0`**
-
-<!-- verify: error RecursionError -->
-
-```python
-def fib_wrong_base(n):
-    if n == 0:
-        return 0
-    return fib_wrong_base(n - 1) + fib_wrong_base(n - 2)
-
-print(fib_wrong_base(2))
-```
-
-<!-- output -->
-```text
-RecursionError: maximum recursion depth exceeded
-```
-<!-- /output -->
-
-`fib_wrong_base(1)` 會去算 `fib_wrong_base(-1)`，從此一路往負數走，停不下來。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：遞迴版可以不改成迴圈，但變快嗎？**
-
-加記憶化。Python 內建 `functools.cache`，掛在函式上就會自動把算過的結果存起來：
-
-```python
-from functools import cache
-
-@cache
-def fib_cached(n):
-    if n <= 1:
-        return n
-    return fib_cached(n - 1) + fib_cached(n - 2)
-
-print(fib_cached(50))
-```
-
-<!-- output -->
-```text
-12586269025
-```
-<!-- /output -->
-
-時間變 O(n)，但遞迴深度一樣是 n，n 太大還是會超過遞迴深度上限。面試時先問能不能用內建工具；不行就自己用 dict 存（見 2.1 解法二）。
-
-**追問 2：印出前 n 個費氏數？**
-
-```python
-def fib_first(n):
-    result = []
-    a, b = 0, 1
-    for _ in range(n):
-        result.append(a)
-        a, b = b, a + b
-    return result
-
-print(fib_first(10))
-print(fib_first(0))
-```
-
-<!-- output -->
-```text
-[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
-[]
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 2.5 階乘【必考】
-
-<!-- solution: ch02_05_factorial -->
-
-> 練習：[`practice/ch02_05_factorial.py`](practice/ch02_05_factorial.py) · 自我檢查：`python3 scripts/check.py ch02_05`
+> 練習：[`practice/ch02_03_factorial.py`](practice/ch02_03_factorial.py) · 自我檢查：`python3 scripts/check.py ch02_03`
 
 ### 題目
 
@@ -1197,11 +939,11 @@ ValueError: factorial() not defined for negative values
 
 ---
 
-## 2.6 次方【必考】
+## 2.4 次方【必考】
 
-<!-- solution: ch02_06_power -->
+<!-- solution: ch02_04_power -->
 
-> 練習：[`practice/ch02_06_power.py`](practice/ch02_06_power.py) · 自我檢查：`python3 scripts/check.py ch02_06`
+> 練習：[`practice/ch02_04_power.py`](practice/ch02_04_power.py) · 自我檢查：`python3 scripts/check.py ch02_04`
 
 ### 題目
 
@@ -1422,11 +1164,11 @@ print(power_fast_loop(2, 10), power_fast_loop(3, 5), power_fast_loop(5, 0))
 
 ---
 
-## 2.7 數字各位數加總【必考】
+## 2.5 數字各位數加總【必考】
 
-<!-- solution: ch02_07_digit_sum -->
+<!-- solution: ch02_05_digit_sum -->
 
-> 練習：[`practice/ch02_07_digit_sum.py`](practice/ch02_07_digit_sum.py) · 自我檢查：`python3 scripts/check.py ch02_07`
+> 練習：[`practice/ch02_05_digit_sum.py`](practice/ch02_05_digit_sum.py) · 自我檢查：`python3 scripts/check.py ch02_05`
 
 ### 題目
 
@@ -1603,11 +1345,11 @@ print(digital_root(38), digital_root(9875), digital_root(0))
 
 ---
 
-## 2.8 打家劫舍【常考】
+## 2.6 打家劫舍【常考】
 
-<!-- solution: ch02_08_house_robber -->
+<!-- solution: ch02_06_house_robber -->
 
-> 練習：[`practice/ch02_08_house_robber.py`](practice/ch02_08_house_robber.py) · 自我檢查：`python3 scripts/check.py ch02_08`
+> 練習：[`practice/ch02_06_house_robber.py`](practice/ch02_06_house_robber.py) · 自我檢查：`python3 scripts/check.py ch02_06`
 
 ### 題目
 
@@ -1720,7 +1462,7 @@ for nums in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [2, 1, 1, 2], [5], []):
   - 偷：前一間就不能偷，所以是前 k-2 間的最好結果，再加上這一間的錢 nums[k-1]。
 - **終止條件**：best(0) = 0（沒有房子）、best(1) = nums[0]（只有一間就偷它）。
 
-跟 [2.1 爬樓梯](#21-爬樓梯必考) 是同一個套路：只用到前兩項，所以寫法可以從遞迴一路改到兩個變數。差別只在爬樓梯是把兩種來源**加起來**，這題是兩種選擇取**比較大**的。
+跟 [2.1 爬樓梯](#21-爬樓梯與費氏數列必考) 是同一個套路：只用到前兩項，所以寫法可以從遞迴一路改到兩個變數。差別只在爬樓梯是把兩種來源**加起來**，這題是兩種選擇取**比較大**的。
 
 **解法一：遞迴**（最直覺，照遞推式寫）
 
@@ -1884,11 +1626,11 @@ print(rob_houses([2, 7, 9, 3, 1]), rob_houses([2, 1, 1, 2]))
 
 ---
 
-## 2.9 零錢兌換【常考】
+## 2.7 零錢兌換【常考】
 
-<!-- solution: ch02_09_coin_change -->
+<!-- solution: ch02_07_coin_change -->
 
-> 練習：[`practice/ch02_09_coin_change.py`](practice/ch02_09_coin_change.py) · 自我檢查：`python3 scripts/check.py ch02_09`
+> 練習：[`practice/ch02_07_coin_change.py`](practice/ch02_07_coin_change.py) · 自我檢查：`python3 scripts/check.py ch02_07`
 
 ### 題目
 
@@ -2150,7 +1892,7 @@ print(coin_combinations([1, 2, 5], 5), coin_orderings([1, 2, 5], 5))
 ```
 <!-- /output -->
 
-外層跑面額時，每種組合只會照面額的順序數一次：5、2+2+1、2+1+1+1、1+1+1+1+1，共 4 種。外層跑金額時，1+2+2 和 2+1+2 會被當成不同，數的是排列。[2.1 爬樓梯](#21-爬樓梯必考) 就是後者：1+2 和 2+1 算兩種走法。
+外層跑面額時，每種組合只會照面額的順序數一次：5、2+2+1、2+1+1+1、1+1+1+1+1，共 4 種。外層跑金額時，1+2+2 和 2+1+2 會被當成不同，數的是排列。[2.1 爬樓梯](#21-爬樓梯與費氏數列必考) 就是後者：1+2 和 2+1 算兩種走法。
 
 **追問 2：amount 很大時記憶化版會怎樣？**
 
@@ -2174,11 +1916,11 @@ RecursionError: maximum recursion depth exceeded
 
 ---
 
-## 2.10 走格子【常考】
+## 2.8 走格子【常考】
 
-<!-- solution: ch02_10_unique_paths -->
+<!-- solution: ch02_08_unique_paths -->
 
-> 練習：[`practice/ch02_10_unique_paths.py`](practice/ch02_10_unique_paths.py) · 自我檢查：`python3 scripts/check.py ch02_10`
+> 練習：[`practice/ch02_08_unique_paths.py`](practice/ch02_08_unique_paths.py) · 自我檢查：`python3 scripts/check.py ch02_08`
 
 ### 題目
 
@@ -2278,7 +2020,7 @@ for rows, cols in ((3, 7), (3, 2), (3, 3), (1, 1)):
 
 - **白話**：走到右下角的最後一步，只可能從上面那格下來，或從左邊那格過來。所以走法數 = 走到上面那格的走法 + 走到左邊那格的走法。
 - **終止條件**：只有一列（m = 1）或只有一欄（n = 1）時，只能一路直走，1 種。
-- 跟 [2.1 爬樓梯](#21-爬樓梯必考) 一樣是「最後一步有兩種來源，加起來」，只是從一維變成二維。
+- 跟 [2.1 爬樓梯](#21-爬樓梯與費氏數列必考) 一樣是「最後一步有兩種來源，加起來」，只是從一維變成二維。
 
 **解法一：遞迴**（最直覺，照遞推式寫）
 
@@ -2459,11 +2201,11 @@ print(unique_paths_obstacles([[0, 1, 0], [0, 0, 0]]))
 
 ---
 
-## 2.11 最長遞增子序列【加分】
+## 2.9 最長遞增子序列【加分】
 
-<!-- solution: ch02_11_longest_increasing_subsequence -->
+<!-- solution: ch02_09_longest_increasing_subsequence -->
 
-> 練習：[`practice/ch02_11_longest_increasing_subsequence.py`](practice/ch02_11_longest_increasing_subsequence.py) · 自我檢查：`python3 scripts/check.py ch02_11`
+> 練習：[`practice/ch02_09_longest_increasing_subsequence.py`](practice/ch02_09_longest_increasing_subsequence.py) · 自我檢查：`python3 scripts/check.py ch02_09`
 
 ### 題目
 

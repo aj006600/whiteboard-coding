@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_03_min_cost_stairs")
+m = load("ch02_02_min_cost_stairs")
 FUNCS = ["min_cost_list", "min_cost_two_vars"]
 
 

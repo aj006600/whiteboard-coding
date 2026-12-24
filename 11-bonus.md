@@ -1675,7 +1675,7 @@ CacheInfo(hits=78, misses=81, maxsize=None, currsize=81)
 ```
 <!-- /output -->
 
-[2.1 爬樓梯](02-recursion.md#21-爬樓梯必考)的記憶化也可以直接加這一行。
+[2.1 爬樓梯](02-recursion.md#21-爬樓梯與費氏數列必考)的記憶化也可以直接加這一行。
 
 </details>
 

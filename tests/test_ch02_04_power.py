@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_06_power")
+m = load("ch02_04_power")
 FUNCS = ["power_builtin", "power_loop", "power_fast"]
 
 

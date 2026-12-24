@@ -3,7 +3,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_10_unique_paths")
+m = load("ch02_08_unique_paths")
 FUNCS = ["unique_paths_recursive", "unique_paths_memo", "unique_paths_table", "unique_paths_row"]
 FAST = ["unique_paths_memo", "unique_paths_table", "unique_paths_row"]
 

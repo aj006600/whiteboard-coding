@@ -3,7 +3,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_11_longest_increasing_subsequence")
+m = load("ch02_09_longest_increasing_subsequence")
 FUNCS = ["lis_dp", "lis_bisect"]
 
 

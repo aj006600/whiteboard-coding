@@ -81,7 +81,7 @@ Counter({'apple': 3, 'bee': 2, 'cat': 1})
 | [4.5 找第一個不重複的字元](04-strings.md#45-找第一個不重複的字元常考) | `first_unique_count`：先數完，第二次走訪找次數是 1 的 |
 | [5.8 找出現最多次的元素](05-arrays.md#58-找出現最多次的元素常考) | `most_frequent_dict`：數完再找最大的次數 |
 | [5.4 兩數之和](05-arrays.md#54-兩數之和常考) | `two_sum_dict`：dict 存「看過的數字 → index」，查 `target - x` 在不在 |
-| [2.1 爬樓梯](02-recursion.md#21-爬樓梯必考) | `climb_memo`：dict 當備忘錄，存「n → 答案」 |
+| [2.1 爬樓梯](02-recursion.md#21-爬樓梯與費氏數列必考) | `climb_memo`：dict 當備忘錄，存「n → 答案」 |
 
 ### 常見的坑
 
@@ -191,7 +191,7 @@ print(a & b, a | b, a - b)
 | [5.3 去除重複但保留順序](05-arrays.md#53-去除重複但保留順序常考) | `dedupe_set`：`seen` 記看過的，第一次看到才放進答案 |
 | [5.6 找出缺少的數字](05-arrays.md#56-找出缺少的數字常考) | `missing_set`：`set(nums)` 之後從 1 數到 n |
 | [5.2 找第二大的數](05-arrays.md#52-找第二大的數常考) | `second_largest_sort`：先 `set(nums)` 去掉重複，再排序 |
-| [2.1 爬樓梯](02-recursion.md#21-爬樓梯必考) 的變化 2 | 壞掉的階放進 `broken` set，`i in broken` 是 O(1) |
+| [2.1 爬樓梯](02-recursion.md#21-爬樓梯與費氏數列必考) 的變化 2 | 壞掉的階放進 `broken` set，`i in broken` 是 O(1) |
 | [5.4 兩數之和](05-arrays.md#54-兩數之和常考) | 只要知道「另一半有沒有出現過」用 set 就夠；題目要回傳 index，所以改用 dict 存位置 |
 
 ### 常見的坑

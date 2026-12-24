@@ -2,20 +2,20 @@ import unittest
 
 from tests.support import load
 
-m = load("ch02_05_factorial")
-FUNCS = ["factorial_recursive", "factorial_loop"]
+m = load("ch02_05_digit_sum")
+FUNCS = ["digit_sum_str", "digit_sum_loop", "digit_sum_recursive"]
 
 
-class TestFactorial(unittest.TestCase):
+class TestDigitSum(unittest.TestCase):
     def test_normal(self):
         for name in FUNCS:
-            for n, want in {3: 6, 4: 24, 5: 120, 10: 3628800}.items():
+            for n, want in {1234: 10, 99: 18, 1000: 1, 7: 7}.items():
                 with self.subTest(func=name, n=n):
                     self.assertEqual(getattr(m, name)(n), want)
 
     def test_edges(self):
         for name in FUNCS:
-            for n, want in {0: 1, 1: 1}.items():
+            for n, want in {0: 0, -507: 12, -9: 9}.items():
                 with self.subTest(func=name, n=n):
                     self.assertEqual(getattr(m, name)(n), want)
 

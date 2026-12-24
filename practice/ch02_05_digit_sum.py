@@ -1,4 +1,4 @@
-"""2.7 數字各位數加總【必考】
+"""2.5 數字各位數加總【必考】
 
 回傳整數 n 每一位數字的和，負數忽略負號。
 
@@ -8,7 +8,7 @@
     n = -507 → 12
 
 講義：02-recursion.md
-自我檢查：python3 scripts/check.py ch02_07
+自我檢查：python3 scripts/check.py ch02_05
 """
 
 
