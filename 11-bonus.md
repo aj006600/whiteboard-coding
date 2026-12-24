@@ -51,7 +51,8 @@ class TreeNode:
         self.right = right
 ```
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **前序、中序、後序：遞迴**（O(n) 時間、O(h) 空間，h 是樹高）
 
@@ -110,6 +111,8 @@ print(preorder(None), level_order(None))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.2 二元樹的最大深度和翻轉【加分】
@@ -137,7 +140,8 @@ print(preorder(None), level_order(None))
 
 左邊這棵的最大深度是 3（1 → 2 → 4）。空樹的深度是 0，翻轉後還是 `None`。`TreeNode` 的定義見 [11.1](#111-二元樹的走訪加分)。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最大深度，解法一：遞迴**（面試的主解；O(n) 時間、O(h) 空間，h 是樹高）
 
@@ -197,6 +201,8 @@ None
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.3 二元搜尋樹的搜尋和插入【加分】
@@ -224,7 +230,8 @@ None
 
 搜尋 2 回傳節點 2（它的子樹中序是 `[1, 2, 3]`）；搜尋 5 回傳 `None`；插入 5 之後，5 變成 7 的左小孩。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **搜尋，解法一：遞迴**（O(h) 時間、O(h) 空間，h 是樹高）
 
@@ -280,6 +287,8 @@ None None
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.4 排列組合的遞迴【加分】
@@ -298,7 +307,8 @@ None None
 | `[1]` | `[[1]]` |
 | `[]` | `[[]]`（什麼都不放，也算一種排法） |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：`itertools.permutations`**（O(n × n!) 時間）
 
@@ -365,6 +375,8 @@ print(permutations_recursive([]), permutations_backtrack([7]))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.5 前 k 大的數【加分】
@@ -384,7 +396,8 @@ print(permutations_recursive([]), permutations_backtrack([7]))
 
 `1 <= k <= len(nums)`。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：排序**（O(n log n) 時間、O(n) 空間）
 
@@ -426,6 +439,8 @@ print(kth_largest_sort(dup, 4), kth_largest_heap(dup, 4), top_k_largest(dup, 4))
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.6 LRU cache【加分】
@@ -448,7 +463,8 @@ print(kth_largest_sort(dup, 4), kth_largest_heap(dup, 4), top_k_largest(dup, 4))
 
 AI 應用裡常拿它來暫存模型或 API 的回應：同樣的問題不用再算一次，記憶體又不會無限長大。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：dict + list 記順序**（`get`、`put` 都是 O(capacity)）
 
@@ -539,6 +555,8 @@ LRUCache 1 -1 -1 3 4
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.7 島嶼數量【加分】
@@ -560,7 +578,8 @@ LRUCache 1 -1 -1 3 4
 
 這個 grid 有 3 座島：左上的 2 × 2 一座、中間一格一座、右下兩格一座。空的 grid 回傳 0。LeetCode 給的是字串 `"1"`、`"0"`，這裡用整數；換成字串只要把比較的 `1`、`0` 改成 `"1"`、`"0"`。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：DFS（遞迴）**（面試的主解；O(rows × cols) 時間、O(rows × cols) 空間）
 
@@ -635,6 +654,8 @@ print(num_islands_dfs([[1, 0, 1], [1, 1, 1]]), num_islands_dfs([[1, 0], [0, 1]])
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.8 只出現一次的數字【加分】
@@ -653,7 +674,8 @@ print(num_islands_dfs([[1, 0, 1], [1, 1, 1]]), num_islands_dfs([[1, 0], [0, 1]])
 | `[4, 1, 2, 1, 2]` | `4` |
 | `[1]` | `1` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：dict 數次數**（O(n) 時間、O(n) 空間）
 
@@ -704,6 +726,8 @@ for nums in ([2, 2, 1], [4, 1, 2, 1, 2], [1], [-3, 5, 5]):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.9 課程安排（拓撲排序）【加分】
@@ -722,7 +746,8 @@ for nums in ([2, 2, 1], [4, 1, 2, 1, 2], [1], [-3, 5, 5]):
 | `2, [[1, 0], [0, 1]]` | `False`（0 和 1 互為先修） |
 | `3, []` | `True` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：BFS（Kahn），入度 0 的先修**（面試的主解；O(V + E) 時間、O(V + E) 空間，V 是課數、E 是先修關係數）
 
@@ -797,6 +822,8 @@ for n, pre in cases:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.10 Trie（字首樹）【加分】
@@ -819,7 +846,8 @@ for n, pre in cases:
 
 AI 應用裡常用在自動完成（輸入字首，列出所有以它開頭的字）、指令或 prompt 範本的字首比對。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：list 存所有的字**（`insert` O(1)，`search`、`starts_with` O(N × L)，N 是字數、L 是字的長度）
 
@@ -900,6 +928,8 @@ Trie True False True False
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 11.11 數 1 的個數（位元運算）【加分】
@@ -919,7 +949,8 @@ Trie True False True False
 | `hamming_weight(0)` | `0` |
 | `count_bits(5)` | `[0, 1, 1, 2, 1, 2]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：`bin()`**（O(log n) 時間、O(log n) 空間）
 
@@ -981,3 +1012,5 @@ print(count_bits(16))
 [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1]
 ```
 <!-- /output -->
+
+</details>
