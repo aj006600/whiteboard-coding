@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch03_07_leap_year")
+m = load("ch03_06_leap_year")
 FUNCS = ["is_leap_if", "is_leap_bool"]
 
 

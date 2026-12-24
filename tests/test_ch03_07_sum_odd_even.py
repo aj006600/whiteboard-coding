@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch03_08_sum_odd_even")
+m = load("ch03_07_sum_odd_even")
 SUM_FUNCS = ["sum_loop", "sum_recursive", "sum_formula"]
 PAIR_FUNCS = ["odd_even_sums_loop", "odd_even_sums_formula"]
 

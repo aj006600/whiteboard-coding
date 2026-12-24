@@ -1,4 +1,4 @@
-"""3.7 判斷閏年【常考】
+"""3.6 判斷閏年【常考】
 
 規則（西元曆）：
     能被 4 整除是閏年，
@@ -12,7 +12,7 @@
     2000 → True（400 的倍數）
 
 講義：03-numbers.md
-自我檢查：python3 scripts/check.py ch03_07
+自我檢查：python3 scripts/check.py ch03_06
 """
 
 

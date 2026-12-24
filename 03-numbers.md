@@ -8,10 +8,9 @@
 | 3.2 | [判斷質數](#32-判斷質數常考) | 【常考】 | n < 2 直接 False；只要試到 `i * i <= n` |
 | 3.3 | [列出 n 以內的質數](#33-列出-n-以內的質數常考) | 【常考】 | 篩法：找到質數就把它的倍數劃掉，從 `i * i` 開始劃 |
 | 3.4 | [最大公因數與最小公倍數](#34-最大公因數與最小公倍數常考) | 【常考】 | 輾轉相除：`a, b = b, a % b` 到 b 是 0；lcm = a // gcd × b |
-| 3.5 | [反轉整數](#35-反轉整數常考) | 【常考】 | `result = result * 10 + x % 10`；負號另外處理 |
-| 3.6 | [判斷回文數](#36-判斷回文數常考) | 【常考】 | 負數不是回文；反轉前先把原本的數字存起來 |
-| 3.7 | [判斷閏年](#37-判斷閏年常考) | 【常考】 | 400 的倍數是、100 的倍數不是、4 的倍數是；從最特殊的規則先判斷 |
-| 3.8 | [1 到 n 的總和與奇偶數和](#38-1-到-n-的總和與奇偶數和常考) | 【常考】 | 總和 n(n+1)/2 要用 `//`；奇數有 (n+1)//2 個，和是個數的平方 |
+| 3.5 | [反轉整數與回文數](#35-反轉整數與回文數常考) | 【常考】 | `result = result * 10 + x % 10`；負號另外處理；回文數先把原本的數字存起來，反轉後再比 |
+| 3.6 | [判斷閏年](#36-判斷閏年常考) | 【常考】 | 400 的倍數是、100 的倍數不是、4 的倍數是；從最特殊的規則先判斷 |
+| 3.7 | [1 到 n 的總和與奇偶數和](#37-1-到-n-的總和與奇偶數和常考) | 【常考】 | 總和 n(n+1)/2 要用 `//`；奇數有 (n+1)//2 個，和是個數的平方 |
 
 ---
 
@@ -944,7 +943,7 @@ print(gcd_recursive(48, 180))
 
 ---
 
-## 3.5 反轉整數【常考】
+## 3.5 反轉整數與回文數【常考】
 
 <!-- solution: ch03_05_reverse_integer -->
 
@@ -952,18 +951,27 @@ print(gcd_recursive(48, 180))
 
 ### 題目
 
-把整數的位數倒過來，負數保留負號，反轉後開頭的 0 會消失。
+1. **反轉整數**：把整數的位數倒過來，負數保留負號，反轉後開頭的 0 會消失。
+2. **判斷回文數**：判斷整數 x 正著讀和倒著讀是不是一樣。負數不是回文（`"-121"` 倒過來是 `"121-"`）。
 
-| 輸入 | 輸出 |
+| 反轉整數 | 輸出 |
 |---|---|
 | `123` | `321` |
 | `-123` | `-321` |
 | `120` | `21` |
 | `0` | `0` |
 
+| 回文數 | 輸出 |
+|---|---|
+| `121` | `True` |
+| `123` | `False` |
+| `-121` | `False` |
+| `10` | `False` |
+| `0` | `True` |
+
 ### 解法
 
-**用內建：轉成字串再反轉**
+**反轉整數，用內建：轉成字串再反轉**
 
 ```python
 def reverse_int_str(x):
@@ -971,7 +979,7 @@ def reverse_int_str(x):
     return sign * int(str(abs(x))[::-1])
 ```
 
-**不用內建：用 % 10 一位一位拿出來**
+**反轉整數，不用內建：用 % 10 一位一位拿出來**
 
 ```python
 def reverse_int_math(x):
@@ -999,35 +1007,77 @@ for x in [123, -123, 120, 0, 1000]:
 ```
 <!-- /output -->
 
+**回文數，用內建：轉成字串比較**
+
+```python
+def is_palindrome_num_str(x):
+    if x < 0:
+        return False
+    s = str(x)
+    return s == s[::-1]
+```
+
+**回文數，不用內建：反轉整個數字再比較**
+
+```python
+def is_palindrome_num_math(x):
+    if x < 0:
+        return False
+    original = x
+    reversed_num = 0
+    while x > 0:
+        reversed_num = reversed_num * 10 + x % 10
+        x //= 10
+    return reversed_num == original
+```
+
+```python
+for x in [121, 123, -121, 10, 0, 1221]:
+    print(x, is_palindrome_num_str(x), is_palindrome_num_math(x))
+```
+
+<!-- output -->
+```text
+121 True True
+123 False False
+-121 False False
+10 False False
+0 True True
+1221 True True
+```
+<!-- /output -->
+
 <details>
 <summary>該反問的邊界</summary>
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
-| 可以轉成字串嗎？ | 轉字串最簡單，面試官常要用數學做 | 兩種都寫 |
-| 負數怎麼處理？ | 負號不是數字，要另外處理 | 保留負號 |
+| 可以轉成字串嗎？ | 轉字串最簡單，面試官常要用數學做（LeetCode 9 回文數的進階要求就是不轉字串） | 兩種都寫 |
+| 負數怎麼處理？ | 負號不是數字，要另外處理；回文數的負號只在前面，倒過來不一樣 | 反轉保留負號；負數不是回文 |
 | 結尾的 0 呢？ | 120 反轉是 021，也就是 21 | 消失 |
 | 有範圍限制嗎？ | LeetCode 7 規定超出 32 位元範圍要回傳 0 | 沒有（見追問 1） |
+| 個位數是回文嗎？ | 一位數一定是回文，包括 0 | 是 |
 
 </details>
 
 <details>
 <summary>規律與做法</summary>
 
-- **轉字串**：`str(abs(x))[::-1]` 反轉，再 `int()` 轉回來（開頭的 0 自動消失），最後補上負號。
-- **用數學**：
+- **反轉，轉字串**：`str(abs(x))[::-1]` 反轉，再 `int()` 轉回來（開頭的 0 自動消失），最後補上負號。
+- **反轉，用數學**：
   - 先記下正負號，x 取絕對值。
   - `x % 10` 拿個位數，`result = result * 10 + 個位數`，`x //= 10` 去掉個位數，做到 x 是 0。
   - 結尾的 0 會讓 result 在一開始乘 10 加 0，還是 0，所以自然消失。
+- **回文數**：負數直接 False。轉字串就是 `s == s[::-1]`；用數學就是用上面的方法把整個數字反轉，再跟原本的比。反轉的過程會把 x 一路除到 0，所以**要先把原本的值存起來**。
 
 </details>
 
 <details>
 <summary>複雜度</summary>
 
-時間 O(位數) = O(log x)，每一圈去掉一位數；空間 O(1)（字串版要 O(位數) 存字串）。
+兩題都是時間 O(位數) = O(log x)，每一圈去掉一位數；空間 O(1)（轉字串的版本要 O(位數) 存字串）。
 
-**一句話怎麼講**：「每一圈處理一位數，跑的次數是位數，也就是 O(log n)，空間 O(1)。」
+**一句話怎麼講**：「每一圈處理一位數，跑的次數是位數，也就是 O(log n)；用數學做不用額外的字串，空間 O(1)。」
 
 </details>
 
@@ -1097,6 +1147,49 @@ print(reverse_int_no_shift(123))
 
 只有加沒有乘 10，算出來的是各位數字的和，不是反轉。
 
+**錯誤 4：回文數沒有先存原本的 x**
+
+```python
+def is_palindrome_num_lost(x):
+    if x < 0:
+        return False
+    reversed_num = 0
+    while x > 0:
+        reversed_num = reversed_num * 10 + x % 10
+        x //= 10
+    return reversed_num == x
+
+print(is_palindrome_num_lost(121), is_palindrome_num_lost(0))
+```
+
+<!-- output -->
+```text
+False True
+```
+<!-- /output -->
+
+迴圈結束時 x 已經是 0，等於拿反轉後的數字跟 0 比，只有 0 本身會是 True。
+
+**錯誤 5：用 `reversed()` 當成反轉後的字串**
+
+```python
+def is_palindrome_num_reversed(x):
+    s = str(x)
+    return s == reversed(s)
+
+print(is_palindrome_num_reversed(121))
+print(type(reversed("121")))
+```
+
+<!-- output -->
+```text
+False
+<class 'reversed'>
+```
+<!-- /output -->
+
+`reversed()` 回傳的是迭代器，不是字串，跟字串比較永遠是 False。要用 `s[::-1]` 或 `"".join(reversed(s))`。
+
 </details>
 
 <details>
@@ -1140,150 +1233,7 @@ print(str(120)[::-1], str(1000)[::-1])
 ```
 <!-- /output -->
 
-</details>
-
----
-
-## 3.6 判斷回文數【常考】
-
-<!-- solution: ch03_06_palindrome_number -->
-
-> 練習：[`practice/ch03_06_palindrome_number.py`](practice/ch03_06_palindrome_number.py) · 自我檢查：`python3 scripts/check.py ch03_06`
-
-### 題目
-
-判斷整數 x 正著讀和倒著讀是不是一樣。負數不是回文（`"-121"` 倒過來是 `"121-"`）。
-
-| 輸入 | 輸出 |
-|---|---|
-| `121` | `True` |
-| `123` | `False` |
-| `-121` | `False` |
-| `10` | `False` |
-| `0` | `True` |
-
-### 解法
-
-**用內建：轉成字串比較**
-
-```python
-def is_palindrome_num_str(x):
-    if x < 0:
-        return False
-    s = str(x)
-    return s == s[::-1]
-```
-
-**不用內建：反轉整個數字再比較**
-
-```python
-def is_palindrome_num_math(x):
-    if x < 0:
-        return False
-    original = x
-    reversed_num = 0
-    while x > 0:
-        reversed_num = reversed_num * 10 + x % 10
-        x //= 10
-    return reversed_num == original
-```
-
-```python
-for x in [121, 123, -121, 10, 0, 1221]:
-    print(x, is_palindrome_num_str(x), is_palindrome_num_math(x))
-```
-
-<!-- output -->
-```text
-121 True True
-123 False False
--121 False False
-10 False False
-0 True True
-1221 True True
-```
-<!-- /output -->
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 負數算不算？ | 負號只在前面，倒過來不一樣 | 不是回文 |
-| 可以轉成字串嗎？ | LeetCode 9 的進階要求是不轉字串 | 兩種都寫 |
-| 個位數呢？ | 一位數一定是回文，包括 0 | 是 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-- **轉字串**：負數直接 False；`s == s[::-1]`。
-- **用數學**：跟 [3.5](#35-反轉整數常考) 一樣把整個數字反轉，再跟原本的比。反轉的過程會把 x 一路除到 0，所以**要先把原本的值存起來**。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-時間 O(位數) = O(log x)；數學版空間 O(1)，字串版 O(位數)。
-
-**一句話怎麼講**：「把位數全部走一遍，時間 O(log n)；用數學反轉的話不用額外的字串，空間 O(1)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：沒有先存原本的 x**
-
-```python
-def is_palindrome_num_lost(x):
-    if x < 0:
-        return False
-    reversed_num = 0
-    while x > 0:
-        reversed_num = reversed_num * 10 + x % 10
-        x //= 10
-    return reversed_num == x
-
-print(is_palindrome_num_lost(121), is_palindrome_num_lost(0))
-```
-
-<!-- output -->
-```text
-False True
-```
-<!-- /output -->
-
-迴圈結束時 x 已經是 0，等於拿反轉後的數字跟 0 比，只有 0 本身會是 True。
-
-**錯誤 2：用 `reversed()` 當成反轉後的字串**
-
-```python
-def is_palindrome_num_reversed(x):
-    s = str(x)
-    return s == reversed(s)
-
-print(is_palindrome_num_reversed(121))
-print(type(reversed("121")))
-```
-
-<!-- output -->
-```text
-False
-<class 'reversed'>
-```
-<!-- /output -->
-
-`reversed()` 回傳的是迭代器，不是字串，跟字串比較永遠是 False。要用 `s[::-1]` 或 `"".join(reversed(s))`。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：只反轉一半可以嗎？**
+**追問 3：回文數只反轉一半可以嗎？**
 
 可以，而且反轉的數字不會比原本大（在有溢位問題的語言很重要）。一直從 x 拿個位數接到 `half`，直到 `half >= x`，這時剛好反轉了一半：
 
@@ -1310,7 +1260,7 @@ print([is_palindrome_num_half(x) for x in (121, 1221, 123, 10, 0, 7)])
 - 位數是奇數（121）：最後 `x` 是 1、`half` 是 12，中間那位在 `half` 的個位數，`half // 10` 去掉它再比。
 - 結尾是 0 的數（例如 10）要先擋掉：反轉時結尾的 0 會消失，不擋的話最後的比較會把 10 誤判成回文。
 
-**追問 2：如果是字串的回文（例如忽略大小寫和標點）？**
+**追問 4：如果是字串的回文（例如忽略大小寫和標點）？**
 
 那是[第 4 章「判斷回文」](04-strings.md#42-判斷回文常考)：用左右兩個指標往中間比，遇到不是英數字的字元就跳過。
 
@@ -1318,11 +1268,11 @@ print([is_palindrome_num_half(x) for x in (121, 1221, 123, 10, 0, 7)])
 
 ---
 
-## 3.7 判斷閏年【常考】
+## 3.6 判斷閏年【常考】
 
-<!-- solution: ch03_07_leap_year -->
+<!-- solution: ch03_06_leap_year -->
 
-> 練習：[`practice/ch03_07_leap_year.py`](practice/ch03_07_leap_year.py) · 自我檢查：`python3 scripts/check.py ch03_07`
+> 練習：[`practice/ch03_06_leap_year.py`](practice/ch03_06_leap_year.py) · 自我檢查：`python3 scripts/check.py ch03_06`
 
 ### 題目
 
@@ -1499,11 +1449,11 @@ print([y for y in range(1896, 1913) if is_leap_bool(y)])
 
 ---
 
-## 3.8 1 到 n 的總和與奇偶數和【常考】
+## 3.7 1 到 n 的總和與奇偶數和【常考】
 
-<!-- solution: ch03_08_sum_odd_even -->
+<!-- solution: ch03_07_sum_odd_even -->
 
-> 練習：[`practice/ch03_08_sum_odd_even.py`](practice/ch03_08_sum_odd_even.py) · 自我檢查：`python3 scripts/check.py ch03_08`
+> 練習：[`practice/ch03_07_sum_odd_even.py`](practice/ch03_07_sum_odd_even.py) · 自我檢查：`python3 scripts/check.py ch03_07`
 
 ### 題目
 
