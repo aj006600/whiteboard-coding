@@ -12,6 +12,7 @@
 
 變化題（同一個檔案）：
     inverted_pyramid_mul：倒金字塔，第 i 行 i - 1 個空格 + 2(n - i) + 1 個星號
+    diamond_mul：菱形，金字塔接上少一行的倒金字塔，共 2n - 1 行
 
 講義：01-patterns.md
 自我檢查：python3 scripts/check.py ch01_02
@@ -28,3 +29,7 @@ def pyramid_mul(n):
 
 def inverted_pyramid_mul(n):
     """變化題：倒金字塔，第 i 行 i - 1 個空格 + 2(n - i) + 1 個星號"""
+
+
+def diamond_mul(n):
+    """變化題：菱形，上半部是金字塔，下半部是少一行的倒金字塔"""

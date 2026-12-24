@@ -1,72 +1,13 @@
 # 第 1 章 印圖形【必考】
 
-> **一句話重點**：這場面試考過「印出三角形」，考的是能不能把「第 i 行要印幾個空格、幾個符號」推出來、講清楚。先用 · 把空格畫出來，列「第 i 行、前面空格、符號數」的表，推出公式才寫程式：外層迴圈跑每一行，每一行印「空格數」個空格加「符號數」個符號。
-
-| # | 題目 | 優先級 | 第 i 行（n 行） |
-|---|---|---|---|
-| 1.1 | [直角三角形](#11-直角三角形必考) | 【必考】 | 0 個空格、i 個星號；變化題：倒的（n - i + 1 個星號）、靠右的（n - i 個空格 + i 個星號） |
-| 1.2 | [置中金字塔](#12-置中金字塔必考) | 【必考】 | n - i 個空格、2i - 1 個星號；變化題：倒金字塔（i - 1 個空格、2(n - i) + 1 個星號） |
-| 1.3 | [菱形](#13-菱形必考) | 【必考】 | 上半部是金字塔，下半部是少一行的倒金字塔 |
-| 1.4 | [空心直角三角形](#14-空心直角三角形必考) | 【必考】 | 第一行、最後一行、中間行（頭尾星號 + i - 2 個空格）分開處理；變化題：正方形與空心正方形 |
-| 1.5 | [數字三角形](#15-數字三角形必考) | 【必考】 | 印出 1 到 i |
-| 1.6 | [巴斯卡三角形](#16-巴斯卡三角形常考) | 【常考】 | 每個數字 = 左上 + 右上 |
-| 1.7 | [九九乘法表](#17-九九乘法表必考) | 【必考】 | 第 i 行有 i 項：1×i 到 i×i |
-
-倒三角形、靠右對齊、倒金字塔、正方形用的推導方法完全一樣，只差公式，所以收在 1.1、1.2、1.4 的「追問與變化題」裡：程式和執行結果都有，練習檔和測試也在同一題的檔案裡。
-
----
-
-## 推導方法（每一題都用這五步）
-
-**第 1 步：用 · 把 n = 4 的圖畫出來**。空格看不見，一定要畫成看得見的點，不然數不出來。
-
-```text
-···*
-··***
-·*****
-*******
-```
-
-**第 2 步：列表**。每一行數三個數字：第幾行（i）、前面幾個空格、幾個符號。
-
-| 第 i 行 | 前面空格 | 符號數 |
+| # | 題目 | 優先級 |
 |---|---|---|
-| 1 | 3 | 1 |
-| 2 | 2 | 3 |
-| 3 | 1 | 5 |
-| 4 | 0 | 7 |
-
-**第 3 步：每一欄找公式**。印圖形的欄位幾乎都是「每行固定增加或減少幾個」（等差數列），公式只有一種寫法：
-
-> **公式 = 第 1 行的值 + (i - 1) × 每行變化多少**
-
-例如「符號數」：第 1 行是 1，每行多 2，所以是 1 + (i - 1) × 2 = 2i - 1。「前面空格」：第 1 行是 n - 1，每行少 1，所以是 (n - 1) + (i - 1) × (-1) = n - i。
-
-常見的六種（n = 4），背起來可以省很多時間：
-
-<!-- gen: table((["公式", "i = 1, 2, 3, 4 時", "長相"], [[name, ", ".join(str(f(i)) for i in range(1, 5)), look] for name, f, look in [("i", lambda i: i, "從 1 往上數"), ("n - i + 1", lambda i: 4 - i + 1, "從 n 往下數"), ("n - i", lambda i: 4 - i, "從 n - 1 數到 0"), ("i - 1", lambda i: i - 1, "從 0 往上數"), ("2i - 1", lambda i: 2 * i - 1, "奇數往上"), ("2(n - i) + 1", lambda i: 2 * (4 - i) + 1, "奇數往下")]])) -->
-
-| 公式 | i = 1, 2, 3, 4 時 | 長相 |
-|---|---|---|
-| i | 1, 2, 3, 4 | 從 1 往上數 |
-| n - i + 1 | 4, 3, 2, 1 | 從 n 往下數 |
-| n - i | 3, 2, 1, 0 | 從 n - 1 數到 0 |
-| i - 1 | 0, 1, 2, 3 | 從 0 往上數 |
-| 2i - 1 | 1, 3, 5, 7 | 奇數往上 |
-| 2(n - i) + 1 | 7, 5, 3, 1 | 奇數往下 |
-
-<!-- /gen -->
-
-**第 4 步：寫程式**。外層迴圈跑每一行（`i` 從 1 到 n），每一行印「空格數」個空格、「符號數」個符號。每種圖形都有兩種寫法：
-
-| 寫法 | 一行怎麼印 | 什麼時候用 |
-|---|---|---|
-| 巢狀迴圈 | 內層迴圈一次印一個字元，用 `print(..., end="")` 不換行，整行印完再 `print()` 換行 | 面試官說「不要用字串乘法」，或要你示範迴圈 |
-| 字串乘法 | `" " * 空格數 + "*" * 符號數`，一次印一整行 | 預設用這個：短、不容易寫錯 |
-
-**第 5 步：驗算**。把 i = 1 和 i = n 代進公式，對照圖的第一行和最後一行；再想 n = 1 和 n = 0 會印出什麼。
-
-> 這章的 `i` 都從 1 開始（`range(1, n + 1)`），讓程式裡的 `i` 和表格的「第 i 行」是同一個數字。如果用 `range(n)` 讓 `i` 從 0 開始，每個公式都要跟著改（例如符號數變成 `2 * i + 1`），很容易在這裡差一。
+| 1.1 | [直角三角形](#11-直角三角形必考) | 【必考】 |
+| 1.2 | [置中金字塔](#12-置中金字塔必考) | 【必考】 |
+| 1.3 | [空心直角三角形](#13-空心直角三角形必考) | 【必考】 |
+| 1.4 | [數字三角形](#14-數字三角形必考) | 【必考】 |
+| 1.5 | [巴斯卡三角形](#15-巴斯卡三角形常考) | 【常考】 |
+| 1.6 | [九九乘法表](#16-九九乘法表必考) | 【必考】 |
 
 ---
 
@@ -91,11 +32,11 @@
 
 <!-- /gen -->
 
-倒過來的、靠右對齊的版本在下面「追問與變化題」的變化題 1、2。
+變化題：倒過來的、靠右對齊的版本，在解法的最後。
 
 ### 解法
 
-**解法一：巢狀迴圈**
+**解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
 
 ```python
 def right_triangle_loop(n):
@@ -118,7 +59,7 @@ right_triangle_loop(4)
 ```
 <!-- /output -->
 
-**解法二：字串乘法**
+**解法二：字串乘法**（O(n²) 時間、O(n) 空間）
 
 ```python
 def right_triangle_mul(n):
@@ -140,131 +81,7 @@ right_triangle_mul(5)
 ```
 <!-- /output -->
 
-<details>
-<summary>容易看錯的地方</summary>
-
-- 星號之間有沒有空格？`***` 和 `* * *` 是不同的題目，寬度和公式都會變。
-- 直角在左下還是右下？右下是靠右對齊（變化題 2），要多印空格。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| n 是行數嗎？ | 有些題目給的是底邊寬度 | n 是行數 |
-| 要直接印出來，還是回傳字串？ | 回傳字串要自己處理換行（見追問 2） | 直接 print |
-| n = 0 或負數呢？ | 決定要不要特別處理 | 什麼都不印（`range` 會是空的，不用特別寫） |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-- **第 i 行印 i 個星號**，i 從 1 到 n。
-- 外層迴圈：`for i in range(1, n + 1)`，跑 n 行。
-- 每一行：巢狀迴圈版用內層迴圈跑 i 次、每次印一個星號；字串乘法版直接 `"*" * i`。
-
-**解法一：巢狀迴圈**
-
-- `print("*", end="")`：`print` 預設印完會換行，`end=""` 讓它不換行，星號才會接在同一行。
-- 內層迴圈結束後的 `print()`：什麼都不印、只換行，這一行才算結束。
-- 內層的 `j` 只是用來數次數，值本身用不到。
-
-**解法二：字串乘法**
-
-`"*" * i` 會得到 i 個星號接在一起的字串，一行就寫完。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-- 時間：總共印 1 + 2 + … + n = n(n + 1) / 2 個星號，是 **O(n²)**。
-- 空間：巢狀迴圈版 O(1)；字串乘法版每次產生一行字串，最長 n 個字元，是 O(n)。
-
-**一句話怎麼講**：「總共要印大約 n 平方除以 2 個星號，所以時間是 O(n²)，這是輸出本身的大小，沒辦法更少。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：外層用 `range(n)`，i 從 0 開始**
-
-```python
-def right_triangle_from_zero(n):
-    for i in range(n):
-        print("*" * i)
-
-right_triangle_from_zero(4)
-print("---")
-```
-
-<!-- output -->
-```text
-
-*
-**
-***
----
-```
-<!-- /output -->
-
-第一行印 0 個星號（空行），最後一行只有 3 個。要嘛 `range(1, n + 1)`，要嘛保留 `range(n)` 但改成 `"*" * (i + 1)`，**不要混用**。
-
-**錯誤 2：忘了 `end=""`**
-
-```python
-def right_triangle_no_end(n):
-    for i in range(1, n + 1):
-        for j in range(i):
-            print("*")
-        print()
-
-right_triangle_no_end(2)
-```
-
-<!-- output -->
-```text
-*
-
-*
-*
-```
-<!-- /output -->
-
-每個星號都自己一行，中間還夾著 `print()` 印出的空行。
-
-**錯誤 3：忘了換行的 `print()`**
-
-```python
-def right_triangle_no_newline(n):
-    for i in range(1, n + 1):
-        for j in range(i):
-            print("*", end="")
-
-right_triangle_no_newline(3)
-print()
-```
-
-<!-- output -->
-```text
-******
-```
-<!-- /output -->
-
-所有星號擠在同一行（1 + 2 + 3 = 6 個）。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**變化題 1：倒直角三角形（第 1 行 n 個星號，每行少一個）**
-
-符號數是 n、n - 1、…、1，套公式是 **n - i + 1**。代 i = n 驗算：最後一行是 1 個，不是 0 個（寫成 `n - i` 就會少一行）。
+**變化題 1：倒直角三角形**（O(n²) 時間、O(n) 空間）
 
 ```python
 def inverted_triangle_mul(n):
@@ -283,33 +100,7 @@ inverted_triangle_mul(4)
 ```
 <!-- /output -->
 
-也可以讓 i 倒著跑，符號數就是 i。倒著數的 `range` 一定要寫 step `-1`：
-
-```python
-for i in range(4, 0, -1):
-    print("*" * i)
-print("---")
-for i in range(4, 0):
-    print("*" * i)
-print("---")
-```
-
-<!-- output -->
-```text
-****
-***
-**
-*
----
----
-```
-<!-- /output -->
-
-`range(4, 0)` 是空的：step 預設是 +1，從 4 往上數永遠到不了 0，所以什麼都沒印。
-
-**變化題 2：靠右對齊的直角三角形（直角在右下）**
-
-每行總寬度是 n：**n - i 個空格 + i 個星號**。靠右是靠前面的空格推出來的，行尾不補空格。
+**變化題 2：靠右對齊的直角三角形**（O(n²) 時間、O(n) 空間）
 
 ```python
 def right_aligned_mul(n):
@@ -327,84 +118,6 @@ right_aligned_mul(4)
 ****
 ```
 <!-- /output -->
-
-內建的 `("*" * i).rjust(n)` 也能靠右，但置中、菱形都靠同一套空格推導，還是要會自己算。空格和星號要用 `+` 接起來，用逗號 `print(a, b)` 會多一個空格（見 [1.2 錯誤 3](#12-置中金字塔必考)）。
-
-**追問 1：星號之間要空一格（`* * *`），而且行尾不能有空格？**
-
-用 `" ".join(...)` 把 i 個星號用空格接起來，空格只會出現在星號「之間」：
-
-```python
-def right_triangle_spaced(n):
-    for i in range(1, n + 1):
-        print(" ".join("*" * i))
-
-right_triangle_spaced(4)
-```
-
-<!-- output -->
-```text
-*
-* *
-* * *
-* * * *
-```
-<!-- /output -->
-
-`" ".join("***")` 會把字串的每個字元用空格接起來，得到 `* * *`。如果寫成 `print("* " * i)`，每行尾巴會多一個空格，肉眼看不出來，但自動測試會判錯。
-
-**追問 2：不要印出來，改成回傳整個圖形的字串？**
-
-每一行先放進 list，最後用 `"\n".join` 接起來：
-
-```python
-def right_triangle_text(n):
-    lines = []
-    for i in range(1, n + 1):
-        lines.append("*" * i)
-    return "\n".join(lines)
-
-text = right_triangle_text(3)
-print(repr(text))
-print(text)
-```
-
-<!-- output -->
-```text
-'*\n**\n***'
-*
-**
-***
-```
-<!-- /output -->
-
-`repr` 讓你看到換行符號 `\n` 只在行與行之間，最後沒有多一個換行。要不要最後的換行，先跟面試官確認。
-
-**追問 3：可以用 `while` 寫嗎？**
-
-可以，但要自己管 `i` 的起點、條件和遞增，三個都不能漏：
-
-```python
-def right_triangle_while(n):
-    i = 1
-    while i <= n:
-        print("*" * i)
-        i += 1
-
-right_triangle_while(3)
-```
-
-<!-- output -->
-```text
-*
-**
-***
-```
-<!-- /output -->
-
-忘了 `i += 1` 會變成無窮迴圈。知道要跑幾次的時候，`for` 比較不容易出錯。
-
-</details>
 
 ---
 
@@ -429,9 +142,11 @@ right_triangle_while(3)
 
 <!-- /gen -->
 
+變化題：倒金字塔、菱形（金字塔接上少一行的倒金字塔），在解法的最後。
+
 ### 解法
 
-**解法一：巢狀迴圈**
+**解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
 
 ```python
 def pyramid_loop(n):
@@ -456,7 +171,7 @@ pyramid_loop(4)
 ```
 <!-- /output -->
 
-**解法二：字串乘法**
+**解法二：字串乘法**（O(n²) 時間、O(n) 空間）
 
 ```python
 def pyramid_mul(n):
@@ -478,114 +193,7 @@ pyramid_mul(5)
 ```
 <!-- /output -->
 
-<details>
-<summary>容易看錯的地方</summary>
-
-- 每行的星號是**奇數**個（1、3、5、7），不是 1、2、3、4。每行左右各多一個，才會對稱。
-- 星號之間有沒有空格？`* * *` 那種金字塔的公式不同（見追問 1）。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| n 是行數，還是最底層的寬度？ | 底層寬度是 2n - 1 | n 是行數 |
-| 行尾要補空格讓每行一樣寬嗎？ | 通常不用，補了反而測試不過 | 不補 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-**第 i 行 = n - i 個空格 + 2i - 1 個星號**。最底層（i = n）沒有空格、有 2n - 1 個星號，就是整個金字塔的寬度。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-時間 O(n²)：共 n 行，每行最多 2n - 1 個字元。空間 O(1) 或 O(n)。
-
-**一句話怎麼講**：「n 行、每行最多 2n - 1 個字元，所以是 O(n²)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：星號數寫成 `2 * i`**
-
-```python
-def pyramid_even(n):
-    for i in range(1, n + 1):
-        print(" " * (n - i) + "*" * (2 * i))
-
-pyramid_even(4)
-```
-
-<!-- output -->
-```text
-   **
-  ****
- ******
-********
-```
-<!-- /output -->
-
-每行都是偶數個，沒有正中間那一顆，頂端是兩個星號，整個圖歪向右邊。
-
-**錯誤 2：行尾也補了空格**
-
-```python
-def pyramid_trailing(n):
-    for i in range(1, n + 1):
-        line = " " * (n - i) + "*" * (2 * i - 1) + " " * (n - i)
-        print(repr(line))
-
-pyramid_trailing(3)
-```
-
-<!-- output -->
-```text
-'  *  '
-' *** '
-'*****'
-```
-<!-- /output -->
-
-這裡為了看見空格，印的是 `repr(line)`。直接 `print(line)` 時看起來和正確答案一模一樣，但每行尾巴多了空格。自動測試逐字比對時會判錯；面試官看共用編輯器的輸出也可能發現。
-
-**錯誤 3：`print` 用逗號把空格和星號隔開**
-
-```python
-def pyramid_comma(n):
-    for i in range(1, n + 1):
-        print(" " * (n - i), "*" * (2 * i - 1))
-
-pyramid_comma(4)
-```
-
-<!-- output -->
-```text
-    *
-   ***
-  *****
- *******
-```
-<!-- /output -->
-
-`print(a, b)` 會在 a 和 b **之間自動多印一個空格**，所以每一行都往右多了一格，連最後一行前面也多了一個空格。要接字串用 `+`，或寫 `print(a, b, sep="")`。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**變化題：倒金字塔**
-
-n = 4 列表：空格 0、1、2、3，符號 7、5、3、1。空格是 **i - 1**，符號數是 **2(n - i) + 1**（第 1 行 2n - 1 個，每行少 2）。
+**變化題：倒金字塔**（O(n²) 時間、O(n) 空間）
 
 ```python
 def inverted_pyramid_mul(n):
@@ -604,147 +212,7 @@ inverted_pyramid_mul(4)
 ```
 <!-- /output -->
 
-金字塔接上少一行的倒金字塔，就是 [1.3 菱形](#13-菱形必考)。
-
-**追問 1：星號之間有空格的金字塔？**
-
-重新列表：第 i 行是 i 個星號、中間用空格隔開，寬度是 2i - 1；前面空格一樣是 n - i：
-
-```python
-def pyramid_spaced(n):
-    for i in range(1, n + 1):
-        print(" " * (n - i) + " ".join("*" * i))
-
-pyramid_spaced(4)
-```
-
-<!-- output -->
-```text
-   *
-  * *
- * * *
-* * * *
-```
-<!-- /output -->
-
-星號數從 2i - 1 變成 i，但每行寬度沒變，所以前面的空格公式不用改。
-
-**追問 2：可以用 `center()` 嗎？**
-
-`str.center(寬度)` 會在兩邊補空格，所以**行尾會有空格**，要再 `rstrip()` 去掉：
-
-```python
-def pyramid_center(n):
-    for i in range(1, n + 1):
-        print(("*" * (2 * i - 1)).center(2 * n - 1).rstrip())
-
-pyramid_center(4)
-print(repr(("*").center(7)))
-```
-
-<!-- output -->
-```text
-   *
-  ***
- *****
-*******
-'   *   '
-```
-<!-- /output -->
-
-能說出「center 會在右邊也補空格」是加分點。
-
-**追問 3：空心金字塔？**
-
-跟 [1.4 空心三角形](#14-空心直角三角形必考) 同一個想法：第一行一顆、最後一行全滿，中間的行只有頭尾兩顆，中間空格數 = 星號總數 - 2 = 2i - 3：
-
-```python
-def hollow_pyramid(n):
-    for i in range(1, n + 1):
-        if i == 1:
-            print(" " * (n - 1) + "*")
-        elif i == n:
-            print("*" * (2 * n - 1))
-        else:
-            print(" " * (n - i) + "*" + " " * (2 * i - 3) + "*")
-
-hollow_pyramid(4)
-```
-
-<!-- output -->
-```text
-   *
-  * *
- *   *
-*******
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 1.3 菱形【必考】
-
-<!-- solution: ch01_03_diamond -->
-
-> 練習：[`practice/ch01_03_diamond.py`](practice/ch01_03_diamond.py) · 自我檢查：`python3 scripts/check.py ch01_03`
-
-### 題目
-
-n 是上半部（含中間最寬那行）的行數，總共印 2n - 1 行。n = 4 時要印出：
-
-<!-- gen: printed(diamond_mul(4)) -->
-
-```text
-   *
-  ***
- *****
-*******
- *****
-  ***
-   *
-```
-
-<!-- /gen -->
-
-### 解法
-
-**解法一：巢狀迴圈**
-
-```python
-def diamond_loop(n):
-    for i in range(1, n + 1):
-        for j in range(n - i):
-            print(" ", end="")
-        for j in range(2 * i - 1):
-            print("*", end="")
-        print()
-    for i in range(n - 1, 0, -1):
-        for j in range(n - i):
-            print(" ", end="")
-        for j in range(2 * i - 1):
-            print("*", end="")
-        print()
-```
-
-```python
-diamond_loop(4)
-```
-
-<!-- output -->
-```text
-   *
-  ***
- *****
-*******
- *****
-  ***
-   *
-```
-<!-- /output -->
-
-**解法二：字串乘法**
+**變化題：菱形**（O(n²) 時間、O(n) 空間）
 
 ```python
 def diamond_mul(n):
@@ -752,130 +220,8 @@ def diamond_mul(n):
         print(" " * (n - i) + "*" * (2 * i - 1))
     for i in range(n - 1, 0, -1):
         print(" " * (n - i) + "*" * (2 * i - 1))
-```
 
-```python
-diamond_mul(5)
-```
-
-<!-- output -->
-```text
-    *
-   ***
-  *****
- *******
-*********
- *******
-  *****
-   ***
-    *
-```
-<!-- /output -->
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- **n 指的是什麼**：上半部的行數？總行數？最寬那行的星號數？這題最需要先問。題目給的如果是總行數 m（一定是奇數），上半部就是 n = (m + 1) // 2。
-- 中間最寬的那一行只能印一次。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| n 是上半部的行數，還是總行數？ | 差很多 | 上半部的行數，總共 2n - 1 行 |
-| n = 1？ | | 只有一顆星 |
-| 行尾補空格嗎？ | | 不補 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-| 部分 | i 怎麼跑 | 每一行 |
-|---|---|---|
-| 上半部 | `range(1, n + 1)`：1、2、…、n | n - i 個空格 + 2i - 1 個星號 |
-| 下半部 | `range(n - 1, 0, -1)`：n - 1、…、1 | 同上 |
-
-兩段迴圈的內容完全一樣，只有 i 的範圍不同。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-時間 O(n²)：共 2n - 1 行，每行最多 2n - 1 個字元。空間 O(1) 或 O(n)。
-
-**一句話怎麼講**：「大約 2n 行、每行最多 2n 個字元，還是 O(n²)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：下半部從 n 開始，中間那行印了兩次**
-
-```python
-def diamond_double_middle(n):
-    for i in range(1, n + 1):
-        print(" " * (n - i) + "*" * (2 * i - 1))
-    for i in range(n, 0, -1):
-        print(" " * (n - i) + "*" * (2 * i - 1))
-
-diamond_double_middle(3)
-```
-
-<!-- output -->
-```text
-  *
- ***
-*****
-*****
- ***
-  *
-```
-<!-- /output -->
-
-**錯誤 2：下半部的 `range` 忘了 `-1`**
-
-```python
-def diamond_no_step(n):
-    for i in range(1, n + 1):
-        print(" " * (n - i) + "*" * (2 * i - 1))
-    for i in range(n - 1, 0):
-        print(" " * (n - i) + "*" * (2 * i - 1))
-
-diamond_no_step(3)
-```
-
-<!-- output -->
-```text
-  *
- ***
-*****
-```
-<!-- /output -->
-
-`range(2, 0)` 是空的，下半部完全沒印，只剩一個金字塔。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：可以只用一個迴圈嗎？**
-
-可以。i 從 1 跑到 2n - 1，看「離中間那行有多遠」：d = |n - i|。距離 d 的那一行，前面有 d 個空格、星號是 2(n - d) - 1 個：
-
-```python
-def diamond_one_loop(n):
-    for i in range(1, 2 * n):
-        d = abs(n - i)
-        print(" " * d + "*" * (2 * (n - d) - 1))
-
-diamond_one_loop(4)
+diamond_mul(4)
 ```
 
 <!-- output -->
@@ -889,69 +235,14 @@ diamond_one_loop(4)
    *
 ```
 <!-- /output -->
-
-比較短，但 `abs` 這個想法不容易當場想到。面試時先寫兩段迴圈的版本，有時間再提這個。
-
-**追問 2：題目給的是總行數（例如 7）？**
-
-總行數 m = 2n - 1，所以 n = (m + 1) // 2，算出來再呼叫原本的函式：
-
-```python
-rows = 7
-diamond_mul((rows + 1) // 2)
-```
-
-<!-- output -->
-```text
-   *
-  ***
- *****
-*******
- *****
-  ***
-   *
-```
-<!-- /output -->
-
-m 是偶數時沒辦法畫出對稱的菱形，要先問面試官怎麼處理。
-
-**追問 3：空心菱形？**
-
-每一行只印頭尾兩顆星（第一行和最後一行只有一顆），中間空格數 = 星號總數 - 2：
-
-```python
-def hollow_diamond(n):
-    for i in list(range(1, n + 1)) + list(range(n - 1, 0, -1)):
-        width = 2 * i - 1
-        if width == 1:
-            print(" " * (n - i) + "*")
-        else:
-            print(" " * (n - i) + "*" + " " * (width - 2) + "*")
-
-hollow_diamond(4)
-```
-
-<!-- output -->
-```text
-   *
-  * *
- *   *
-*     *
- *   *
-  * *
-   *
-```
-<!-- /output -->
-
-</details>
 
 ---
 
-## 1.4 空心直角三角形【必考】
+## 1.3 空心直角三角形【必考】
 
-<!-- solution: ch01_04_hollow_triangle -->
+<!-- solution: ch01_03_hollow_triangle -->
 
-> 練習：[`practice/ch01_04_hollow_triangle.py`](practice/ch01_04_hollow_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_04`
+> 練習：[`practice/ch01_03_hollow_triangle.py`](practice/ch01_03_hollow_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_03`
 
 ### 題目
 
@@ -969,9 +260,11 @@ hollow_diamond(4)
 
 <!-- /gen -->
 
+變化題：正方形與空心正方形，在解法的最後。
+
 ### 解法
 
-**解法一：巢狀迴圈，每一格判斷**
+**解法一：巢狀迴圈，每一格判斷**（O(n²) 時間、O(1) 空間）
 
 ```python
 def hollow_triangle_loop(n):
@@ -998,7 +291,7 @@ hollow_triangle_loop(5)
 ```
 <!-- /output -->
 
-**解法二：字串乘法，一行一行分類**
+**解法二：字串乘法，一行一行分類**（O(n²) 時間、O(n) 空間）
 
 ```python
 def hollow_triangle_mul(n):
@@ -1026,136 +319,7 @@ hollow_triangle_mul(6)
 ```
 <!-- /output -->
 
-<details>
-<summary>容易看錯的地方</summary>
-
-- 第 2 行是 `**`（兩顆星中間沒有空格），因為那一行只有 2 個位置，頭尾就是全部。
-- 最後一行（底邊）是滿的。
-- 空心的「洞」是空格，行尾不要多印空格。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 是直角三角形還是金字塔的空心版？ | 公式不同（金字塔版見 [1.2 追問 3](#12-置中金字塔必考)） | 直角三角形，直角在左下 |
-| n = 1、2 怎麼印？ | 太小時沒有「洞」 | n = 1 一顆星；n = 2 是 `*`、`**` |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-有兩種想法：
-
-| 想法 | 怎麼做 |
-|---|---|
-| 一行一行分類（字串乘法） | 第 1 行印 `*`；第 n 行印 n 顆；其他行印 `"*" + " " * (i - 2) + "*"` |
-| 一格一格判斷（巢狀迴圈） | 第 i 行有 i 個位置 j = 1..i。**在邊上就印星號，不然印空格**。在邊上的條件：`j == 1`（左邊）、`j == i`（斜邊）、`i == n`（底邊） |
-
-第二種想法很通用：空心正方形、空心菱形、X 形，都是「判斷這一格在不在邊上」。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-- 巢狀迴圈版：每一格都要判斷一次，總共 1 + 2 + … + n 格，O(n²)。
-- 字串乘法版：一樣要產生 O(n²) 個字元。
-
-**一句話怎麼講**：「三角形總共大約 n 平方除以 2 格，每格判斷一次，時間 O(n²)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：第 1 行沒有特別處理**
-
-```python
-def hollow_triangle_no_first(n):
-    for i in range(1, n + 1):
-        if i == n:
-            print("*" * n)
-        else:
-            print("*" + " " * (i - 2) + "*")
-
-hollow_triangle_no_first(4)
-```
-
-<!-- output -->
-```text
-**
-**
-* *
-****
-```
-<!-- /output -->
-
-i = 1 時 `" " * (1 - 2)` 是 `" " * -1`，Python 不會報錯，而是得到空字串，所以第一行變成兩顆星。**字串乘上負數會得到空字串**，這種錯不會有錯誤訊息。
-
-**錯誤 2：巢狀迴圈版漏了底邊的條件**
-
-```python
-def hollow_triangle_no_bottom(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            if j == 1 or j == i:
-                print("*", end="")
-            else:
-                print(" ", end="")
-        print()
-
-hollow_triangle_no_bottom(4)
-```
-
-<!-- output -->
-```text
-*
-**
-* *
-*  *
-```
-<!-- /output -->
-
-底邊也變成空心的。寫完要對著圖檢查三條邊：左邊、斜邊、底邊各對應一個條件。
-
-**錯誤 3：中間空格寫成 `i - 1`**
-
-```python
-def hollow_triangle_wide(n):
-    for i in range(1, n + 1):
-        if i == 1:
-            print("*")
-        elif i == n:
-            print("*" * n)
-        else:
-            print("*" + " " * (i - 1) + "*")
-
-hollow_triangle_wide(4)
-```
-
-<!-- output -->
-```text
-*
-* *
-*  *
-****
-```
-<!-- /output -->
-
-中間的行比該有的寬了一格，斜邊和底邊接不起來。中間空格 = 這一行的寬度 i - 頭尾 2 顆 = i - 2。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**變化題：正方形與空心正方形**
-
-實心的每一行都是 `"*" * n`。空心跟空心三角形同一招：第 1 行和第 n 行全滿，中間的行頭尾各一顆，中間 n - 2 個空格。巢狀迴圈的寫法則是每一格判斷在不在邊上：`i == 1 or i == n or j == 1 or j == n`，正方形有四條邊。
+**變化題：正方形與空心正方形**（O(n²) 時間、O(n) 空間）
 
 ```python
 def square_mul(n):
@@ -1193,67 +357,13 @@ hollow_square_mul(2)
 ```
 <!-- /output -->
 
-n = 2 時沒有中間行，兩行都是全滿。文字的字元高度大約是寬度的兩倍，所以 4 × 4 的星號看起來是直的長方形；想看起來方一點，就在星號之間加空格（1.1 追問 1 的 `" ".join`）。
-
-**追問 1：空心的倒三角形？**
-
-第 i 行寬度是 n - i + 1。第 1 行（頂邊）全滿、最後一行一顆，中間的行頭尾各一顆：
-
-```python
-def hollow_inverted_triangle(n):
-    for i in range(1, n + 1):
-        width = n - i + 1
-        if i == 1:
-            print("*" * n)
-        elif width == 1:
-            print("*")
-        else:
-            print("*" + " " * (width - 2) + "*")
-
-hollow_inverted_triangle(5)
-```
-
-<!-- output -->
-```text
-*****
-*  *
-* *
-**
-*
-```
-<!-- /output -->
-
-**追問 2：如果 n = 2，兩種寫法的第 2 行會一樣嗎？**
-
-會。第 2 行 i == n，兩種寫法都走「底邊」的分支，印兩顆星：
-
-```python
-hollow_triangle_loop(2)
-print("---")
-hollow_triangle_mul(2)
-```
-
-<!-- output -->
-```text
-*
-**
----
-*
-**
-```
-<!-- /output -->
-
-邊界值要主動拿出來試，這題的邊界是 n = 1、2（還沒有洞）和 n = 3（第一次出現中間行）。
-
-</details>
-
 ---
 
-## 1.5 數字三角形【必考】
+## 1.4 數字三角形【必考】
 
-<!-- solution: ch01_05_number_triangle -->
+<!-- solution: ch01_04_number_triangle -->
 
-> 練習：[`practice/ch01_05_number_triangle.py`](practice/ch01_05_number_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_05`
+> 練習：[`practice/ch01_04_number_triangle.py`](practice/ch01_04_number_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_04`
 
 ### 題目
 
@@ -1272,7 +382,7 @@ hollow_triangle_mul(2)
 
 ### 解法
 
-**解法一：巢狀迴圈**
+**解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
 
 ```python
 def number_triangle_loop(n):
@@ -1296,7 +406,7 @@ number_triangle_loop(5)
 ```
 <!-- /output -->
 
-**解法二：一層迴圈，每行接上一個數字**
+**解法二：一層迴圈，每行接上一個數字**（O(n²) 時間、O(n) 空間）
 
 ```python
 def number_triangle_accumulate(n):
@@ -1319,184 +429,13 @@ number_triangle_accumulate(4)
 ```
 <!-- /output -->
 
-<details>
-<summary>容易看錯的地方</summary>
-
-- 第 i 行是「1 到 i」，不是「i 重複 i 次」（`1`、`22`、`333`）。後者是另一題，見追問 1。
-- 數字之間有沒有空格？
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 每一行是 1 到 i，還是 i 重複 i 次，還是連續往下數（1、23、456）？ | 三種都常見 | 1 到 i |
-| n 會超過 9 嗎？ | 兩位數會讓形狀歪掉 | 1 ≤ n ≤ 9 |
-| 數字之間有空格嗎？ | 換成 `" ".join` | 沒有 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-| 想法 | 怎麼做 |
-|---|---|
-| 巢狀迴圈 | 跟直角三角形一樣，內層 j 從 1 跑到 i，印 j 而不是印星號 |
-| 一層迴圈累加 | 用一個字串 `row` 記住上一行，每行先接上 `str(i)` 再印 |
-
-這題用不上字串乘法：每個位置的數字都不一樣，不是同一個字元重複。字串乘法適合追問 1 的 `1`、`22`、`333`。
-
-**解法一：巢狀迴圈**
-
-`print(j, end="")` 可以直接印整數，不用先轉字串。
-
-**解法二：一層迴圈，每行接上一個數字**
-
-`row += str(i)` 一定要先轉成字串：字串不能直接加整數（見常見錯誤 2）。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-時間 O(n²)：總共印 1 + 2 + … + n 個數字。空間：巢狀迴圈 O(1)，累加版的 `row` 最長 n 個字元，O(n)。
-
-**一句話怎麼講**：「總共印大約 n 平方除以 2 個數字，O(n²)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：內層印成 `i`**
-
-```python
-def number_triangle_print_i(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            print(i, end="")
-        print()
-
-number_triangle_print_i(4)
-```
-
-<!-- output -->
-```text
-1
-22
-333
-4444
-```
-<!-- /output -->
-
-印出的是「i 重複 i 次」。這也是一種常考的圖形（追問 1），但不是這題。內層要印的是**內層的變數 j**。
-
-**錯誤 2：字串直接加整數**
-
-<!-- verify: error TypeError -->
-
-```python
-def number_triangle_no_str(n):
-    row = ""
-    for i in range(1, n + 1):
-        row += i
-        print(row)
-
-number_triangle_no_str(3)
-```
-
-<!-- output -->
-```text
-TypeError: can only concatenate str (not "int") to str
-```
-<!-- /output -->
-
-`print` 會自動把整數轉成文字，但 `+` 不會，字串只能加字串。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：第 i 行印 i 個 i（1、22、333）？**
-
-這次每一行是同一個字元重複，可以用字串乘法：
-
-```python
-def repeat_triangle(n):
-    for i in range(1, n + 1):
-        print(str(i) * i)
-
-repeat_triangle(4)
-```
-
-<!-- output -->
-```text
-1
-22
-333
-4444
-```
-<!-- /output -->
-
-**追問 2：數字一直往下數（Floyd 三角形：1、2 3、4 5 6）？**
-
-多一個計數器 `num`，在兩層迴圈外面，每印一個就加 1：
-
-```python
-def floyd_triangle(n):
-    num = 1
-    for i in range(1, n + 1):
-        row = []
-        for j in range(i):
-            row.append(str(num))
-            num += 1
-        print(" ".join(row))
-
-floyd_triangle(4)
-```
-
-<!-- output -->
-```text
-1
-2 3
-4 5 6
-7 8 9 10
-```
-<!-- /output -->
-
-`num` 一定要放在外層迴圈之前，放在裡面每一行都會從 1 重來。
-
-**追問 3：n 超過 9 會怎樣？**
-
-兩位數佔兩格，最後幾行會比預期寬，例如 n = 11 的最後一行：
-
-```python
-row = ""
-for i in range(1, 12):
-    row += str(i)
-print(row, len(row))
-```
-
-<!-- output -->
-```text
-1234567891011 13
-```
-<!-- /output -->
-
-11 個數字卻有 13 個字元。如果要對齊，可以讓數字之間用空格隔開，或只印個位數 `i % 10`，先問面試官要哪一種。
-
-</details>
-
 ---
 
-## 1.6 巴斯卡三角形【常考】
+## 1.5 巴斯卡三角形【常考】
 
-<!-- solution: ch01_06_pascal_triangle -->
+<!-- solution: ch01_05_pascal_triangle -->
 
-> 練習：[`practice/ch01_06_pascal_triangle.py`](practice/ch01_06_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_06`
+> 練習：[`practice/ch01_05_pascal_triangle.py`](practice/ch01_05_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_05`
 
 ### 題目
 
@@ -1526,7 +465,7 @@ print(pascal_rows(5))
 
 ### 解法
 
-**解法一：由上一行推出下一行**
+**解法一：由上一行推出下一行**（O(n²) 時間、O(n²) 空間）
 
 ```python
 def pascal_rows(n):
@@ -1549,7 +488,7 @@ def pascal_rows_comb(n):
     return [[math.comb(i, j) for j in range(i + 1)] for i in range(n)]
 ```
 
-**印出置中的三角形**
+**印出置中的三角形**（O(n²) 時間、O(n²) 空間）
 
 ```python
 def print_pascal(n):
@@ -1573,151 +512,13 @@ True
 ```
 <!-- /output -->
 
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 要回傳數字（list），還是印出圖形？ | LeetCode 版回傳 list，面試現場常要印出來 | 兩個都寫：先算數字，再印 |
-| n = 1 是只有 `[1]` 嗎？ | 確認從哪一行算起 | 是 |
-| 要印到第幾行？ | 第 6 行出現 10（兩位數），置中會歪 | 印的版本假設 n ≤ 5 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-**算數字**：先放一個全部是 1、長度 i + 1 的 list（i 從 0 算），再用上一行把中間填好：`row[j] = rows[i - 1][j - 1] + rows[i - 1][j]`，j 從 1 跑到 i - 1。
-
-**印出來**：跟金字塔一樣的推導。第 i 行（從 1 算）有 i 個數字、i - 1 個隔開的空格，寬度是 2i - 1，和金字塔第 i 行的星號一樣寬，所以前面一樣是 **n - i 個空格**。
-
-**解法一：由上一行推出下一行**
-
-- i = 0、1 時內層的 `range(1, i)` 是空的，所以這兩行就是全部 1。
-- 每一行都是**新的** list（`[1] * (i + 1)`），不會改到上一行。
-
-**用內建：組合數**
-
-第 i 行第 j 個剛好是「i 取 j」的組合數，`math.comb(i, j)` 直接算：
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-時間 O(n²)：總共 1 + 2 + … + n 個數字，每個 O(1) 算出來。空間 O(n²)（要存全部的行）。
-
-**一句話怎麼講**：「總共大約 n 平方除以 2 個數字，每個都是上一行兩個數字相加，時間和空間都是 O(n²)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：重複使用同一個 list**
-
-```python
-def pascal_shared_row(n):
-    rows = []
-    row = []
-    for i in range(n):
-        row.append(1)
-        for j in range(i - 1, 0, -1):
-            row[j] = row[j] + row[j - 1]
-        rows.append(row)
-    return rows
-
-print(pascal_shared_row(4))
-```
-
-<!-- output -->
-```text
-[[1, 3, 3, 1], [1, 3, 3, 1], [1, 3, 3, 1], [1, 3, 3, 1]]
-```
-<!-- /output -->
-
-每一行的數字其實算對了，但 `rows` 裡放的四個都是**同一個 list 物件**，最後一次修改讓每一行都變成最後一行的樣子。要放進去時用 `rows.append(row[:])` 複製一份，或每一行都建新的 list。
-
-**錯誤 2：內層 range 跑到 i，超出上一行的長度**
-
-<!-- verify: error IndexError -->
-
-```python
-def pascal_index_error(n):
-    rows = []
-    for i in range(n):
-        row = [1] * (i + 1)
-        for j in range(1, i + 1):
-            row[j] = rows[i - 1][j - 1] + rows[i - 1][j]
-        rows.append(row)
-    return rows
-
-print(pascal_index_error(3))
-```
-
-<!-- output -->
-```text
-IndexError: list index out of range
-```
-<!-- /output -->
-
-上一行只有 i 個數字（index 0 到 i - 1），`rows[i - 1][i]` 越界。最後一個 1 是頭尾，不用算，所以 j 只跑到 i - 1。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：只要第 n 行，不要存整個三角形？**
-
-只留「上一行」，每次用它算出新的一行：
-
-```python
-def pascal_row_only(n):
-    row = [1]
-    for _ in range(n - 1):
-        row = [1] + [row[j] + row[j + 1] for j in range(len(row) - 1)] + [1]
-    return row
-
-print(pascal_row_only(1), pascal_row_only(5), pascal_row_only(7))
-```
-
-<!-- output -->
-```text
-[1] [1, 4, 6, 4, 1] [1, 6, 15, 20, 15, 6, 1]
-```
-<!-- /output -->
-
-空間從 O(n²) 降到 O(n)。
-
-**追問 2：印到第 6 行會怎樣？**
-
-```python
-print_pascal(6)
-```
-
-<!-- output -->
-```text
-     1
-    1 1
-   1 2 1
-  1 3 3 1
- 1 4 6 4 1
-1 5 10 10 5 1
-```
-<!-- /output -->
-
-第 6 行有 10，佔兩格，最後一行比上面寬了一格，就歪了。要排整齊，每個數字要用固定寬度印（例如 `f"{x:3d}"`），前面的空格也要跟著調整。面試時能指出「兩位數會歪」就夠了。
-
-</details>
-
 ---
 
-## 1.7 九九乘法表【必考】
+## 1.6 九九乘法表【必考】
 
-<!-- solution: ch01_07_multiplication_table -->
+<!-- solution: ch01_06_multiplication_table -->
 
-> 練習：[`practice/ch01_07_multiplication_table.py`](practice/ch01_07_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_07`
+> 練習：[`practice/ch01_06_multiplication_table.py`](practice/ch01_06_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_06`
 
 ### 題目
 
@@ -1736,7 +537,7 @@ print_pascal(6)
 
 ### 解法
 
-**解法一：巢狀迴圈，用 `end` 控制空格和換行**
+**解法一：巢狀迴圈，用 `end` 控制空格和換行**（O(n²) 時間、O(1) 空間）
 
 ```python
 def multiplication_table_loop(n=9):
@@ -1748,7 +549,7 @@ def multiplication_table_loop(n=9):
                 print(f"{j}x{i}={j * i}")
 ```
 
-**解法二：每行先組成 list，再 `join`**
+**解法二：每行先組成 list，再 `join`**（O(n²) 時間、O(n) 空間）
 
 ```python
 def multiplication_table_join(n=9):
@@ -1776,183 +577,3 @@ multiplication_table_loop()
 1x9=9 2x9=18 3x9=27 4x9=36 5x9=45 6x9=54 7x9=63 8x9=72 9x9=81
 ```
 <!-- /output -->
-
-<details>
-<summary>容易看錯的地方</summary>
-
-- 是「下三角形」（第 i 行有 i 項）還是完整的 9 × 9？兩種都常見。
-- 每一項的格式：`1x2=2`、`1*2=2`、`2x1=2`？先跟面試官對好，或直接說你打算用的格式。
-
-</details>
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 下三角還是完整的表？ | 內層迴圈的範圍不同 | 下三角 |
-| 需要對齊嗎？ | 兩位數會讓欄位對不齊（追問 2） | 不用 |
-| 只做 9 × 9，還是 n 可以變？ | 寫成參數比較好測 | `n=9` 當預設值 |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-外層 i 從 1 到 n（第幾行），內層 j 從 1 到 i（這一行的第幾項）。難的只有「空格放哪裡」：
-
-| 寫法 | 怎麼處理空格 |
-|---|---|
-| 巢狀迴圈 + `end` | 不是最後一項就 `end=" "`，最後一項正常換行 |
-| 先組 list 再 `join` | 把這一行的項目放進 list，`" ".join(row)` 只會在項目「之間」放空格 |
-
-`join` 的寫法不用判斷「是不是最後一項」，比較不會錯。
-
-**解法一：巢狀迴圈，用 `end` 控制空格和換行**
-
-`f"{j}x{i}={j * i}"` 是 f-string：大括號裡的運算式會被換成它的值。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-時間 O(n²)：總共 1 + 2 + … + n 項。九九乘法表的 n 固定是 9，所以實際上是常數時間，但面試時講成「對 n 是 O(n²)」。
-
-**一句話怎麼講**：「第 i 行有 i 項，總共大約 n 平方除以 2 項，O(n²)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：每一項後面都印空格**
-
-```python
-def multiplication_table_trailing(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            print(f"{j}x{i}={j * i}", end=" ")
-        print()
-
-import io
-import contextlib
-
-buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    multiplication_table_trailing(3)
-for line in buf.getvalue().splitlines():
-    print(repr(line))
-```
-
-<!-- output -->
-```text
-'1x1=1 '
-'1x2=2 2x2=4 '
-'1x3=3 2x3=6 3x3=9 '
-```
-<!-- /output -->
-
-（下半段只是把印出來的東西抓下來、用 `repr` 顯示，好讓你看到行尾的空格。）每一行尾巴都多一個空格，肉眼看不出來，逐字比對的測試會判錯。
-
-**錯誤 2：內層寫成 `range(1, i)`**
-
-```python
-def multiplication_table_short(n):
-    for i in range(1, n + 1):
-        row = []
-        for j in range(1, i):
-            row.append(f"{j}x{i}={j * i}")
-        print(" ".join(row))
-
-multiplication_table_short(4)
-```
-
-<!-- output -->
-```text
-
-1x2=2
-1x3=3 2x3=6
-1x4=4 2x4=8 3x4=12
-```
-<!-- /output -->
-
-每一行都少了最後一項（i × i），第一行整個是空的。
-
-**錯誤 3：用逗號隔開，被自動加了空格**
-
-```python
-def multiplication_table_commas(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            print(j, "x", i, "=", j * i, end=" ")
-        print()
-
-multiplication_table_commas(2)
-```
-
-<!-- output -->
-```text
-1 x 1 = 1
-1 x 2 = 2 2 x 2 = 4
-```
-<!-- /output -->
-
-`print` 的每個參數之間都會插入一個空格，格式就散掉了。要組合成一個字串時，用 f-string。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：印完整的 9 × 9（長方形）？**
-
-內層改成固定跑到 n：
-
-```python
-def multiplication_table_full(n=9):
-    for i in range(1, n + 1):
-        row = []
-        for j in range(1, n + 1):
-            row.append(f"{j}x{i}={j * i}")
-        print(" ".join(row))
-
-multiplication_table_full(3)
-```
-
-<!-- output -->
-```text
-1x1=1 2x1=2 3x1=3
-1x2=2 2x2=4 3x2=6
-1x3=3 2x3=6 3x3=9
-```
-<!-- /output -->
-
-**追問 2：讓每一欄對齊？**
-
-把乘積固定印成 2 格寬：`f"{j * i:2d}"` 會在一位數前面補一個空格。
-
-```python
-def multiplication_table_aligned(n=9):
-    for i in range(1, n + 1):
-        row = []
-        for j in range(1, i + 1):
-            row.append(f"{j}x{i}={j * i:2d}")
-        print(" ".join(row))
-
-multiplication_table_aligned(5)
-```
-
-<!-- output -->
-```text
-1x1= 1
-1x2= 2 2x2= 4
-1x3= 3 2x3= 6 3x3= 9
-1x4= 4 2x4= 8 3x4=12 4x4=16
-1x5= 5 2x5=10 3x5=15 4x5=20 5x5=25
-```
-<!-- /output -->
-
-`:2d` 是格式指定：整數（d）、最少 2 格寬、靠右。
-
-</details>

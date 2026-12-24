@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import PrintCase, load
 
-m = load("ch01_05_number_triangle")
+m = load("ch01_04_number_triangle")
 FUNCS = ["number_triangle_loop", "number_triangle_accumulate"]
 
 

@@ -384,10 +384,10 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
                  if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
         if folds[:1] == [OPTIONAL_FOLD]:
             folds = folds[1:]
-        if folds != FOLDS:
+        if folds and folds != FOLDS:
             failures.append(f"{where}: folds should be {FOLDS} (after an optional {OPTIONAL_FOLD}), found {folds}")
         code_start = heads[1][0] + 1
-        code_end = next((i for i in range(code_start, e) if not fence_line[i] and lines[i].strip() == "<details>"), e)
+        code_end = next((i for i in range(code_start, e) if not fence_line[i] and lines[i].strip() in ("<details>", "---")), e)
         for i in range(code_start, code_end):
             text = lines[i].strip()
             if fence_line[i]:

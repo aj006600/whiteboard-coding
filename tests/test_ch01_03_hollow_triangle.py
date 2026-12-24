@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import PrintCase, load
 
-m = load("ch01_04_hollow_triangle")
+m = load("ch01_03_hollow_triangle")
 FUNCS = ["hollow_triangle_loop", "hollow_triangle_mul"]
 SQUARE = ["square_mul"]
 HOLLOW_SQUARE = ["hollow_square_mul"]
