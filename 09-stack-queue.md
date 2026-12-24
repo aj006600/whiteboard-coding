@@ -27,7 +27,8 @@
 
 依序放進 1、2、3 之後：stack 的 `pop()` 拿到 3，queue 的 `dequeue()` 拿到 1。`peek()` 只看不拿。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **Stack：用 list**（每個操作 O(1)）
 
@@ -118,6 +119,8 @@ IndexError: pop from empty stack
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 9.2 括號配對【常考】
@@ -139,7 +142,8 @@ IndexError: pop from empty stack
 | `"(]"` | `False` | 種類不對 |
 | `""` | `True` | 空字串 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一（直覺，只能處理圓括號）：計數器**（O(n) 時間、O(1) 空間）
 
@@ -191,6 +195,8 @@ True False False
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 9.3 最小值 stack【常考】
@@ -211,7 +217,8 @@ True False False
 | `pop()` | `3` | `[5]` |
 | `get_min()` | `5` | `[5]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：每次掃一遍**（`get_min` O(n)，其他 O(1)）
 
@@ -274,6 +281,8 @@ MinStack 3 7 3 5 5
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 9.4 用兩個 stack 做 queue【常考】
@@ -297,7 +306,8 @@ MinStack 3 7 3 5 5
 | `pop()` | `4` |
 | `empty()` | `True` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：push 時倒過去再倒回來**（`push` O(n)，`pop`、`peek` O(1)）
 
@@ -369,6 +379,8 @@ MyQueue [1, 1, 2] 3 4 True
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 9.5 後綴運算式求值【常考】
@@ -387,7 +399,8 @@ MyQueue [1, 1, 2] 3 4 True
 | `["4", "13", "5", "/", "+"]` | `4 + 13 / 5` | `6` |
 | `["6", "-4", "/"]` | `6 / -4` | `-1` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：stack + if**（面試的主解；O(n) 時間、O(n) 空間）
 
@@ -451,3 +464,5 @@ for tokens in examples:
 22 22
 ```
 <!-- /output -->
+
+</details>
