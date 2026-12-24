@@ -10,8 +10,8 @@
 | 5.6 | [找出缺少的數字](#56-找出缺少的數字常考) | 【常考】 |
 | 5.7 | [把零移到最後](#57-把零移到最後常考) | 【常考】 |
 | 5.8 | [找出現最多次的元素](#58-找出現最多次的元素常考) | 【常考】 |
-| 5.9 | [最大連續子陣列和](#59-最大連續子陣列和加分) | 【加分】 |
-| 5.10 | [買賣股票的最佳時機](#510-買賣股票的最佳時機常考) | 【常考】 |
+| 5.9 | [買賣股票的最佳時機](#59-買賣股票的最佳時機常考) | 【常考】 |
+| 5.10 | [最大連續子陣列和](#510-最大連續子陣列和加分) | 【加分】 |
 | 5.11 | [三數之和](#511-三數之和加分) | 【加分】 |
 
 ---
@@ -32,7 +32,8 @@
 | `[-5]` | `(-5, -5)` |
 | `[]` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建**（O(n) 時間、O(1) 空間）
 
@@ -73,6 +74,8 @@ for nums in ([3, 7, 1, 9, 4], [-5], [-3, -8, -1], []):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.2 找第二大的數【常考】
@@ -91,7 +94,8 @@ for nums in ([3, 7, 1, 9, 4], [-5], [-3, -8, -1], []):
 | `[5, 5, 3]` | `3` | 5 是最大，第二大的「不同的值」是 3 |
 | `[5, 5]` | `None` | 只有一種值 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：去重複再排序**（O(n log n) 時間、O(n) 空間）
 
@@ -134,6 +138,8 @@ for nums in ([3, 7, 1, 9, 4], [5, 5, 3], [5, 9, 9, 7], [-3, -8, -1], [5, 5], [])
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.3 去除重複但保留順序【常考】
@@ -152,7 +158,8 @@ for nums in ([3, 7, 1, 9, 4], [5, 5, 3], [5, 9, 9, 7], [-3, -8, -1], [5, 5], [])
 | `[2, 2, 2]` | `[2]` |
 | `[]` | `[]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建**（O(n) 時間、O(n) 空間）
 
@@ -199,6 +206,8 @@ for nums in ([3, 1, 3, 2, 1], ["b", "a", "b", "c"], [2, 2, 2], []):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.4 兩數之和【常考】
@@ -218,7 +227,8 @@ for nums in ([3, 1, 3, 2, 1], ["b", "a", "b", "c"], [2, 2, 2], []):
 | `nums = [3, 3], target = 6` | `[0, 1]` |
 | `nums = [1, 2], target = 7` | `None` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：暴力，每一對都試**（O(n²) 時間、O(1) 空間）
 
@@ -259,6 +269,8 @@ for nums, target in cases:
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.5 合併兩個已排序的陣列【常考】
@@ -276,7 +288,8 @@ for nums, target in cases:
 | `a = [1, 3, 5], b = [2, 4, 6, 8]` | `[1, 2, 3, 4, 5, 6, 8]` |
 | `a = [], b = [1, 2]` | `[1, 2]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建**（O((m + n) log(m + n)) 時間、O(m + n) 空間）
 
@@ -317,6 +330,8 @@ for a, b in (([1, 3, 5], [2, 4, 6, 8]), ([1, 2, 2], [2, 3]), ([], [1, 2]), ([], 
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.6 找出缺少的數字【常考】
@@ -335,7 +350,8 @@ for a, b in (([1, 3, 5], [2, 4, 6, 8]), ([1, 2, 2], [2, 3]), ([], [1, 2]), ([], 
 | `[2, 3]` | `1` | n = 3 |
 | `[]` | `1` | n = 1 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：set**（O(n) 時間、O(n) 空間）
 
@@ -370,6 +386,8 @@ for nums in ([3, 1, 5, 2], [2, 3], [1, 2], []):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.7 把零移到最後【常考】
@@ -388,7 +406,8 @@ for nums in ([3, 1, 5, 2], [2, 3], [1, 2], []):
 | `[0, 0, 1]` | `[1, 0, 0]` |
 | `[1, 2]` | `[1, 2]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：建新 list**（O(n) 時間、O(n) 空間）
 
@@ -422,6 +441,8 @@ None [1, 3, 12, 0, 0]
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 5.8 找出現最多次的元素【常考】
@@ -440,7 +461,8 @@ None [1, 3, 12, 0, 0]
 | `[2, 1, 1, 2]` | `2` | 1 和 2 都出現 2 次，2 先出現 |
 | `[]` | `None` | |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **用內建：`Counter`**（O(n) 時間、O(k) 空間，k 是不同元素的個數）
 
@@ -497,13 +519,75 @@ for nums in ([1, 3, 2, 3, 1, 3], [2, 1, 1, 2], ["a", "b", "b"], []):
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 5.9 最大連續子陣列和【加分】
+## 5.9 買賣股票的最佳時機【常考】
 
-<!-- solution: ch05_09_max_subarray -->
+<!-- solution: ch05_09_best_time_to_buy_sell_stock -->
 
-> 練習：[`practice/ch05_09_max_subarray.py`](practice/ch05_09_max_subarray.py) · 自我檢查：`python3 scripts/check.py ch05_09`
+> 練習：[`practice/ch05_09_best_time_to_buy_sell_stock.py`](practice/ch05_09_best_time_to_buy_sell_stock.py) · 自我檢查：`python3 scripts/check.py ch05_09`
+
+### 題目
+
+`prices[i]` 是第 i 天的股價。只能買一次、賣一次，而且要先買才能賣。回傳最多能賺多少；怎麼買賣都賺不到錢就回傳 0。（LeetCode 121）
+
+| 輸入 | 輸出 | 說明 |
+|---|---|---|
+| `[7, 1, 5, 3, 6, 4]` | `5` | 用 1 買、用 6 賣 |
+| `[7, 6, 4, 3, 1]` | `0` | 一路跌，不買 |
+| `[]` | `0` | |
+
+<details>
+<summary>解法</summary>
+
+**最直覺：每一天買、之後的每一天賣，全部試過**（O(n²) 時間、O(1) 空間）
+
+```python
+def max_profit_brute(prices):
+    best = 0
+    for i in range(len(prices)):
+        for j in range(i + 1, len(prices)):
+            best = max(best, prices[j] - prices[i])
+    return best
+```
+
+**解法：走一次，記住到今天為止的最低價**（面試的主解；O(n) 時間、O(1) 空間）
+
+```python
+def max_profit(prices):
+    lowest = float("inf")
+    best = 0
+    for p in prices:
+        lowest = min(lowest, p)
+        best = max(best, p - lowest)
+    return best
+```
+
+```python
+for prices in ([7, 1, 5, 3, 6, 4], [7, 6, 4, 3, 1], [], [5]):
+    print(prices, max_profit_brute(prices), max_profit(prices))
+```
+
+<!-- output -->
+```text
+[7, 1, 5, 3, 6, 4] 5 5
+[7, 6, 4, 3, 1] 0 0
+[] 0 0
+[5] 0 0
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 5.10 最大連續子陣列和【加分】
+
+<!-- solution: ch05_10_max_subarray -->
+
+> 練習：[`practice/ch05_10_max_subarray.py`](practice/ch05_10_max_subarray.py) · 自我檢查：`python3 scripts/check.py ch05_10`
 
 ### 題目
 
@@ -515,7 +599,8 @@ for nums in ([1, 3, 2, 3, 1, 3], [2, 1, 1, 2], ["a", "b", "b"], []):
 | `[5, 4, -1, 7, 8]` | `23` | 整段 |
 | `[-3, -1, -2]` | `-1` | 全負數時取最大的一個 |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：暴力**（O(n²) 時間、O(1) 空間）
 
@@ -555,62 +640,7 @@ for nums in ([-2, 1, -3, 4, -1, 2, 1, -5, 4], [5, 4, -1, 7, 8], [-3, -1, -2]):
 ```
 <!-- /output -->
 
----
-
-## 5.10 買賣股票的最佳時機【常考】
-
-<!-- solution: ch05_10_best_time_to_buy_sell_stock -->
-
-> 練習：[`practice/ch05_10_best_time_to_buy_sell_stock.py`](practice/ch05_10_best_time_to_buy_sell_stock.py) · 自我檢查：`python3 scripts/check.py ch05_10`
-
-### 題目
-
-`prices[i]` 是第 i 天的股價。只能買一次、賣一次，而且要先買才能賣。回傳最多能賺多少；怎麼買賣都賺不到錢就回傳 0。（LeetCode 121）
-
-| 輸入 | 輸出 | 說明 |
-|---|---|---|
-| `[7, 1, 5, 3, 6, 4]` | `5` | 用 1 買、用 6 賣 |
-| `[7, 6, 4, 3, 1]` | `0` | 一路跌，不買 |
-| `[]` | `0` | |
-
-### 解法
-
-**最直覺：每一天買、之後的每一天賣，全部試過**（O(n²) 時間、O(1) 空間）
-
-```python
-def max_profit_brute(prices):
-    best = 0
-    for i in range(len(prices)):
-        for j in range(i + 1, len(prices)):
-            best = max(best, prices[j] - prices[i])
-    return best
-```
-
-**解法：走一次，記住到今天為止的最低價**（面試的主解；O(n) 時間、O(1) 空間）
-
-```python
-def max_profit(prices):
-    lowest = float("inf")
-    best = 0
-    for p in prices:
-        lowest = min(lowest, p)
-        best = max(best, p - lowest)
-    return best
-```
-
-```python
-for prices in ([7, 1, 5, 3, 6, 4], [7, 6, 4, 3, 1], [], [5]):
-    print(prices, max_profit_brute(prices), max_profit(prices))
-```
-
-<!-- output -->
-```text
-[7, 1, 5, 3, 6, 4] 5 5
-[7, 6, 4, 3, 1] 0 0
-[] 0 0
-[5] 0 0
-```
-<!-- /output -->
+</details>
 
 ---
 
@@ -630,7 +660,8 @@ for prices in ([7, 1, 5, 3, 6, 4], [7, 6, 4, 3, 1], [], [5]):
 | `[0, 1, 1]` | `[]` |
 | `[0, 0, 0, 0]` | `[[0, 0, 0]]` |
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **最直覺：三層迴圈，用 set 去掉重複**（O(n³) 時間、O(答案的組數) 空間）
 
@@ -685,3 +716,5 @@ for nums in ([-1, 0, 1, 2, -1, -4], [0, 1, 1], [0, 0, 0, 0], [-2, 0, 0, 2, 2]):
 [-2, 0, 0, 2, 2] [[-2, 0, 2]] [[-2, 0, 2]]
 ```
 <!-- /output -->
+
+</details>
