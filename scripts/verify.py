@@ -64,10 +64,13 @@ HEADING = re.compile(r"^(#{1,6})\s")
 OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
-PARTS = ["題目", "解法"]
+PARTS = ["題目"]
+OLD_PARTS = ["題目", "解法"]
+FOLDS = (["解法"], ["解法", "變化題"])
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
 PART_HEADING = re.compile(r"^###\s+(.+?)\s*$")
+SUMMARY_LINE = re.compile(r"^<summary>(.+)</summary>\s*$")
 LABEL_LINE = re.compile(r"^\*\*[^*]+\*\*(（[^）]*）)?$")
 
 # Runs one block: preload the solution module, then exec the block as main.py.
@@ -374,23 +377,31 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
         where = f"{rel}:{s + 1}"
         if not PRIORITY.search(lines[s]):
             failures.append(f"{where}: problem heading needs 【必考】, 【常考】 or 【加分】")
-        if [h for _, h in heads] != PARTS:
-            failures.append(f"{where}: headings should be {PARTS}, found {[h for _, h in heads]}")
+        names = [h for _, h in heads]
+        if names == OLD_PARTS:  # transitional: chapters not converted yet
+            body_start = heads[1][0] + 1
+        elif names == PARTS:
+            folds = [SUMMARY_LINE.match(lines[i].strip()).group(1) for i in range(s, e)
+                     if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
+            if folds not in FOLDS:
+                failures.append(f"{where}: after 題目 come the folds 解法 and, optionally, 變化題; found {folds}")
+            body_start = next((i for i in range(heads[0][0], e) if not fence_line[i] and lines[i].strip() == "<details>"), e)
+        else:
+            failures.append(f"{where}: the only heading should be {PARTS}, found {names}")
             continue
-        code_start = heads[1][0] + 1
-        code_end = next((i for i in range(code_start, e) if not fence_line[i] and lines[i].strip() == "---"), e)
-        for i in range(code_start, code_end):
+        for i in range(body_start, e):
             text = lines[i].strip()
             if fence_line[i]:
                 m = FENCE_OPEN.match(lines[i])
                 if m and not (i == 0 or fence_line[i - 1]):
                     prev = next((lines[k].strip() for k in range(i - 1, s, -1) if lines[k].strip()), "")
                     if m.group(2).lower() != "python" and prev != OUTPUT_BEGIN:
-                        failures.append(f"{rel}:{i + 1}: 解法 should only hold python blocks and their output")
+                        failures.append(f"{rel}:{i + 1}: 解法 and 變化題 should only hold python blocks and their output")
                 continue
-            if not text or LABEL_LINE.match(text) or text in (OUTPUT_BEGIN, OUTPUT_END) or MARKER.match(text):
+            if (not text or LABEL_LINE.match(text) or text in (OUTPUT_BEGIN, OUTPUT_END, "<details>", "</details>", "---")
+                    or MARKER.match(text) or SUMMARY_LINE.match(text)):
                 continue
-            failures.append(f"{rel}:{i + 1}: 解法 should only hold labels, code and output (no prose, no folds): {text[:40]}")
+            failures.append(f"{rel}:{i + 1}: 解法 and 變化題 should only hold labels, code and output (no prose): {text[:40]}")
 
 
 # --------------------------------------------------------------------------- links

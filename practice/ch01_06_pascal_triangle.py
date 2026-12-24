@@ -1,4 +1,4 @@
-"""1.5 巴斯卡三角形【常考】
+"""1.6 巴斯卡三角形【常考】
 
 pascal_rows(n) 回傳前 n 行（每行是一個 list）：
 每行頭尾是 1，中間每個數字是上一行「左上 + 右上」。
@@ -19,7 +19,7 @@ print_pascal(5)（· 代表空格）
 print_pascal 假設 n <= 5（數字都是一位數才排得整齊）。n = 0 時回傳 []、什麼都不印。
 
 講義：01-patterns.md
-自我檢查：python3 scripts/check.py ch01_05
+自我檢查：python3 scripts/check.py ch01_06
 """
 
 

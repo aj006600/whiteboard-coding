@@ -6,8 +6,8 @@
 | 1.2 | [置中金字塔](#12-置中金字塔必考) | 【必考】 |
 | 1.3 | [空心直角三角形](#13-空心直角三角形必考) | 【必考】 |
 | 1.4 | [數字三角形](#14-數字三角形必考) | 【必考】 |
-| 1.5 | [巴斯卡三角形](#15-巴斯卡三角形常考) | 【常考】 |
-| 1.6 | [九九乘法表](#16-九九乘法表必考) | 【必考】 |
+| 1.5 | [九九乘法表](#15-九九乘法表必考) | 【必考】 |
+| 1.6 | [巴斯卡三角形](#16-巴斯卡三角形常考) | 【常考】 |
 
 ---
 
@@ -32,9 +32,10 @@
 
 <!-- /gen -->
 
-變化題：倒過來的、靠右對齊的版本，在解法的最後。
+變化題：倒過來的、靠右對齊的版本。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
 
@@ -81,6 +82,11 @@ right_triangle_mul(5)
 ```
 <!-- /output -->
 
+</details>
+
+<details>
+<summary>變化題</summary>
+
 **變化題 1：倒直角三角形**（O(n²) 時間、O(n) 空間）
 
 ```python
@@ -119,6 +125,8 @@ right_aligned_mul(4)
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 1.2 置中金字塔【必考】
@@ -142,9 +150,10 @@ right_aligned_mul(4)
 
 <!-- /gen -->
 
-變化題：倒金字塔、菱形（金字塔接上少一行的倒金字塔），在解法的最後。
+變化題：倒金字塔、菱形（金字塔接上少一行的倒金字塔）。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
 
@@ -193,6 +202,11 @@ pyramid_mul(5)
 ```
 <!-- /output -->
 
+</details>
+
+<details>
+<summary>變化題</summary>
+
 **變化題：倒金字塔**（O(n²) 時間、O(n) 空間）
 
 ```python
@@ -236,6 +250,8 @@ diamond_mul(4)
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 1.3 空心直角三角形【必考】
@@ -260,9 +276,10 @@ diamond_mul(4)
 
 <!-- /gen -->
 
-變化題：正方形與空心正方形，在解法的最後。
+變化題：正方形與空心正方形。
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：巢狀迴圈，每一格判斷**（O(n²) 時間、O(1) 空間）
 
@@ -319,6 +336,11 @@ hollow_triangle_mul(6)
 ```
 <!-- /output -->
 
+</details>
+
+<details>
+<summary>變化題</summary>
+
 **變化題：正方形與空心正方形**（O(n²) 時間、O(n) 空間）
 
 ```python
@@ -357,6 +379,8 @@ hollow_square_mul(2)
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
 ## 1.4 數字三角形【必考】
@@ -380,7 +404,8 @@ hollow_square_mul(2)
 
 <!-- /gen -->
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
 
@@ -429,13 +454,84 @@ number_triangle_accumulate(4)
 ```
 <!-- /output -->
 
+</details>
+
 ---
 
-## 1.5 巴斯卡三角形【常考】
+## 1.5 九九乘法表【必考】
 
-<!-- solution: ch01_05_pascal_triangle -->
+<!-- solution: ch01_05_multiplication_table -->
 
-> 練習：[`practice/ch01_05_pascal_triangle.py`](practice/ch01_05_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_05`
+> 練習：[`practice/ch01_05_multiplication_table.py`](practice/ch01_05_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_05`
+
+### 題目
+
+印出下三角形的乘法表：第 i 行印出 1×i 到 i×i，項目之間用一個空格隔開，行尾不要有空格。n 預設是 9。n = 4 時要印出：
+
+<!-- gen: printed(multiplication_table_join(4)) -->
+
+```text
+1x1=1
+1x2=2 2x2=4
+1x3=3 2x3=6 3x3=9
+1x4=4 2x4=8 3x4=12 4x4=16
+```
+
+<!-- /gen -->
+
+<details>
+<summary>解法</summary>
+
+**解法一：巢狀迴圈，用 `end` 控制空格和換行**（O(n²) 時間、O(1) 空間）
+
+```python
+def multiplication_table_loop(n=9):
+    for i in range(1, n + 1):
+        for j in range(1, i + 1):
+            if j < i:
+                print(f"{j}x{i}={j * i}", end=" ")
+            else:
+                print(f"{j}x{i}={j * i}")
+```
+
+**解法二：每行先組成 list，再 `join`**（O(n²) 時間、O(n) 空間）
+
+```python
+def multiplication_table_join(n=9):
+    for i in range(1, n + 1):
+        row = []
+        for j in range(1, i + 1):
+            row.append(f"{j}x{i}={j * i}")
+        print(" ".join(row))
+```
+
+```python
+multiplication_table_loop()
+```
+
+<!-- output -->
+```text
+1x1=1
+1x2=2 2x2=4
+1x3=3 2x3=6 3x3=9
+1x4=4 2x4=8 3x4=12 4x4=16
+1x5=5 2x5=10 3x5=15 4x5=20 5x5=25
+1x6=6 2x6=12 3x6=18 4x6=24 5x6=30 6x6=36
+1x7=7 2x7=14 3x7=21 4x7=28 5x7=35 6x7=42 7x7=49
+1x8=8 2x8=16 3x8=24 4x8=32 5x8=40 6x8=48 7x8=56 8x8=64
+1x9=9 2x9=18 3x9=27 4x9=36 5x9=45 6x9=54 7x9=63 8x9=72 9x9=81
+```
+<!-- /output -->
+
+</details>
+
+---
+
+## 1.6 巴斯卡三角形【常考】
+
+<!-- solution: ch01_06_pascal_triangle -->
+
+> 練習：[`practice/ch01_06_pascal_triangle.py`](practice/ch01_06_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_06`
 
 ### 題目
 
@@ -463,7 +559,8 @@ print(pascal_rows(5))
 
 <!-- /gen -->
 
-### 解法
+<details>
+<summary>解法</summary>
 
 **解法一：由上一行推出下一行**（O(n²) 時間、O(n²) 空間）
 
@@ -512,68 +609,4 @@ True
 ```
 <!-- /output -->
 
----
-
-## 1.6 九九乘法表【必考】
-
-<!-- solution: ch01_06_multiplication_table -->
-
-> 練習：[`practice/ch01_06_multiplication_table.py`](practice/ch01_06_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_06`
-
-### 題目
-
-印出下三角形的乘法表：第 i 行印出 1×i 到 i×i，項目之間用一個空格隔開，行尾不要有空格。n 預設是 9。n = 4 時要印出：
-
-<!-- gen: printed(multiplication_table_join(4)) -->
-
-```text
-1x1=1
-1x2=2 2x2=4
-1x3=3 2x3=6 3x3=9
-1x4=4 2x4=8 3x4=12 4x4=16
-```
-
-<!-- /gen -->
-
-### 解法
-
-**解法一：巢狀迴圈，用 `end` 控制空格和換行**（O(n²) 時間、O(1) 空間）
-
-```python
-def multiplication_table_loop(n=9):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            if j < i:
-                print(f"{j}x{i}={j * i}", end=" ")
-            else:
-                print(f"{j}x{i}={j * i}")
-```
-
-**解法二：每行先組成 list，再 `join`**（O(n²) 時間、O(n) 空間）
-
-```python
-def multiplication_table_join(n=9):
-    for i in range(1, n + 1):
-        row = []
-        for j in range(1, i + 1):
-            row.append(f"{j}x{i}={j * i}")
-        print(" ".join(row))
-```
-
-```python
-multiplication_table_loop()
-```
-
-<!-- output -->
-```text
-1x1=1
-1x2=2 2x2=4
-1x3=3 2x3=6 3x3=9
-1x4=4 2x4=8 3x4=12 4x4=16
-1x5=5 2x5=10 3x5=15 4x5=20 5x5=25
-1x6=6 2x6=12 3x6=18 4x6=24 5x6=30 6x6=36
-1x7=7 2x7=14 3x7=21 4x7=28 5x7=35 6x7=42 7x7=49
-1x8=8 2x8=16 3x8=24 4x8=32 5x8=40 6x8=48 7x8=56 8x8=64
-1x9=9 2x9=18 3x9=27 4x9=36 5x9=45 6x9=54 7x9=63 8x9=72 9x9=81
-```
-<!-- /output -->
+</details>
