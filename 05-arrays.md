@@ -12,10 +12,9 @@
 | 5.6 | [找出缺少的數字](#56-找出缺少的數字常考) | 【常考】 | 1 到 n 的總和減掉實際總和；n 是 `len(nums) + 1` |
 | 5.7 | [把零移到最後](#57-把零移到最後常考) | 【常考】 | `slow` 指向下一個非零要放的位置，`fast` 遇到非零就交換過去 |
 | 5.8 | [找出現最多次的元素](#58-找出現最多次的元素常考) | 【常考】 | dict 計數走一次，再找次數最多的；同票用 `>` 才會留下先出現的 |
-| 5.9 | [反轉陣列](#59-反轉陣列常考) | 【常考】 | 左右兩端交換往中間走，`left < right` 就停 |
-| 5.10 | [最大連續子陣列和](#510-最大連續子陣列和加分) | 【加分】 | Kadane：前面累積的和如果是負的，就從自己重新開始 |
-| 5.11 | [買賣股票的最佳時機](#511-買賣股票的最佳時機常考) | 【常考】 | 走一次，記住到今天為止的最低價，今天賣的利潤 = 今天價格 - 最低價；初始值用無限大不用 0 |
-| 5.12 | [三數之和](#512-三數之和加分) | 【加分】 | 排序後固定一個數，另外兩個用左右雙指標；一樣的數字跳過才不會重複 |
+| 5.9 | [最大連續子陣列和](#59-最大連續子陣列和加分) | 【加分】 | Kadane：前面累積的和如果是負的，就從自己重新開始 |
+| 5.10 | [買賣股票的最佳時機](#510-買賣股票的最佳時機常考) | 【常考】 | 走一次，記住到今天為止的最低價，今天賣的利潤 = 今天價格 - 最低價；初始值用無限大不用 0 |
+| 5.11 | [三數之和](#511-三數之和加分) | 【加分】 | 排序後固定一個數，另外兩個用左右雙指標；一樣的數字跳過才不會重複 |
 
 ---
 
@@ -1620,200 +1619,11 @@ print(max(counts, key=counts.get))
 
 ---
 
-## 5.9 反轉陣列【常考】
+## 5.9 最大連續子陣列和【加分】
 
-<!-- solution: ch05_09_reverse_array -->
+<!-- solution: ch05_09_max_subarray -->
 
-> 練習：[`practice/ch05_09_reverse_array.py`](practice/ch05_09_reverse_array.py) · 自我檢查：`python3 scripts/check.py ch05_09`
-
-### 題目
-
-把 list 前後顛倒。常見的要求是**不用內建、原地修改**。
-
-| 輸入 | 輸出 |
-|---|---|
-| `[1, 2, 3, 4, 5]` | `[5, 4, 3, 2, 1]` |
-| `[1, 2]` | `[2, 1]` |
-| `[]` | `[]` |
-
-### 解法
-
-**用內建：切片**
-
-```python
-def reverse_array_builtin(nums):
-    return nums[::-1]
-```
-
-**不用內建：原地，左右交換**
-
-```python
-def reverse_array_in_place(nums):
-    left, right = 0, len(nums) - 1
-    while left < right:
-        nums[left], nums[right] = nums[right], nums[left]
-        left += 1
-        right -= 1
-```
-
-```python
-nums = [1, 2, 3, 4, 5]
-print(reverse_array_builtin(nums), nums)
-print(reverse_array_in_place(nums), nums)
-```
-
-<!-- output -->
-```text
-[5, 4, 3, 2, 1] [1, 2, 3, 4, 5]
-None [5, 4, 3, 2, 1]
-```
-<!-- /output -->
-
-<details>
-<summary>該反問的邊界</summary>
-
-| 問什麼 | 為什麼要問 | 沒得問時的假設 |
-|---|---|---|
-| 可以用 `[::-1]`、`reverse()`、`reversed()` 嗎？ | 可以的話一行就好 | 兩版都寫 |
-| 原地修改，還是回傳新的？ | `[::-1]` 是新的，`reverse()` 是原地 | 不用內建的版本原地修改 |
-
-三個內建的差別：
-
-| 寫法 | 原本的 list | 回傳 |
-|---|---|---|
-| `nums[::-1]` | 不變 | 新的 list |
-| `nums.reverse()` | 被反轉 | `None` |
-| `reversed(nums)` | 不變 | iterator，要 `list(...)` 才是 list |
-
-</details>
-
-<details>
-<summary>規律與做法</summary>
-
-- `left` 從頭、`right` 從尾開始。
-- 交換 `nums[left]`、`nums[right]`，然後 `left` 往右、`right` 往左。
-- `left < right` 時才換；兩個碰到或交錯就停。換的次數是 n // 2。
-
-</details>
-
-<details>
-<summary>複雜度</summary>
-
-| 寫法 | 時間 | 空間 |
-|---|---|---|
-| `nums[::-1]` | O(n) | O(n)（新的 list） |
-| 原地交換 | O(n)（交換 n / 2 次） | O(1) |
-
-**一句話怎麼講**：「左右兩個指標往中間交換，只走一半，時間 O(n)，原地做所以空間 O(1)。」
-
-</details>
-
-<details>
-<summary>常見錯誤</summary>
-
-**錯誤 1：走完整個 list**
-
-```python
-def reverse_full_wrong(nums):
-    n = len(nums)
-    for i in range(n):
-        nums[i], nums[n - 1 - i] = nums[n - 1 - i], nums[i]
-
-nums = [1, 2, 3, 4, 5]
-reverse_full_wrong(nums)
-print(nums)
-```
-
-<!-- output -->
-```text
-[1, 2, 3, 4, 5]
-```
-<!-- /output -->
-
-前半段換過去，後半段又換回來，等於反轉了兩次，回到原樣。`range(n // 2)` 才對。
-
-**錯誤 2：接 `reverse()` 的回傳值**
-
-```python
-nums = [1, 2, 3]
-result = nums.reverse()
-print(result, nums)
-```
-
-<!-- output -->
-```text
-None [3, 2, 1]
-```
-<!-- /output -->
-
-`reverse()` 原地修改、回傳 `None`。
-
-</details>
-
-<details>
-<summary>追問與變化題</summary>
-
-**追問 1：把 list 往右旋轉 k 步？**（`[1, 2, 3, 4, 5]`，k = 2 → `[4, 5, 1, 2, 3]`）
-
-反轉三次：整個反轉，再分別反轉前 k 個和後面的。先把反轉寫成可以指定範圍的版本：
-
-```python
-def reverse_range(nums, left, right):
-    while left < right:
-        nums[left], nums[right] = nums[right], nums[left]
-        left += 1
-        right -= 1
-
-def rotate_right(nums, k):
-    n = len(nums)
-    k = k % n
-    reverse_range(nums, 0, n - 1)
-    reverse_range(nums, 0, k - 1)
-    reverse_range(nums, k, n - 1)
-
-nums = [1, 2, 3, 4, 5]
-rotate_right(nums, 2)
-print(nums)
-```
-
-<!-- output -->
-```text
-[4, 5, 1, 2, 3]
-```
-<!-- /output -->
-
-`k % n` 處理 k 比長度大的情況。時間 O(n)、空間 O(1)。可以用內建的話，`nums[-k:] + nums[:-k]` 最直接。
-
-**追問 2：可以用 `for` 迴圈寫嗎？**
-
-可以，只跑前一半：
-
-```python
-def reverse_with_for(nums):
-    n = len(nums)
-    for i in range(n // 2):
-        nums[i], nums[n - 1 - i] = nums[n - 1 - i], nums[i]
-
-nums = [1, 2, 3, 4, 5]
-reverse_with_for(nums)
-print(nums)
-```
-
-<!-- output -->
-```text
-[5, 4, 3, 2, 1]
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 5.10 最大連續子陣列和【加分】
-
-<!-- solution: ch05_10_max_subarray -->
-
-> 練習：[`practice/ch05_10_max_subarray.py`](practice/ch05_10_max_subarray.py) · 自我檢查：`python3 scripts/check.py ch05_10`
+> 練習：[`practice/ch05_09_max_subarray.py`](practice/ch05_09_max_subarray.py) · 自我檢查：`python3 scripts/check.py ch05_09`
 
 ### 題目
 
@@ -1962,11 +1772,11 @@ print(total, (s, e), nums[s:e + 1])
 
 ---
 
-## 5.11 買賣股票的最佳時機【常考】
+## 5.10 買賣股票的最佳時機【常考】
 
-<!-- solution: ch05_11_best_time_to_buy_sell_stock -->
+<!-- solution: ch05_10_best_time_to_buy_sell_stock -->
 
-> 練習：[`practice/ch05_11_best_time_to_buy_sell_stock.py`](practice/ch05_11_best_time_to_buy_sell_stock.py) · 自我檢查：`python3 scripts/check.py ch05_11`
+> 練習：[`practice/ch05_10_best_time_to_buy_sell_stock.py`](practice/ch05_10_best_time_to_buy_sell_stock.py) · 自我檢查：`python3 scripts/check.py ch05_10`
 
 ### 題目
 
@@ -2132,7 +1942,7 @@ print(max_profit_many([7, 1, 5, 3, 6, 4]), max_profit_many([1, 2, 3, 4, 5]))
 ```
 <!-- /output -->
 
-**追問 2：跟 5.10 最大連續子陣列和有什麼關係？**
+**追問 2：跟 5.9 最大連續子陣列和有什麼關係？**
 
 把每天的漲跌算出來（今天減昨天），「第 i 天買、第 j 天賣的利潤」剛好是這段漲跌的總和。所以這題就是漲跌陣列的最大連續子陣列和，再跟 0 取大的：
 
@@ -2159,11 +1969,11 @@ print(max_profit_kadane([7, 1, 5, 3, 6, 4]), max_profit_kadane([7, 6, 4, 3, 1]))
 
 ---
 
-## 5.12 三數之和【加分】
+## 5.11 三數之和【加分】
 
-<!-- solution: ch05_12_three_sum -->
+<!-- solution: ch05_11_three_sum -->
 
-> 練習：[`practice/ch05_12_three_sum.py`](practice/ch05_12_three_sum.py) · 自我檢查：`python3 scripts/check.py ch05_12`
+> 練習：[`practice/ch05_11_three_sum.py`](practice/ch05_11_three_sum.py) · 自我檢查：`python3 scripts/check.py ch05_11`
 
 ### 題目
 

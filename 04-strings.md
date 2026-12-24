@@ -4,7 +4,7 @@
 
 | # | 題目 | 優先級 | 一句話 |
 |---|---|---|---|
-| 4.1 | [反轉字串](#41-反轉字串常考) | 【常考】 | 內建用 `s[::-1]`；不用內建就轉 list、左右指標交換、再 `join` |
+| 4.1 | [反轉字串與陣列](#41-反轉字串與陣列常考) | 【常考】 | 內建用 `[::-1]`；不用內建就左右指標交換往中間走，`left < right` 就停；字串要先轉 list 再 `join`，陣列原地換 |
 | 4.2 | [判斷回文](#42-判斷回文常考) | 【常考】 | 左右指標往中間比，一有不同就回傳 False；先問大小寫和標點算不算 |
 | 4.3 | [統計每個字元出現次數](#43-統計每個字元出現次數常考) | 【常考】 | `counts[ch] = counts.get(ch, 0) + 1`；內建用 `Counter` |
 | 4.4 | [判斷兩個字串是否為相同字母重排](#44-判斷兩個字串是否為相同字母重排常考) | 【常考】 | 排序後相等（O(n log n)），或計數後相等（O(n)）；不能只比 set |
@@ -77,7 +77,7 @@ print(chars, "".join(chars))
 
 ---
 
-## 4.1 反轉字串【常考】
+## 4.1 反轉字串與陣列【常考】
 
 <!-- solution: ch04_01_reverse_string -->
 
@@ -85,25 +85,32 @@ print(chars, "".join(chars))
 
 ### 題目
 
-回傳把字串 `s` 前後反過來的新字串。
+1. **反轉字串**：回傳把字串 `s` 前後反過來的新字串。
+2. **反轉陣列**：把 list `nums` 前後顛倒，**不用內建、原地修改**，不回傳。
 
-| 輸入 | 輸出 |
+| 反轉字串 | 輸出 |
 |---|---|
 | `"hello"` | `"olleh"` |
 | `"ab"` | `"ba"` |
 | `"a"` | `"a"` |
 | `""` | `""` |
 
+| 反轉陣列 | 改完的 `nums` |
+|---|---|
+| `[1, 2, 3, 4, 5]` | `[5, 4, 3, 2, 1]` |
+| `[1, 2]` | `[2, 1]` |
+| `[]` | `[]` |
+
 ### 解法
 
-**用內建**（面試官沒禁止時）
+**字串，用內建**（面試官沒禁止時）
 
 ```python
 def reverse_builtin(s):
     return s[::-1]
 ```
 
-**解法一：從後往前接**（最直覺）
+**字串，解法一：從後往前接**（最直覺）
 
 ```python
 def reverse_loop(s):
@@ -113,7 +120,7 @@ def reverse_loop(s):
     return result
 ```
 
-**解法二：左右指標交換**（不用內建、也不靠 `+=`）
+**字串，解法二：左右指標交換**（不用內建、也不靠 `+=`）
 
 ```python
 def reverse_two_pointers(s):
@@ -140,10 +147,34 @@ for s in ["hello", "ab", "a", ""]:
 ```
 <!-- /output -->
 
+**陣列，不用內建：原地，左右交換**
+
+```python
+def reverse_array_in_place(nums):
+    left, right = 0, len(nums) - 1
+    while left < right:
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1
+        right -= 1
+```
+
+```python
+nums = [1, 2, 3, 4, 5]
+print(reverse_builtin(nums), nums)
+print(reverse_array_in_place(nums), nums)
+```
+
+<!-- output -->
+```text
+[5, 4, 3, 2, 1] [1, 2, 3, 4, 5]
+None [5, 4, 3, 2, 1]
+```
+<!-- /output -->
+
 <details>
 <summary>容易看錯的地方</summary>
 
-- 這題是**回傳新字串**。LeetCode 344 給的是字元的 list，要**原地**反轉、不回傳東西，寫法不同（見追問 1）。
+- 字串是**回傳新字串**；陣列是**原地**反轉、不回傳東西。LeetCode 344 給的是字元的 list，也是原地反轉，就是第 2 小題。
 - 反轉的是整串字元，不是單字順序（單字順序是 [4.7](#47-反轉句子裡的單字順序常考)）。
 
 </details>
@@ -153,9 +184,17 @@ for s in ["hello", "ab", "a", ""]:
 
 | 問什麼 | 為什麼要問 | 沒得問時的假設 |
 |---|---|---|
-| 可以用 `s[::-1]` 或 `reversed()` 嗎？ | 可以的話一行結束；通常會被要求自己寫 | 兩種都寫 |
-| 給的是字串還是字元 list？要原地改嗎？ | 字串不能原地改 | 字串，回傳新的 |
-| 空字串、一個字元？ | 迴圈要能跑 0 次 | 原樣回傳 |
+| 可以用 `[::-1]`、`reversed()`、`reverse()` 嗎？ | 可以的話一行結束；通常會被要求自己寫 | 兩種都寫 |
+| 給的是字串還是 list？要原地改嗎？ | 字串不能原地改；list 的 `[::-1]` 是新的，`reverse()` 是原地 | 字串回傳新的；list 原地改 |
+| 空字串、空 list、只有一個？ | 迴圈要能跑 0 次 | 原樣 |
+
+三個內建的差別：
+
+| 寫法 | 原本的 list | 回傳 |
+|---|---|---|
+| `nums[::-1]` | 不變 | 新的 list |
+| `nums.reverse()` | 被反轉 | `None` |
+| `reversed(nums)` | 不變 | iterator，要 `list(...)` 才是 list |
 
 </details>
 
@@ -166,10 +205,15 @@ for s in ["hello", "ab", "a", ""]:
 - **從後往前接**：`i` 從 `n - 1` 走到 `0`，依序接上 `s[i]`。`range(n - 1, -1, -1)` 的結尾寫 `-1` 才會包含 0。
 - **左右指標交換**：`left` 從頭、`right` 從尾，交換後往中間走，`left < right` 時才繼續。字串不能改，所以先轉 list，最後 `"".join()`。
 
-**解法二：左右指標交換**（不用內建、也不靠 `+=`）
+**字串，解法二：左右指標交換**（不用內建、也不靠 `+=`）
 
 - `chars[left], chars[right] = chars[right], chars[left]`：右邊先算完再同時指定，一行就完成交換，不需要暫存變數。
-- 只走一半（`left < right`），每個位置只被換一次。
+- 只走一半（`left < right`），每個位置只被換一次，交換的次數是 n // 2。
+
+**陣列，不用內建：原地，左右交換**
+
+- 跟字串的解法二一樣，只是 list 本來就能改，不用 `list()` 和 `join`，也不用回傳。
+- `reverse_builtin` 的切片 `[::-1]` 對 list 一樣能用，但產生的是新的 list，原本的不變。
 
 </details>
 
@@ -181,8 +225,9 @@ for s in ["hello", "ab", "a", ""]:
 | `s[::-1]` | O(n) | O(n)（新字串） |
 | 從後往前接 | O(n) 次迴圈，但每次 `+=` 可能複製整串，最壞 O(n²) | O(n) |
 | 左右指標 | O(n)（只走一半，每次交換 O(1)） | O(n)（list，因為字串不能原地改） |
+| 陣列原地交換 | O(n)（交換 n / 2 次） | O(1) |
 
-**一句話怎麼講**：「每個字元處理一次，時間 O(n)；Python 字串不能改，所以一定要 O(n) 的空間放新的結果。用 += 接字串最壞會變 O(n²)，所以我用 list 交換再 join。」
+**一句話怎麼講**：「每個字元處理一次，時間 O(n)；Python 字串不能改，所以一定要 O(n) 的空間放新的結果。用 += 接字串最壞會變 O(n²)，所以我用 list 交換再 join。陣列可以原地交換，空間是 O(1)。」
 
 </details>
 
@@ -255,16 +300,49 @@ TypeError: 'str' object does not support item assignment
 
 字串不能改，要先 `list(s)`。
 
+**錯誤 4：陣列走完整個 list**
+
+```python
+def reverse_full_wrong(nums):
+    n = len(nums)
+    for i in range(n):
+        nums[i], nums[n - 1 - i] = nums[n - 1 - i], nums[i]
+
+nums = [1, 2, 3, 4, 5]
+reverse_full_wrong(nums)
+print(nums)
+```
+
+<!-- output -->
+```text
+[1, 2, 3, 4, 5]
+```
+<!-- /output -->
+
+前半段換過去，後半段又換回來，等於反轉了兩次，回到原樣。`range(n // 2)` 才對。
+
+**錯誤 5：接 `reverse()` 的回傳值**
+
+```python
+nums = [1, 2, 3]
+result = nums.reverse()
+print(result, nums)
+```
+
+<!-- output -->
+```text
+None [3, 2, 1]
+```
+<!-- /output -->
+
+`reverse()` 原地修改、回傳 `None`。
+
 </details>
 
 <details>
 <summary>追問與變化題</summary>
 
-**追問 1：給的是字元 list，要原地反轉、不回傳（LeetCode 344）？**
-
-拿掉 `list(s)` 和 `join`，直接在傳進來的 list 上用同一組 `left`、`right` 交換，函式回傳 `None`，額外空間 O(1)。這就是 [5.9 反轉陣列](05-arrays.md#59-反轉陣列常考) 的原地版本，程式和執行結果在那裡。
-
-**追問 2：還有哪些內建寫法？**
+**追問 1：還有哪些內建寫法？**
 
 `reversed()` 回傳一個倒著走的 iterator，要用 `join` 接回字串：
 
@@ -283,7 +361,7 @@ False
 
 `reversed(s)` 本身不是字串，直接拿去比較會是 False。
 
-**追問 3：可以用遞迴寫嗎？**
+**追問 2：可以用遞迴寫嗎？**
 
 反轉 = 最後一個字元 + 反轉剩下的部分；空字串是終止條件：
 
@@ -303,6 +381,58 @@ olleh
 <!-- /output -->
 
 可以寫，但每一層的 `s[:-1]` 都會複製字串（O(n²)），長度超過一千左右還會超過遞迴深度上限。面試時當作展示遞迴觀念就好，主解法用迴圈。
+
+**追問 3：把 list 往右旋轉 k 步？**（`[1, 2, 3, 4, 5]`，k = 2 → `[4, 5, 1, 2, 3]`）
+
+反轉三次：整個反轉，再分別反轉前 k 個和後面的。先把反轉寫成可以指定範圍的版本：
+
+```python
+def reverse_range(nums, left, right):
+    while left < right:
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1
+        right -= 1
+
+def rotate_right(nums, k):
+    n = len(nums)
+    k = k % n
+    reverse_range(nums, 0, n - 1)
+    reverse_range(nums, 0, k - 1)
+    reverse_range(nums, k, n - 1)
+
+nums = [1, 2, 3, 4, 5]
+rotate_right(nums, 2)
+print(nums)
+```
+
+<!-- output -->
+```text
+[4, 5, 1, 2, 3]
+```
+<!-- /output -->
+
+`k % n` 處理 k 比長度大的情況。時間 O(n)、空間 O(1)。可以用內建的話，`nums[-k:] + nums[:-k]` 最直接。
+
+**追問 4：陣列可以用 `for` 迴圈寫嗎？**
+
+可以，只跑前一半：
+
+```python
+def reverse_with_for(nums):
+    n = len(nums)
+    for i in range(n // 2):
+        nums[i], nums[n - 1 - i] = nums[n - 1 - i], nums[i]
+
+nums = [1, 2, 3, 4, 5]
+reverse_with_for(nums)
+print(nums)
+```
+
+<!-- output -->
+```text
+[5, 4, 3, 2, 1]
+```
+<!-- /output -->
 
 </details>
 
@@ -688,27 +818,7 @@ print(char_count_slow("banana"))
 
 **追問 1：出現最多次的字元是哪個？一樣多時取先出現的。**
 
-先計數，再走一遍找最大值。用 `>`（不是 `>=`），一樣多時才會留住先出現的那個：
-
-```python
-def most_common_char(s):
-    counts = char_count_dict(s)
-    best = None
-    for ch in counts:
-        if best is None or counts[ch] > counts[best]:
-            best = ch
-    return best
-
-print(most_common_char("banana"), most_common_char("abab"), most_common_char(""))
-```
-
-<!-- output -->
-```text
-a a None
-```
-<!-- /output -->
-
-內建寫法：`Counter(s).most_common(1)`。一樣的問題在陣列上見[第 5 章](05-arrays.md)。
+這就是 [5.8 找出現最多次的元素](05-arrays.md#58-找出現最多次的元素常考)，只是把 list 換成字串：先計數，再走一遍找最大值，用 `>`（不是 `>=`）才會留住先出現的那個。內建寫法：`Counter(s).most_common(1)`。
 
 **追問 2：只算英文字母、不分大小寫？**
 
@@ -1546,7 +1656,7 @@ s'teL ekat edoCteeL tsetnoc
 
 **追問 2：如果給的是字元 list，要原地做、不用額外空間？**
 
-兩次反轉：先把整個 list 反轉（單字順序對了，但每個單字的字母反了），再把每個單字各自反轉回來。反轉用 [4.1](#41-反轉字串常考) 的左右指標交換，額外空間 O(1)。
+兩次反轉：先把整個 list 反轉（單字順序對了，但每個單字的字母反了），再把每個單字各自反轉回來。反轉用 [4.1](#41-反轉字串與陣列常考) 的左右指標交換，額外空間 O(1)。
 
 ```python
 def reverse_range(chars, left, right):

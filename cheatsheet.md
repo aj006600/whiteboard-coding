@@ -51,7 +51,7 @@
 | 有沒有出現過、去重複、找配對 | **set（或 dict 存 index）**，查詢 O(1) | [5.3](05-arrays.md#53-去除重複但保留順序常考)、[5.4](05-arrays.md#54-兩數之和常考)、[5.6](05-arrays.md#56-找出缺少的數字常考) |
 | 括號配對、最近一個還沒處理的、隨時要拿最小值、運算式求值 | **stack**：push 放、pop 拿最上面；要記額外資訊就多一個 stack 一起 push、pop | [9.2](09-stack-queue.md#92-括號配對常考)、[9.3](09-stack-queue.md#93-最小值-stack常考)、[9.5](09-stack-queue.md#95-後綴運算式求值常考) |
 | 先來先處理、排隊、一層一層往外 | **queue**：`deque` 的 `append` + `popleft()` | [9.1](09-stack-queue.md#91-用-list-和-deque-實作-stack-和-queue常考)、[11.1](11-bonus.md#111-二元樹的走訪加分) |
-| 頭尾往中間、兩個已排序的序列、原地搬移 | **雙指標** | [4.1](04-strings.md#41-反轉字串常考)、[4.2](04-strings.md#42-判斷回文常考)、[5.5](05-arrays.md#55-合併兩個已排序的陣列常考)、[5.7](05-arrays.md#57-把零移到最後常考)、[5.9](05-arrays.md#59-反轉陣列常考) |
+| 頭尾往中間、兩個已排序的序列、原地搬移 | **雙指標** | [4.1](04-strings.md#41-反轉字串與陣列常考)、[4.2](04-strings.md#42-判斷回文常考)、[5.5](05-arrays.md#55-合併兩個已排序的陣列常考)、[5.7](05-arrays.md#57-把零移到最後常考) |
 | 連續的一段：長度 k 的子陣列、最長不重複的子字串 | **滑動視窗**：右邊加進來、左邊移出去；長度固定就加新減舊，長度會變就在不合規定時縮左邊 | [10.5](10-techniques.md#105-長度-k-的子陣列最大和常考)、[10.6](10-techniques.md#106-最長不重複子字串常考) |
 | linked list 刪節點、合併、反轉 | 站在**前一個**節點改 `.next`；頭可能被刪或換掉就接 **dummy**，回傳 `dummy.next`；改箭頭前先存下一個 | [8.2](08-linked-list.md#82-刪除指定值的節點常考)、[8.4](08-linked-list.md#84-反轉-linked-list常考)、[8.5](08-linked-list.md#85-合併兩條排序好的-linked-list常考) |
 | linked list 找中間、倒數第 n 個、有沒有環 | **快慢指標**：`fast` 一次兩步，或先走 n 步；條件 `while fast and fast.next` | [8.6](08-linked-list.md#86-找中間節點常考)、[8.7](08-linked-list.md#87-判斷-linked-list-有沒有環常考)、[8.8](08-linked-list.md#88-刪除倒數第-n-個節點加分) |

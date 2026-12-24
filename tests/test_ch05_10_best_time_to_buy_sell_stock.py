@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch05_11_best_time_to_buy_sell_stock")
+m = load("ch05_10_best_time_to_buy_sell_stock")
 FUNCS = ["max_profit_brute", "max_profit"]
 
 

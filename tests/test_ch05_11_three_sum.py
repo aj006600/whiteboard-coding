@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch05_12_three_sum")
+m = load("ch05_11_three_sum")
 FUNCS = ["three_sum_brute", "three_sum"]
 
 

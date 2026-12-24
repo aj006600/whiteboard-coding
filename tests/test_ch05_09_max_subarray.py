@@ -2,7 +2,7 @@ import unittest
 
 from tests.support import load
 
-m = load("ch05_10_max_subarray")
+m = load("ch05_09_max_subarray")
 FUNCS = ["max_subarray_brute", "max_subarray_kadane"]
 
 
