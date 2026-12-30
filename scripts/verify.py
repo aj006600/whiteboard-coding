@@ -26,8 +26,9 @@ What is checked:
        produces (the printed pictures in the problem statements).
     6. Links to other files and to headings (#anchor, GitHub style) point to something that exists.
     7. Problem sections (a ## section with "### 題目") carry 【必考】, 【常考】 or 【加分】. The only
-       heading is "### 題目"; after it come the folds 解法 and, optionally, 變化題. The folds hold
-       only labels (with the complexity in brackets), code and outputs: no prose.
+       heading is "### 題目"; after it come the folds 思路, 解法 and, optionally, 變化題. 思路 is
+       free text; 解法 and 變化題 hold only labels (with the complexity in brackets), code and
+       outputs.
 
 Markers on the line before a ```python block:
     <!-- verify: error IndexError -->  the block must stop with this exception; its output ends
@@ -66,7 +67,6 @@ OUTPUT_END = "<!-- /output -->"
 
 PARTS = ["題目"]
 FOLDS = (["思路", "解法"], ["思路", "解法", "變化題"])
-OLD_FOLDS = (["解法"], ["解法", "變化題"])  # transitional: chapters without 思路 yet
 FREE_FOLD = "思路"
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
@@ -349,7 +349,7 @@ def parse(lines: list[str], rel: str, sols: Solutions, failures: list[str]) -> l
 
 
 def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
-    """Problem sections: priority tag, 題目 shown, then the 解法 and 變化題 folds with only labels, code and output."""
+    """Problem sections: priority tag, 題目 shown, then the 思路, 解法 and 變化題 folds."""
     ticks = ""
     fence_line = [False] * len(lines)
     for i, line in enumerate(lines):
@@ -382,7 +382,7 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
         if names == PARTS:
             folds = [SUMMARY_LINE.match(lines[i].strip()).group(1) for i in range(s, e)
                      if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
-            if folds not in FOLDS and folds not in OLD_FOLDS:
+            if folds not in FOLDS:
                 failures.append(f"{where}: after 題目 come the folds 思路, 解法 and, optionally, 變化題; found {folds}")
             body_start = next((i for i in range(heads[0][0], e) if not fence_line[i] and lines[i].strip() == "<details>"), e)
         else:
