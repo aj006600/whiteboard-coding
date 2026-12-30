@@ -1,4 +1,4 @@
-"""6.4 矩陣乘法（不用 numpy）【常考】
+"""6.3 矩陣乘法（不用 numpy）【常考】
 
 a 是 n × m、b 是 m × p，不用 numpy，回傳乘積 a × b（n × p）。
 a 的欄數不等於 b 的列數（或有一個是空的）時，raise ValueError。
@@ -10,13 +10,9 @@ a 的欄數不等於 b 的列數（或有一個是空的）時，raise ValueErro
     a 是 2 × 3，b 是 2 × 2                       → ValueError
 
 講義：06-matrix.md
-自我檢查：python3 scripts/check.py ch06_04
+自我檢查：python3 scripts/check.py ch06_03
 """
 
 
 def matrix_multiply(a, b):
-    """解法一：三層迴圈，result[i][j] 是 a 的第 i 列和 b 的第 j 欄逐項相乘再加總"""
-
-
-def matrix_multiply_zip(a, b):
-    """解法二：用 zip 拿到 b 的每一欄，再和 a 的每一列做內積"""
+    """解法：三層迴圈，result[i][j] 是 a 的第 i 列和 b 的第 j 欄逐項相乘再加總"""

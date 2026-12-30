@@ -4,8 +4,7 @@
 |---|---|---|
 | 6.1 | [轉置矩陣](#61-轉置矩陣常考) | 【常考】 |
 | 6.2 | [順時針轉 90 度](#62-順時針轉-90-度常考) | 【常考】 |
-| 6.3 | [螺旋走訪](#63-螺旋走訪常考) | 【常考】 |
-| 6.4 | [矩陣乘法（不用 numpy）](#64-矩陣乘法不用-numpy常考) | 【常考】 |
+| 6.3 | [矩陣乘法（不用 numpy）](#63-矩陣乘法不用-numpy常考) | 【常考】 |
 
 ---
 
@@ -26,16 +25,18 @@
 | `[]` | `[]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：原本第 r 列第 c 欄，放到新的第 c 列第 r 欄：`result[c][r] = matrix[r][c]`。原本 rows × cols，新的是 cols × rows，先開好再一格一格填。
+- **用內建**：`[list(row) for row in zip(*matrix)]`，`zip` 每次從每一列各拿一個，第 c 次拿到的剛好是第 c 欄。
+- **最常見的錯**：用 `[[0] * rows] * cols` 開新矩陣，每一列其實是同一個 list，改一格整欄都跟著變；要寫 `[[0] * rows for _ in range(cols)]`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**用內建：`zip`**（O(m × n) 時間、O(m × n) 空間）
-
-```python
-def transpose_zip(matrix):
-    return [list(row) for row in zip(*matrix)]
-```
-
-**不用內建：先開好新矩陣，再一格一格填**（面試的主解；O(m × n) 時間、O(m × n) 空間）
+**解法：先開好新矩陣，再一格一格填**（O(m × n) 時間、O(m × n) 空間）
 
 ```python
 def transpose(matrix):
@@ -47,18 +48,13 @@ def transpose(matrix):
         for c in range(cols):
             result[c][r] = matrix[r][c]
     return result
-```
 
-```python
-for matrix in ([[1, 2, 3], [4, 5, 6]], [[1, 2], [3, 4]], []):
-    print(transpose_zip(matrix), transpose(matrix))
+print(transpose([[1, 2, 3], [4, 5, 6]]), transpose([[1, 2], [3, 4]]))
 ```
 
 <!-- output -->
 ```text
-[[1, 4], [2, 5], [3, 6]] [[1, 4], [2, 5], [3, 6]]
-[[1, 3], [2, 4]] [[1, 3], [2, 4]]
-[] []
+[[1, 4], [2, 5], [3, 6]] [[1, 3], [2, 4]]
 ```
 <!-- /output -->
 
@@ -88,6 +84,15 @@ for matrix in ([[1, 2, 3], [4, 5, 6]], [[1, 2], [3, 4]], []):
 | `[[1, 2], [3, 4]]` | `[[3, 1], [4, 2]]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：原本的 `(r, c)` 轉完會到 `(c, n - 1 - r)`，第一列會變成最右邊那一欄。開新矩陣照這個公式搬，最直覺。
+- **原地**：順時針 90 度 = 先轉置（沿左上到右下的對角線交換），再把每一列左右反轉。
+- **最常見的錯**：轉置時內層 `c` 從 0 開始，每一對換了兩次等於沒換，`c` 要從 `r + 1` 開始；兩步順序反過來（先反轉再轉置）會變成逆時針。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **最直覺：開一個新矩陣**（O(n²) 時間、O(n²) 空間）
@@ -100,7 +105,15 @@ def rotate_copy(matrix):
         for c in range(n):
             result[c][n - 1 - r] = matrix[r][c]
     return result
+
+print(rotate_copy([[1, 2, 3], [4, 5, 6], [7, 8, 9]]))
 ```
+
+<!-- output -->
+```text
+[[7, 4, 1], [8, 5, 2], [9, 6, 3]]
+```
+<!-- /output -->
 
 **解法：原地，先轉置再左右反轉**（面試的主解；O(n²) 時間、O(1) 空間）
 
@@ -112,23 +125,14 @@ def rotate(matrix):
             matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]
     for row in matrix:
         row.reverse()
-```
 
-```python
 m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-print(rotate_copy(m))
-print(rotate(m))
-for row in m:
-    print(row)
+print(rotate(m), m)
 ```
 
 <!-- output -->
 ```text
-[[7, 4, 1], [8, 5, 2], [9, 6, 3]]
-None
-[7, 4, 1]
-[8, 5, 2]
-[9, 6, 3]
+None [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
 ```
 <!-- /output -->
 
@@ -136,113 +140,11 @@ None
 
 ---
 
-## 6.3 螺旋走訪【常考】
+## 6.3 矩陣乘法（不用 numpy）【常考】
 
-<!-- solution: ch06_03_spiral_order -->
+<!-- solution: ch06_03_matrix_multiply -->
 
-> 練習：[`practice/ch06_03_spiral_order.py`](practice/ch06_03_spiral_order.py) · 自我檢查：`python3 scripts/check.py ch06_03`
-
-### 題目
-
-給一個 m × n 的矩陣 `matrix`，照順時針螺旋的順序（從左上角往右走，碰到邊就右轉，一圈一圈往內），回傳所有元素。不一定是正方形。（LeetCode 54）
-
-```text
- 1  2  3  4
- 5  6  7  8     →  [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
- 9 10 11 12
-```
-
-| 輸入 | 輸出 |
-|---|---|
-| `[[1, 2, 3], [4, 5, 6], [7, 8, 9]]` | `[1, 2, 3, 6, 9, 8, 7, 4, 5]` |
-| `[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]` | `[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]` |
-| `[[1, 2, 3]]` | `[1, 2, 3]` |
-| `[]` | `[]` |
-
-<details>
-<summary>解法</summary>
-
-**最直覺：撞到邊界或走過的格子就右轉**（O(m × n) 時間、O(m × n) 空間）
-
-```python
-def spiral_order_turn(matrix):
-    if not matrix:
-        return []
-    rows, cols = len(matrix), len(matrix[0])
-    seen = [[False] * cols for _ in range(rows)]
-    dr = [0, 1, 0, -1]
-    dc = [1, 0, -1, 0]
-    result = []
-    r = c = d = 0
-    for _ in range(rows * cols):
-        result.append(matrix[r][c])
-        seen[r][c] = True
-        nr, nc = r + dr[d], c + dc[d]
-        if not (0 <= nr < rows and 0 <= nc < cols) or seen[nr][nc]:
-            d = (d + 1) % 4
-            nr, nc = r + dr[d], c + dc[d]
-        r, c = nr, nc
-    return result
-```
-
-**解法：四個邊界往內縮**（面試的主解；O(m × n) 時間、O(1) 額外 空間）
-
-```python
-def spiral_order(matrix):
-    if not matrix:
-        return []
-    result = []
-    top, bottom = 0, len(matrix) - 1
-    left, right = 0, len(matrix[0]) - 1
-    while top <= bottom and left <= right:
-        for c in range(left, right + 1):
-            result.append(matrix[top][c])
-        top += 1
-        for r in range(top, bottom + 1):
-            result.append(matrix[r][right])
-        right -= 1
-        if top <= bottom:
-            for c in range(right, left - 1, -1):
-                result.append(matrix[bottom][c])
-            bottom -= 1
-        if left <= right:
-            for r in range(bottom, top - 1, -1):
-                result.append(matrix[r][left])
-            left += 1
-    return result
-```
-
-```python
-cases = [
-    [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
-    [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
-    [[1, 2, 3]],
-    [[1], [2], [3]],
-    [],
-]
-for matrix in cases:
-    print(spiral_order(matrix), spiral_order_turn(matrix) == spiral_order(matrix))
-```
-
-<!-- output -->
-```text
-[1, 2, 3, 6, 9, 8, 7, 4, 5] True
-[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7] True
-[1, 2, 3] True
-[1, 2, 3] True
-[] True
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 6.4 矩陣乘法（不用 numpy）【常考】
-
-<!-- solution: ch06_04_matrix_multiply -->
-
-> 練習：[`practice/ch06_04_matrix_multiply.py`](practice/ch06_04_matrix_multiply.py) · 自我檢查：`python3 scripts/check.py ch06_04`
+> 練習：[`practice/ch06_03_matrix_multiply.py`](practice/ch06_03_matrix_multiply.py) · 自我檢查：`python3 scripts/check.py ch06_03`
 
 ### 題目
 
@@ -257,9 +159,19 @@ for matrix in cases:
 結果的第 i 列第 j 欄，是 `a` 的第 i 列和 `b` 的第 j 欄**對應位置相乘再加起來**（內積）。例如左上角的 58 = 1 × 7 + 2 × 9 + 3 × 11。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`result[i][j]` = `a` 的第 i 列和 `b` 的第 j 欄做內積，也就是把 `a[i][k] * b[k][j]` 從 k = 0 加到 m − 1；三層迴圈 i、j、k。結果是 n × p。
+- **先檢查維度**：`a` 的欄數要等於 `b` 的列數，不合就 raise `ValueError`，不然會默默算出錯的答案。
+- **用內建**：`zip(*b)` 拿到 `b` 的每一欄，再 `sum(x * y for x, y in zip(row, col))`；實務上用 numpy 的 `a @ b`。
+- **最常見的錯**：`b` 的索引寫成 `b[j][k]`，拿到的是 `b` 的第 j 列，算出來是 `a` 乘上 `b` 的轉置，正方形時不會報錯，最難發現。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**解法一：三層迴圈**（面試的主解；O(n × m × p) 時間、O(n × p) 空間）
+**解法：三層迴圈**（O(n × m × p) 時間、O(n × p) 空間）
 
 ```python
 def matrix_multiply(a, b):
@@ -272,45 +184,13 @@ def matrix_multiply(a, b):
             for k in range(m):
                 result[i][j] += a[i][k] * b[k][j]
     return result
-```
 
-**解法二：`zip` 拿到 `b` 的每一欄，再做內積**（O(n × m × p) 時間、O(n × p + m × p) 空間）
-
-```python
-def matrix_multiply_zip(a, b):
-    if not a or not b or len(a[0]) != len(b):
-        raise ValueError("a 的欄數要等於 b 的列數")
-    cols_b = list(zip(*b))
-    return [[sum(x * y for x, y in zip(row, col)) for col in cols_b] for row in a]
-```
-
-```python
-a = [[1, 2, 3], [4, 5, 6]]
-b = [[7, 8], [9, 10], [11, 12]]
-print(matrix_multiply(a, b))
-print(matrix_multiply_zip(a, b))
-print(matrix_multiply(b, a))
-print(matrix_multiply([[1, 2], [3, 4]], [[1, 0], [0, 1]]))
+print(matrix_multiply([[1, 2, 3], [4, 5, 6]], [[7, 8], [9, 10], [11, 12]]))
 ```
 
 <!-- output -->
 ```text
 [[58, 64], [139, 154]]
-[[58, 64], [139, 154]]
-[[39, 54, 69], [49, 68, 87], [59, 82, 105]]
-[[1, 2], [3, 4]]
-```
-<!-- /output -->
-
-<!-- verify: error ValueError -->
-
-```python
-print(matrix_multiply([[1, 2, 3], [4, 5, 6]], [[1, 0], [0, 1]]))
-```
-
-<!-- output -->
-```text
-ValueError: a 的欄數要等於 b 的列數
 ```
 <!-- /output -->
 

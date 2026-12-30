@@ -10,12 +10,7 @@
 """
 
 
-# 用內建：zip(*matrix) 一次拿每一列的第 c 個，剛好是第 c 欄
-def transpose_zip(matrix):
-    return [list(row) for row in zip(*matrix)]
-
-
-# 不用內建：先開好 cols × rows 的新矩陣，再一格一格填
+# 解法：先開好 cols × rows 的新矩陣，再一格一格填
 def transpose(matrix):
     if not matrix:
         return []

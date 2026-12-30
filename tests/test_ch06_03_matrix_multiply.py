@@ -3,8 +3,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch06_04_matrix_multiply")
-FUNCS = ["matrix_multiply", "matrix_multiply_zip"]
+m = load("ch06_03_matrix_multiply")
+FUNCS = ["matrix_multiply"]
 
 
 class TestMatrixMultiply(unittest.TestCase):

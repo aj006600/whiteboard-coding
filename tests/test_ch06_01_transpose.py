@@ -4,7 +4,7 @@ import unittest
 from tests.support import load
 
 m = load("ch06_01_transpose")
-FUNCS = ["transpose_zip", "transpose"]
+FUNCS = ["transpose"]
 
 
 class TestTranspose(unittest.TestCase):
