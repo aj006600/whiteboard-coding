@@ -25,6 +25,15 @@
 | `[]`，`k = 1` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：相鄰的兩個視窗只差頭尾各一個數。先算第一個視窗 `sum(nums[:k])`，之後每往右滑一格，加上新進來的 `nums[right]`、減掉剛離開的 `nums[right - k]`，每次 O(1)。
+- **初始值**：最大值用第一個視窗的和，不要用 0；全部是負數時，答案比 0 還小。
+- **最常見的錯**：減掉的 index 算錯，剛離開的是 `nums[right - k]`；沒先擋掉 `k` 比長度大，`nums[:k]` 不會報錯，會默默回傳一個不存在的和。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **最直覺：每個視窗重新加一次**（O(n·k) 時間、O(1) 空間）
@@ -37,7 +46,15 @@ def max_sum_brute(nums, k):
     for start in range(1, len(nums) - k + 1):
         best = max(best, sum(nums[start:start + k]))
     return best
+
+print(max_sum_brute([2, 1, 5, 1, 3, 2], 3), max_sum_brute([-3, -1, -2], 2), max_sum_brute([1, 2], 3))
 ```
+
+<!-- output -->
+```text
+9 -3 None
+```
+<!-- /output -->
 
 **解法：滑動視窗**（面試的主解；O(n) 時間、O(1) 空間）
 
@@ -51,19 +68,13 @@ def max_sum_window(nums, k):
         window += nums[right] - nums[right - k]
         best = max(best, window)
     return best
-```
 
-```python
-print(max_sum_brute([2, 1, 5, 1, 3, 2], 3), max_sum_window([2, 1, 5, 1, 3, 2], 3))
-print(max_sum_window([-3, -1, -2], 2), max_sum_window([4], 1))
-print(max_sum_window([1, 2], 3), max_sum_window([], 1), max_sum_window([1, 2], 0))
+print(max_sum_window([2, 1, 5, 1, 3, 2], 3), max_sum_window([-3, -1, -2], 2), max_sum_window([1, 2], 3))
 ```
 
 <!-- output -->
 ```text
-9 9
--3 4
-None None None
+9 -3 None
 ```
 <!-- /output -->
 
@@ -89,6 +100,16 @@ None None None
 | `""` | `0` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：視窗 `s[left:right + 1]` 裡的字元都不重複，set 記著視窗裡有哪些字元。`right` 每往右一格，如果 `s[right]` 已經在視窗裡，就從左邊一個一個移出，直到它不在裡面，再把它加進來，用 `right - left + 1` 更新答案。
+- **為什麼是 O(n)**：雖然裡面有一個 `while`，但 `left` 只會往右走，每個字元最多進出視窗各一次。
+- **更快一點**：dict 記每個字元最後出現的位置，遇到重複就讓 `left` 直接跳到 `last[ch] + 1`；要寫 `left = max(left, last[ch] + 1)`，`left` 不能往回跳。
+- **最常見的錯**：`while` 寫成 `if`，只移出一個字元，重複的那個可能還在視窗裡，`"pwwkew"` 會算出 4，正確是 3。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **最直覺：每個起點往右延伸**（O(n²) 時間、O(k) 空間，k 是不同字元的個數）
@@ -104,9 +125,17 @@ def longest_unique_brute(s):
             seen.add(ch)
         best = max(best, len(seen))
     return best
+
+print([longest_unique_brute(s) for s in ("abcabcbb", "bbbbb", "pwwkew", "")])
 ```
 
-**解法一：滑動視窗 + set**（面試的主解；O(n) 時間、O(k) 空間）
+<!-- output -->
+```text
+[3, 1, 3, 0]
+```
+<!-- /output -->
+
+**解法：滑動視窗 + set**（面試的主解；O(n) 時間、O(k) 空間）
 
 ```python
 def longest_unique_set(s):
@@ -120,35 +149,13 @@ def longest_unique_set(s):
         seen.add(s[right])
         best = max(best, right - left + 1)
     return best
-```
 
-**解法二：滑動視窗 + dict，`left` 直接跳**（O(n) 時間、O(k) 空間）
-
-```python
-def longest_unique_dict(s):
-    last = {}
-    left = 0
-    best = 0
-    for right, ch in enumerate(s):
-        if ch in last:
-            left = max(left, last[ch] + 1)
-        last[ch] = right
-        best = max(best, right - left + 1)
-    return best
-```
-
-```python
-for s in ("abcabcbb", "bbbbb", "pwwkew", "", "abba"):
-    print(repr(s), longest_unique_brute(s), longest_unique_set(s), longest_unique_dict(s))
+print([longest_unique_set(s) for s in ("abcabcbb", "bbbbb", "pwwkew", "")])
 ```
 
 <!-- output -->
 ```text
-'abcabcbb' 3 3 3
-'bbbbb' 1 1 1
-'pwwkew' 3 3 3
-'' 0 0 0
-'abba' 2 2 2
+[3, 1, 3, 0]
 ```
 <!-- /output -->
 
