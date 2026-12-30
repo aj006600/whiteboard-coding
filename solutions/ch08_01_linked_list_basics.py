@@ -29,18 +29,6 @@ class ListNode:
         return " → ".join(vals)
 
 
-# 最直覺：第一個節點特別處理，之後一路接在尾巴
-def build_list_no_dummy(values):
-    if not values:
-        return None
-    head = ListNode(values[0])
-    tail = head
-    for v in values[1:]:
-        tail.next = ListNode(v)
-        tail = tail.next
-    return head
-
-
 # 解法：dummy 節點當假的頭，第一個節點就不用特別處理
 def build_list(values):
     dummy = ListNode(0)
@@ -61,7 +49,7 @@ def to_list(head):
     return vals
 
 
-# 解法一：迴圈數節點
+# 算長度：迴圈數節點
 def list_length(head):
     count = 0
     node = head
@@ -69,10 +57,3 @@ def list_length(head):
         count += 1
         node = node.next
     return count
-
-
-# 解法二：遞迴，長度 = 1 + 後面那段的長度
-def list_length_recursive(head):
-    if head is None:
-        return 0
-    return 1 + list_length_recursive(head.next)

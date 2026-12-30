@@ -3,7 +3,7 @@ import unittest
 from tests.support import linked, load, values_of
 
 m = load("ch08_04_reverse_linked_list")
-FUNCS = ["reverse_list_copy", "reverse_list_iterative", "reverse_list_recursive"]
+FUNCS = ["reverse_list_iterative"]
 
 
 class TestReverseLinkedList(unittest.TestCase):

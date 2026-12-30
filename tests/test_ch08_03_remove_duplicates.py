@@ -3,7 +3,7 @@ import unittest
 from tests.support import linked, load, values_of
 
 m = load("ch08_03_remove_duplicates")
-FUNCS = ["remove_duplicates_seen", "remove_duplicates"]
+FUNCS = ["remove_duplicates"]
 
 
 class TestRemoveDuplicates(unittest.TestCase):
@@ -30,11 +30,6 @@ class TestRemoveDuplicates(unittest.TestCase):
             with self.subTest(func=name):
                 self.assertEqual(values_of(getattr(m, name)(linked(m, [5]))), [5])
                 self.assertIsNone(getattr(m, name)(None))
-
-    def test_unsorted_with_set(self):
-        # 只有用 set 的版本處理得了沒排序的 list
-        with self.subTest(func="remove_duplicates_seen"):
-            self.assertEqual(values_of(m.remove_duplicates_seen(linked(m, [3, 1, 3, 2, 1]))), [3, 1, 2])
 
 
 if __name__ == "__main__":

@@ -12,16 +12,8 @@ l1 和 l2 都已經由小到大排好，把它們合併成一條一樣由小到�
 自我檢查：python3 scripts/check.py ch08_05
 """
 
-from solutions.ch08_01_linked_list_basics import ListNode, build_list, to_list  # 8.1 的節點和工具
-
-
-def merge_two_lists_copy(l1, l2):
-    """最直覺：值倒進 Python list，排序後重建"""
+from solutions.ch08_01_linked_list_basics import ListNode, build_list  # 8.1 的節點和建 list 的工具
 
 
 def merge_two_lists(l1, l2):
-    """解法一：dummy + tail，每次把比較小的那個節點接上去"""
-
-
-def merge_two_lists_recursive(l1, l2):
-    """解法二：遞迴，比較小的頭留下，它的 next 接上「剩下的合併結果」"""
+    """解法：dummy + tail，每次把比較小的那個節點接上去"""

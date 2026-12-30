@@ -3,8 +3,8 @@ import unittest
 from tests.support import linked, load, values_of
 
 m = load("ch08_01_linked_list_basics")
-BUILD = ["build_list_no_dummy", "build_list"]
-LENGTH = ["list_length", "list_length_recursive"]
+BUILD = ["build_list"]
+LENGTH = ["list_length"]
 CASES = ([1, 2, 3], [7], [5, 5, 1], [0, -1, 2, 0])
 
 

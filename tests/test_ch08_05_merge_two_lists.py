@@ -3,7 +3,7 @@ import unittest
 from tests.support import linked, load, values_of
 
 m = load("ch08_05_merge_two_lists")
-FUNCS = ["merge_two_lists_copy", "merge_two_lists", "merge_two_lists_recursive"]
+FUNCS = ["merge_two_lists"]
 
 
 class TestMergeTwoLists(unittest.TestCase):

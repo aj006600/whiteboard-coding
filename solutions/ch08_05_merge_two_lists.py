@@ -9,15 +9,10 @@ l1 和 l2 都已經由小到大排好，把它們合併成一條一樣由小到�
     None 和 None                 →  None
 """
 
-from solutions.ch08_01_linked_list_basics import ListNode, build_list, to_list  # 8.1 的節點和工具
+from solutions.ch08_01_linked_list_basics import ListNode, build_list  # 8.1 的節點和建 list 的工具
 
 
-# 最直覺：值倒進 Python list，排序後重建
-def merge_two_lists_copy(l1, l2):
-    return build_list(sorted(to_list(l1) + to_list(l2)))
-
-
-# 解法一：dummy + tail，每次把比較小的那個節點接上去
+# 解法：dummy + tail，每次把比較小的那個節點接上去
 def merge_two_lists(l1, l2):
     dummy = ListNode(0)
     tail = dummy
@@ -31,16 +26,3 @@ def merge_two_lists(l1, l2):
         tail = tail.next
     tail.next = l1 or l2
     return dummy.next
-
-
-# 解法二：遞迴，比較小的頭留下，它的 next 接上「剩下的合併結果」
-def merge_two_lists_recursive(l1, l2):
-    if l1 is None:
-        return l2
-    if l2 is None:
-        return l1
-    if l1.val <= l2.val:
-        l1.next = merge_two_lists_recursive(l1.next, l2)
-        return l1
-    l2.next = merge_two_lists_recursive(l1, l2.next)
-    return l2

@@ -13,19 +13,6 @@
 from solutions.ch08_01_linked_list_basics import ListNode, build_list  # 8.1 的節點和建 list 的工具
 
 
-# 最直覺：先跳過開頭等於 val 的節點，再處理後面的
-def remove_value_no_dummy(head, val):
-    while head and head.val == val:
-        head = head.next
-    curr = head
-    while curr and curr.next:
-        if curr.next.val == val:
-            curr.next = curr.next.next
-        else:
-            curr = curr.next
-    return head
-
-
 # 解法：dummy 節點接在頭前面，頭就跟其他節點一樣處理
 def remove_value(head, val):
     dummy = ListNode(0, head)

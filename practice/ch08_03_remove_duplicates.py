@@ -16,9 +16,5 @@
 from solutions.ch08_01_linked_list_basics import ListNode, build_list  # 8.1 的節點和建 list 的工具
 
 
-def remove_duplicates_seen(head):
-    """最直覺：用 set 記住看過的值（沒排序也能用）"""
-
-
 def remove_duplicates(head):
     """解法：排好序的話，重複的值一定相鄰；跟下一個一樣就跳過下一個"""

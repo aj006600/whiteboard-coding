@@ -3,7 +3,7 @@ import unittest
 from tests.support import linked, load, values_of
 
 m = load("ch08_02_remove_value")
-FUNCS = ["remove_value_no_dummy", "remove_value"]
+FUNCS = ["remove_value"]
 
 
 class TestRemoveValue(unittest.TestCase):

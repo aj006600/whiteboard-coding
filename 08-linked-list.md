@@ -9,7 +9,6 @@
 | 8.5 | [合併兩條排序好的 linked list](#85-合併兩條排序好的-linked-list常考) | 【常考】 |
 | 8.6 | [找中間節點](#86-找中間節點常考) | 【常考】 |
 | 8.7 | [判斷 linked list 有沒有環](#87-判斷-linked-list-有沒有環常考) | 【常考】 |
-| 8.8 | [刪除倒數第 n 個節點](#88-刪除倒數第-n-個節點加分) | 【加分】 |
 
 ---
 
@@ -62,23 +61,18 @@ print(head.val, head.next.val, head.next.next.val, head.next.next.next)
 <!-- /output -->
 
 <details>
+<summary>思路</summary>
+
+- **走訪**：另外用 `node` 從 `head` 開始，`while node:` 一直 `node = node.next`，走到 `None` 就停；`head` 本身不要動，不然就找不到頭了。
+- **建立**：`tail` 永遠指著目前最後一個節點，每來一個值就 `tail.next = ListNode(v)`、`tail = tail.next`。先放一個假的 `dummy` 當起點，第一個節點就不用特別處理，最後回傳 `dummy.next`。這招後面幾題都會用到。
+- **最常見的錯**：走訪寫成 `while node.next:`，最後一個節點沒算到，空的 list 還會出錯；直接拿 `head` 往前走，最後回傳的是尾巴。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：第一個節點特別處理**（O(n) 時間、O(n) 空間）
-
-```python
-def build_list_no_dummy(values):
-    if not values:
-        return None
-    head = ListNode(values[0])
-    tail = head
-    for v in values[1:]:
-        tail.next = ListNode(v)
-        tail = tail.next
-    return head
-```
-
-**解法：dummy 節點**（面試的主解；O(n) 時間、O(n) 空間）
+**建立：dummy 節點**（O(n) 時間、O(n) 空間）
 
 ```python
 def build_list(values):
@@ -88,7 +82,15 @@ def build_list(values):
         tail.next = ListNode(v)
         tail = tail.next
     return dummy.next
+
+print(build_list([1, 2, 3]), build_list([]))
 ```
+
+<!-- output -->
+```text
+1 → 2 → 3 None
+```
+<!-- /output -->
 
 **走訪：轉回 Python list**（O(n) 時間、O(n) 空間）
 
@@ -100,9 +102,17 @@ def to_list(head):
         vals.append(node.val)
         node = node.next
     return vals
+
+print(to_list(build_list([1, 2, 3])), to_list(None))
 ```
 
-**算長度，解法一：迴圈**（O(n) 時間、O(1) 空間）
+<!-- output -->
+```text
+[1, 2, 3] []
+```
+<!-- /output -->
+
+**算長度**（O(n) 時間、O(1) 空間）
 
 ```python
 def list_length(head):
@@ -112,31 +122,13 @@ def list_length(head):
         count += 1
         node = node.next
     return count
-```
 
-**算長度，解法二：遞迴**（O(n) 時間、O(n) 空間）
-
-```python
-def list_length_recursive(head):
-    if head is None:
-        return 0
-    return 1 + list_length_recursive(head.next)
-```
-
-```python
-head = build_list([1, 2, 3])
-print(head)
-print(build_list_no_dummy([1, 2, 3]))
-print(to_list(head), list_length(head), list_length_recursive(head))
-print(build_list([]), to_list(None), list_length(None))
+print(list_length(build_list([1, 2, 3])), list_length(None))
 ```
 
 <!-- output -->
 ```text
-1 → 2 → 3
-1 → 2 → 3
-[1, 2, 3] 3 3
-None [] 0
+3 0
 ```
 <!-- /output -->
 
@@ -162,24 +154,18 @@ None [] 0
 | `None`，`val = 1` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：要刪一個節點，得站在它的前一個節點，讓前一個跳過它：`curr.next = curr.next.next`。所以迴圈每次看的是 `curr.next`；刪掉之後 `curr` 不要往前走，新的下一個可能也要刪。
+- **dummy**：頭沒有前一個節點，在頭前面接一個 `dummy = ListNode(0, head)`，頭就跟其他節點一樣處理，最後回傳 `dummy.next`。
+- **最常見的錯**：刪完也往前走，連續兩個要刪的會漏掉一個；回傳 `head` 而不是 `dummy.next`，頭被刪掉時還會印出來。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：先跳過開頭要刪的節點**（O(n) 時間、O(1) 空間）
-
-```python
-def remove_value_no_dummy(head, val):
-    while head and head.val == val:
-        head = head.next
-    curr = head
-    while curr and curr.next:
-        if curr.next.val == val:
-            curr.next = curr.next.next
-        else:
-            curr = curr.next
-    return head
-```
-
-**解法：dummy 節點**（面試的主解；O(n) 時間、O(1) 空間）
+**解法：dummy 節點**（O(n) 時間、O(1) 空間）
 
 ```python
 def remove_value(head, val):
@@ -191,21 +177,15 @@ def remove_value(head, val):
         else:
             curr = curr.next
     return dummy.next
-```
 
-```python
 print(remove_value(build_list([1, 2, 6, 3, 6]), 6))
-print(remove_value(build_list([6, 6, 1]), 6))
-print(remove_value_no_dummy(build_list([6, 6, 1]), 6))
-print(remove_value(build_list([7, 7]), 7), remove_value(None, 1))
+print(remove_value(build_list([6, 6, 1]), 6), remove_value(build_list([7, 7]), 7))
 ```
 
 <!-- output -->
 ```text
 1 → 2 → 3
-1
-1
-None None
+1 None
 ```
 <!-- /output -->
 
@@ -231,26 +211,18 @@ None None
 | `None` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：排好序時重複的值一定相鄰，只要比 `curr` 和 `curr.next`：一樣就跳過下一個，不一樣才往前走。頭一定會留下來，不需要 dummy。
+- **沒排序的話**：用 set 記住看過的值，O(n) 空間。
+- **最常見的錯**：刪完也往前走，三個一樣的連在一起會漏刪一個；沒擋空的 list，`curr.next` 會出錯。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：用 set 記住看過的值**（O(n) 時間、O(n) 空間）
-
-```python
-def remove_duplicates_seen(head):
-    seen = set()
-    prev = None
-    curr = head
-    while curr:
-        if curr.val in seen:
-            prev.next = curr.next
-        else:
-            seen.add(curr.val)
-            prev = curr
-        curr = curr.next
-    return head
-```
-
-**解法：只比相鄰的**（面試的主解；O(n) 時間、O(1) 空間）
+**解法：只比相鄰的**（O(n) 時間、O(1) 空間）
 
 ```python
 def remove_duplicates(head):
@@ -261,23 +233,13 @@ def remove_duplicates(head):
         else:
             curr = curr.next
     return head
-```
 
-```python
-print(remove_duplicates(build_list([1, 1, 2])))
-print(remove_duplicates(build_list([1, 1, 2, 3, 3])))
-print(remove_duplicates(build_list([2, 2, 2])))
-print(remove_duplicates(None))
-print(remove_duplicates_seen(build_list([1, 1, 2, 3, 3])))
+print(remove_duplicates(build_list([1, 1, 2, 3, 3])), remove_duplicates(build_list([2, 2, 2])), remove_duplicates(None))
 ```
 
 <!-- output -->
 ```text
-1 → 2
-1 → 2 → 3
-2
-None
-1 → 2 → 3
+1 → 2 → 3 2 None
 ```
 <!-- /output -->
 
@@ -304,23 +266,18 @@ None
 節點的定義和 `build_list` 見 [8.1](#81-建立和走訪-linked-list常考)。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`prev`、`curr` 兩個指標，每一步四個動作，順序不能換：先存 `nxt = curr.next`，再 `curr.next = prev` 把箭頭轉向，然後 `prev = curr`、`curr = nxt` 一起往前。最後 `prev` 就是新的頭。
+- **遞迴版**：先把 `head` 後面那段反轉好，再讓 `head.next.next = head`、`head.next = None`；list 很長時會超過遞迴深度上限。
+- **最常見的錯**：沒先存下一個就改箭頭，後面的節點就找不回來了；回傳 `curr`，它在迴圈結束時一定是 `None`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：倒進 list 再重建**（O(n) 時間、O(n) 空間）
-
-```python
-def reverse_list_copy(head):
-    vals = []
-    while head:
-        vals.append(head.val)
-        head = head.next
-    new_head = None
-    for v in vals:
-        new_head = ListNode(v, new_head)
-    return new_head
-```
-
-**解法一：迴圈，原地把箭頭轉向**（面試的主解；O(n) 時間、O(1) 空間）
+**解法：迴圈，原地把箭頭轉向**（O(n) 時間、O(1) 空間）
 
 ```python
 def reverse_list_iterative(head):
@@ -332,33 +289,13 @@ def reverse_list_iterative(head):
         prev = curr
         curr = nxt
     return prev
-```
 
-**解法二：遞迴**（O(n) 時間、O(n) 空間）
-
-```python
-def reverse_list_recursive(head):
-    if head is None or head.next is None:
-        return head
-    new_head = reverse_list_recursive(head.next)
-    head.next.next = head
-    head.next = None
-    return new_head
-```
-
-```python
-print(reverse_list_copy(build_list([1, 2, 3])))
-print(reverse_list_iterative(build_list([1, 2, 3])))
-print(reverse_list_recursive(build_list([1, 2, 3])))
-print(reverse_list_iterative(None), reverse_list_iterative(ListNode(7)))
+print(reverse_list_iterative(build_list([1, 2, 3])), reverse_list_iterative(None), reverse_list_iterative(build_list([7])))
 ```
 
 <!-- output -->
 ```text
-3 → 2 → 1
-3 → 2 → 1
-3 → 2 → 1
-None 7
+3 → 2 → 1 None 7
 ```
 <!-- /output -->
 
@@ -385,16 +322,18 @@ None 7
 陣列的版本是 [5.5 合併兩個已排序的陣列](05-arrays.md#55-合併兩個已排序的陣列常考)，想法一樣。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：跟陣列版一樣是雙指標：每次把 `l1`、`l2` 比較小的那個節點接到 `tail` 後面，那一邊往前一格，`tail` 也往前一格。結果的頭還不知道是誰，先放一個 dummy，最後回傳 `dummy.next`。
+- **剩下的**：一邊接完時，另一邊剩下的整段本來就連在一起，`tail.next = l1 or l2` 接一次就好。
+- **最常見的錯**：忘了 `tail = tail.next`，每一圈都只是把 `dummy.next` 換掉；回傳 `dummy` 而不是 `dummy.next`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：倒進 list 排序再重建**（O((m + n) log(m + n)) 時間、O(m + n) 空間）
-
-```python
-def merge_two_lists_copy(l1, l2):
-    return build_list(sorted(to_list(l1) + to_list(l2)))
-```
-
-**解法一：dummy + tail**（面試的主解；O(m + n) 時間、O(1) 空間）
+**解法：dummy + tail**（O(m + n) 時間、O(1) 空間）
 
 ```python
 def merge_two_lists(l1, l2):
@@ -410,34 +349,13 @@ def merge_two_lists(l1, l2):
         tail = tail.next
     tail.next = l1 or l2
     return dummy.next
-```
 
-**解法二：遞迴**（O(m + n) 時間、O(m + n) 空間）
-
-```python
-def merge_two_lists_recursive(l1, l2):
-    if l1 is None:
-        return l2
-    if l2 is None:
-        return l1
-    if l1.val <= l2.val:
-        l1.next = merge_two_lists_recursive(l1.next, l2)
-        return l1
-    l2.next = merge_two_lists_recursive(l1, l2.next)
-    return l2
-```
-
-```python
-print(merge_two_lists_copy(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
 print(merge_two_lists(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
-print(merge_two_lists_recursive(build_list([1, 3, 5]), build_list([2, 4, 6, 8])))
 print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 ```
 
 <!-- output -->
 ```text
-1 → 2 → 3 → 4 → 5 → 6 → 8
-1 → 2 → 3 → 4 → 5 → 6 → 8
 1 → 2 → 3 → 4 → 5 → 6 → 8
 1 → 2 None
 ```
@@ -465,6 +383,15 @@ print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 | `None` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：快慢指標。`slow` 一次一步、`fast` 一次兩步，`fast` 走過的距離永遠是 `slow` 的兩倍，`fast` 走到底時 `slow` 剛好在中間。條件寫 `while fast and fast.next`，`fast` 要能再走兩步。
+- **直覺解**：先走一次數出 n，再從頭走 `n // 2` 步，要走兩次。
+- **最常見的錯**：只檢查 `fast.next`，偶數個時 `fast` 會走到 `None`，下一圈就出錯；`fast` 從 `head.next` 開始，偶數個時會變成中間偏左。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **最直覺：先數長度**（O(n) 時間、O(1) 空間）
@@ -480,7 +407,17 @@ def middle_node_count(head):
     for _ in range(n // 2):
         node = node.next
     return node
+
+print(middle_node_count(build_list([1, 2, 3, 4, 5])))
+print(middle_node_count(build_list([1, 2, 3, 4])))
 ```
+
+<!-- output -->
+```text
+3 → 4 → 5
+3 → 4
+```
+<!-- /output -->
 
 **解法：快慢指標**（面試的主解；O(n) 時間、O(1) 空間）
 
@@ -491,23 +428,15 @@ def middle_node(head):
         slow = slow.next
         fast = fast.next.next
     return slow
-```
 
-```python
-head = build_list([1, 2, 3, 4, 5])
-print(middle_node(head))
-print(middle_node(head).val, middle_node_count(head).val)
-head = build_list([1, 2, 3, 4])
-print(middle_node(head).val, middle_node_count(head).val)
-print(middle_node(build_list([7])).val, middle_node(None))
+print(middle_node(build_list([1, 2, 3, 4, 5])))
+print(middle_node(build_list([1, 2, 3, 4])))
 ```
 
 <!-- output -->
 ```text
 3 → 4 → 5
-3 3
-3 3
-7 None
+3 → 4
 ```
 <!-- /output -->
 
@@ -551,6 +480,15 @@ print()
 <!-- /output -->
 
 <details>
+<summary>思路</summary>
+
+- **規律**：快慢指標。沒有環時 `fast` 會先走到 `None`；有環時兩個都在環裡繞，`fast` 每走一次就比 `slow` 多靠近一格，一定會追上，`slow is fast` 就是有環。
+- **直覺解**：把走過的節點放進 set，走到已經在 set 裡的節點就是繞回來了，O(n) 空間。
+- **最常見的錯**：比的是值（`slow.val == fast.val`），值重複不代表有環，要比是不是同一個節點；直接 `while node:` 走到底再判斷，有環時永遠停不下來。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **最直覺：set 記住走過的節點**（O(n) 時間、O(n) 空間）
@@ -565,7 +503,17 @@ def has_cycle_seen(head):
         seen.add(node)
         node = node.next
     return False
+
+cyc = build_list([3, 2, 0, -4])
+cyc.next.next.next.next = cyc.next
+print(has_cycle_seen(cyc), has_cycle_seen(build_list([1, 2, 1])), has_cycle_seen(None))
 ```
+
+<!-- output -->
+```text
+True False False
+```
+<!-- /output -->
 
 **解法：快慢指標**（面試的主解；O(n) 時間、O(1) 空間）
 
@@ -578,95 +526,15 @@ def has_cycle(head):
         if slow is fast:
             return True
     return False
-```
 
-```python
 cyc = build_list([3, 2, 0, -4])
 cyc.next.next.next.next = cyc.next
-self_loop = build_list([1])
-self_loop.next = self_loop
-for head in (cyc, self_loop, build_list([1, 2, 3]), build_list([1, 2, 1]), None):
-    print(has_cycle_seen(head), has_cycle(head))
+print(has_cycle(cyc), has_cycle(build_list([1, 2, 1])), has_cycle(None))
 ```
 
 <!-- output -->
 ```text
-True True
-True True
-False False
-False False
-False False
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 8.8 刪除倒數第 n 個節點【加分】
-
-<!-- solution: ch08_08_remove_nth_from_end -->
-
-> 練習：[`practice/ch08_08_remove_nth_from_end.py`](practice/ch08_08_remove_nth_from_end.py) · 自我檢查：`python3 scripts/check.py ch08_08`
-
-### 題目
-
-給一條 linked list 的頭節點 `head` 和 `n`，刪掉**倒數**第 n 個節點，回傳頭節點。`n` 一定介於 1 和節點數之間。（LeetCode 19）
-
-| 輸入 | 輸出 |
-|---|---|
-| `1 → 2 → 3 → 4 → 5`，`n = 2` | `1 → 2 → 3 → 5` |
-| `1 → 2 → 3 → 4 → 5`，`n = 5` | `2 → 3 → 4 → 5`（刪的是頭） |
-| `1`，`n = 1` | `None` |
-
-<details>
-<summary>解法</summary>
-
-**最直覺：先數長度**（O(L) 時間、O(1) 空間，L 是節點數）
-
-```python
-def remove_nth_from_end_count(head, n):
-    length = 0
-    node = head
-    while node:
-        length += 1
-        node = node.next
-    dummy = ListNode(0, head)
-    prev = dummy
-    for _ in range(length - n):
-        prev = prev.next
-    prev.next = prev.next.next
-    return dummy.next
-```
-
-**解法：快慢指標，只走一次**（面試的主解；O(L) 時間、O(1) 空間）
-
-```python
-def remove_nth_from_end(head, n):
-    dummy = ListNode(0, head)
-    slow = fast = dummy
-    for _ in range(n):
-        fast = fast.next
-    while fast.next:
-        slow = slow.next
-        fast = fast.next
-    slow.next = slow.next.next
-    return dummy.next
-```
-
-```python
-print(remove_nth_from_end(build_list([1, 2, 3, 4, 5]), 2))
-print(remove_nth_from_end(build_list([1, 2, 3, 4, 5]), 5))
-print(remove_nth_from_end(build_list([1]), 1))
-print(remove_nth_from_end_count(build_list([1, 2, 3, 4, 5]), 2))
-```
-
-<!-- output -->
-```text
-1 → 2 → 3 → 5
-2 → 3 → 4 → 5
-None
-1 → 2 → 3 → 5
+True False False
 ```
 <!-- /output -->
 

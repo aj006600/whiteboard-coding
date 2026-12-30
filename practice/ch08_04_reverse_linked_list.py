@@ -14,13 +14,5 @@
 from solutions.ch08_01_linked_list_basics import ListNode, build_list  # 8.1 的節點和建 list 的工具
 
 
-def reverse_list_copy(head):
-    """最直覺：把值倒進 Python list，再倒著建一條新的"""
-
-
 def reverse_list_iterative(head):
-    """解法一：迴圈，三個指標 prev、curr、nxt，原地把箭頭轉向"""
-
-
-def reverse_list_recursive(head):
-    """解法二：遞迴，先反轉後面，再把自己接到尾巴"""
+    """解法：迴圈，三個指標 prev、curr、nxt，原地把箭頭轉向"""

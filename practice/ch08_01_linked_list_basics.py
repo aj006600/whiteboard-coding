@@ -33,10 +33,6 @@ class ListNode:
         return " → ".join(vals)
 
 
-def build_list_no_dummy(values):
-    """最直覺：第一個節點特別處理，之後一路接在尾巴"""
-
-
 def build_list(values):
     """解法：dummy 節點當假的頭，第一個節點就不用特別處理"""
 
@@ -46,8 +42,4 @@ def to_list(head):
 
 
 def list_length(head):
-    """解法一：迴圈數節點"""
-
-
-def list_length_recursive(head):
-    """解法二：遞迴，長度 = 1 + 後面那段的長度"""
+    """算長度：迴圈數節點"""
