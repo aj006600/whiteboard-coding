@@ -2,8 +2,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch07_03_bubble_sort")
-FUNCS = ["bubble_sort_basic", "bubble_sort_early_exit"]
+m = load("ch07_02_bubble_sort")
+FUNCS = ["bubble_sort_early_exit"]
 CASES = [
     [5, 1, 4, 2, 8],
     [],

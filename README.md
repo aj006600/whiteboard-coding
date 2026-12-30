@@ -85,7 +85,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 4 | [字串題](04-strings.md) | 【常考】 | 字串不能改，迴圈裡收集用 list + `join`；計數用 dict，頭尾比對用雙指標 | ⬜ |
 | 5 | [陣列題](05-arrays.md) | 【常考】 | 初始值用第一個元素不用 0；查有沒有出現過用 set；原地修改和回傳新 list 要先問；股票題走一次記最低價 | ⬜ |
 | 6 | [二維陣列和矩陣](06-matrix.md) | 【常考】 | `matrix[r][c]`；開新矩陣用 `[[0] * cols for _ in range(rows)]`；轉 90 度 = 轉置 + 每列反轉；矩陣乘法三層迴圈 | ⬜ |
-| 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；氣泡、選擇、插入排序都是 O(n²)，合併排序一定 O(n log n)；區間題先照起點排序再走一次 | ⬜ |
+| 7 | [搜尋與排序](07-search-sort.md) | 【常考】 | 二分搜尋三件事一致：`lo <= hi`、`mid + 1`、`mid - 1`；手寫排序用氣泡排序，O(n²)；區間題先照起點排序再走一次 | ⬜ |
 | 8 | [Linked list](08-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
 | 9 | [Stack 和 Queue](09-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
 | 10 | [滑動視窗](10-sliding-window.md) | 【常考】 | 連續的一段用 `left`、`right` 夾住，右邊加進來、左邊移出去；長度固定就加新減舊，長度會變就在不合規定時縮左邊 | ⬜ |
@@ -183,9 +183,9 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | M16 | B 標準 | 反轉 linked list | [8.4 反轉 linked list](08-linked-list.md#84-反轉-linked-list常考) | 15 分 |
 | M17 | B 標準 | 用兩個 stack 做 queue | [9.4 用兩個 stack 做 queue](09-stack-queue.md#94-用兩個-stack-做-queue常考) | 15 分 |
 | M18 | B 標準 | 打家劫舍 | [2.5 打家劫舍](02-recursion.md#25-打家劫舍常考) | 15 分 |
-| M19 | B 標準 | 合併區間 | [7.6 合併區間](07-search-sort.md#76-合併區間常考) | 15 分 |
+| M19 | B 標準 | 合併區間 | [7.3 合併區間](07-search-sort.md#73-合併區間常考) | 15 分 |
 | M20 | C 進階 | 空心直角三角形 | [1.3 空心直角三角形](01-patterns.md#13-空心直角三角形必考) | 20 分 |
-| M21 | C 進階 | 二分搜尋 | [7.2 二分搜尋](07-search-sort.md#72-二分搜尋常考) | 20 分 |
+| M21 | C 進階 | 二分搜尋 | [7.1 二分搜尋](07-search-sort.md#71-二分搜尋常考) | 20 分 |
 | M22 | C 進階 | 合併兩個已排序的陣列 | [5.5 合併兩個已排序的陣列](05-arrays.md#55-合併兩個已排序的陣列常考) | 20 分 |
 | M23 | C 進階 | 次方（快速冪） | [2.3 次方](02-recursion.md#23-次方必考) | 20 分 |
 | M24 | C 進階 | 最大連續子陣列和 | [5.10 最大連續子陣列和](05-arrays.md#510-最大連續子陣列和加分) | 20 分 |
