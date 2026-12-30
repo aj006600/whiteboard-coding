@@ -16,8 +16,6 @@
 
 <!-- solution: ch04_01_reverse_string -->
 
-> 練習：[`practice/ch04_01_reverse_string.py`](practice/ch04_01_reverse_string.py) · 自我檢查：`python3 scripts/check.py ch04_01`
-
 ### 題目
 
 1. **反轉字串**：回傳把字串 `s` 前後反過來的新字串。
@@ -97,8 +95,6 @@ None [5, 4, 3, 2, 1]
 
 <!-- solution: ch04_02_palindrome -->
 
-> 練習：[`practice/ch04_02_palindrome.py`](practice/ch04_02_palindrome.py) · 自我檢查：`python3 scripts/check.py ch04_02`
-
 ### 題目
 
 判斷字串 `s` 正著讀和反著讀是不是完全一樣（大小寫、空白、標點都要一樣）。
@@ -152,8 +148,6 @@ print([is_palindrome_two_pointers(s) for s in ("racecar", "abba", "abc", "Aba", 
 ## 4.3 統計每個字元出現次數【常考】
 
 <!-- solution: ch04_03_char_count -->
-
-> 練習：[`practice/ch04_03_char_count.py`](practice/ch04_03_char_count.py) · 自我檢查：`python3 scripts/check.py ch04_03`
 
 ### 題目
 
@@ -229,8 +223,6 @@ print(count_vowels_loop("Hello World"), count_vowels_loop("rhythm"), count_vowel
 ## 4.4 判斷兩個字串是否為相同字母重排【常考】
 
 <!-- solution: ch04_04_anagram -->
-
-> 練習：[`practice/ch04_04_anagram.py`](practice/ch04_04_anagram.py) · 自我檢查：`python3 scripts/check.py ch04_04`
 
 ### 題目
 
@@ -330,8 +322,6 @@ print(group_anagrams_sorted(["eat", "tea", "tan", "ate", "nat", "bat"]))
 
 <!-- solution: ch04_05_first_unique_char -->
 
-> 練習：[`practice/ch04_05_first_unique_char.py`](practice/ch04_05_first_unique_char.py) · 自我檢查：`python3 scripts/check.py ch04_05`
-
 ### 題目
 
 回傳 `s` 裡第一個只出現一次的字元；全部都有重複（或 `s` 是空字串）就回傳 `None`。
@@ -403,8 +393,6 @@ l v None
 
 <!-- solution: ch04_06_reverse_words -->
 
-> 練習：[`practice/ch04_06_reverse_words.py`](practice/ch04_06_reverse_words.py) · 自我檢查：`python3 scripts/check.py ch04_06`
-
 ### 題目
 
 把句子裡的單字順序反過來（單字本身不反轉）。單字之間可能有好幾個空白，前後也可能有空白；回傳的句子單字之間只留一個空白，前後不留空白。（LeetCode 151）
@@ -450,8 +438,6 @@ print(repr(reverse_words_builtin("the sky is blue")), repr(reverse_words_builtin
 ## 4.7 字串壓縮【加分】
 
 <!-- solution: ch04_07_compress_string -->
-
-> 練習：[`practice/ch04_07_compress_string.py`](practice/ch04_07_compress_string.py) · 自我檢查：`python3 scripts/check.py ch04_07`
 
 ### 題目
 

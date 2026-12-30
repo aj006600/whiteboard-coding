@@ -8,7 +8,7 @@ Usage:
     uv run --python 3.13 --no-project scripts/verify.py --no-tests 01-patterns.md  # skip the tests too
 
 What is checked:
-    1. Every solutions/X.py has practice/X.py (same functions, same parameters) and tests/test_X.py.
+    1. Every solutions/X.py has tests/test_X.py, and every test file has its solution.
     2. All tests pass against solutions/.
     3. Every ```python block in the Markdown files runs in a fresh process.
        After <!-- solution: X --> (until the next # or ## heading) a block can use every name
@@ -624,54 +624,18 @@ def process_file(path: Path, python: str, update: bool, sols: Solutions, pool, s
 # --------------------------------------------------------------------------- repo checks
 
 
-SIGNATURES = r"""
-import importlib, inspect, json, sys
-sys.path.insert(0, sys.argv[1])
-out = {}
-for name in sys.argv[2:]:
-    sigs = {}
-    for target in ("solutions", "practice"):
-        try:
-            mod = importlib.import_module(target + "." + name)
-        except Exception as e:
-            sigs[target] = "IMPORT ERROR: " + type(e).__name__ + ": " + str(e)
-            continue
-        sigs[target] = {k: str(inspect.signature(v)) for k, v in vars(mod).items()
-                        if inspect.isfunction(v) and v.__module__ == mod.__name__ and not k.startswith("_")}
-    out[name] = sigs
-print(json.dumps(out))
-"""
-
-
 def check_repo(python: str) -> tuple[list[str], str]:
-    import json
-
     failures: list[str] = []
     names = sorted(p.stem for p in (ROOT / "solutions").glob("ch*.py"))
     for name in names:
-        if not (ROOT / "practice" / f"{name}.py").exists():
-            failures.append(f"practice/{name}.py is missing")
         if not (ROOT / "tests" / f"test_{name}.py").exists():
             failures.append(f"tests/test_{name}.py is missing")
-    for folder in ("practice", "tests"):
-        for p in (ROOT / folder).glob("*.py"):
-            stem = p.stem.removeprefix("test_")
-            if stem.startswith("ch") and stem not in names:
-                failures.append(f"{folder}/{p.name} has no matching solutions/{stem}.py")
-    proc = subprocess.run([python, "-c", SIGNATURES, str(ROOT), *names], capture_output=True, text=True,
-                          env=env_with("0"))
-    if proc.returncode != 0:
-        failures.append("could not read signatures:\n" + proc.stderr)
-    else:
-        for name, sigs in json.loads(proc.stdout).items():
-            sol, pra = sigs.get("solutions"), sigs.get("practice")
-            if isinstance(sol, str) or isinstance(pra, str):
-                failures.append(f"{name}: {sol if isinstance(sol, str) else pra}")
-            elif sol != pra:
-                failures.append(f"practice/{name}.py functions {pra} do not match solutions {sol}")
+    for p in (ROOT / "tests").glob("test_ch*.py"):
+        stem = p.stem.removeprefix("test_")
+        if stem not in names:
+            failures.append(f"tests/{p.name} has no matching solutions/{stem}.py")
 
-    env = env_with("0") | {"TARGET": "solutions"}
-    proc = subprocess.run([python, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=ROOT, env=env,
+    proc = subprocess.run([python, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=ROOT, env=env_with("0"),
                           capture_output=True, text=True)
     summary = [ln for ln in proc.stderr.splitlines() if ln.startswith("Ran ")]
     status = proc.stderr.strip().splitlines()[-1] if proc.stderr.strip() else ""
@@ -685,7 +649,7 @@ def main() -> int:
     parser.add_argument("files", nargs="*", type=Path, help="markdown files (default: every .md in the repo root)")
     parser.add_argument("--update", action="store_true", help="rewrite output sections and gen regions")
     parser.add_argument("--python", default=sys.executable, help="interpreter that runs the code")
-    parser.add_argument("--no-tests", action="store_true", help="skip the tests and practice checks")
+    parser.add_argument("--no-tests", action="store_true", help="skip the tests")
     args = parser.parse_args()
 
     version = subprocess.run([args.python, "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
@@ -698,7 +662,7 @@ def main() -> int:
     all_failures: list[str] = []
     if not args.no_tests:
         all_failures, test_line = check_repo(args.python)
-        print(f"  {'FAIL' if all_failures else 'ok':4} tests and practice files — {test_line}")
+        print(f"  {'FAIL' if all_failures else 'ok':4} tests — {test_line}")
 
     files = [f.resolve() for f in args.files] or sorted(ROOT.glob("*.md"))
     sols = Solutions()

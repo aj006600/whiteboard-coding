@@ -19,8 +19,6 @@
 
 <!-- solution: ch05_01_max_min -->
 
-> 練習：[`practice/ch05_01_max_min.py`](practice/ch05_01_max_min.py) · 自我檢查：`python3 scripts/check.py ch05_01`
-
 ### 題目
 
 回傳 list 裡的最大值和最小值 `(最大, 最小)`；空 list 回傳 `None`。通常會要求**不能用 `max`、`min`**。
@@ -74,8 +72,6 @@ print(max_min_loop([3, 7, 1, 9, 4]), max_min_loop([-5]), max_min_loop([]))
 ## 5.2 找第二大的數【常考】
 
 <!-- solution: ch05_02_second_largest -->
-
-> 練習：[`practice/ch05_02_second_largest.py`](practice/ch05_02_second_largest.py) · 自我檢查：`python3 scripts/check.py ch05_02`
 
 ### 題目
 
@@ -149,8 +145,6 @@ print(second_largest_one_pass([3, 7, 1, 9, 4]), second_largest_one_pass([5, 5, 3
 
 <!-- solution: ch05_03_remove_duplicates -->
 
-> 練習：[`practice/ch05_03_remove_duplicates.py`](practice/ch05_03_remove_duplicates.py) · 自我檢查：`python3 scripts/check.py ch05_03`
-
 ### 題目
 
 回傳一個新 list：每個值只留**第一次出現**的那個，順序和原本一樣。
@@ -220,8 +214,6 @@ print(dedupe_set([3, 1, 3, 2, 1]), dedupe_set([]))
 ## 5.4 兩數之和【常考】
 
 <!-- solution: ch05_04_two_sum -->
-
-> 練習：[`practice/ch05_04_two_sum.py`](practice/ch05_04_two_sum.py) · 自我檢查：`python3 scripts/check.py ch05_04`
 
 ### 題目
 
@@ -295,8 +287,6 @@ print(two_sum_dict([2, 7, 11, 15], 9), two_sum_dict([3, 2, 4], 6), two_sum_dict(
 
 <!-- solution: ch05_05_merge_sorted -->
 
-> 練習：[`practice/ch05_05_merge_sorted.py`](practice/ch05_05_merge_sorted.py) · 自我檢查：`python3 scripts/check.py ch05_05`
-
 ### 題目
 
 `a` 和 `b` 都已經由小到大排好，回傳合併後、一樣由小到大排好的**新 list**。
@@ -351,8 +341,6 @@ print(merge_two_pointers([1, 3, 5], [2, 4, 6, 8]), merge_two_pointers([], [1, 2]
 ## 5.6 找出缺少的數字【常考】
 
 <!-- solution: ch05_06_missing_number -->
-
-> 練習：[`practice/ch05_06_missing_number.py`](practice/ch05_06_missing_number.py) · 自我檢查：`python3 scripts/check.py ch05_06`
 
 ### 題目
 
@@ -418,8 +406,6 @@ print(missing_sum([3, 1, 5, 2]), missing_sum([2, 3]), missing_sum([]))
 ## 5.7 把零移到最後【常考】
 
 <!-- solution: ch05_07_move_zeros -->
-
-> 練習：[`practice/ch05_07_move_zeros.py`](practice/ch05_07_move_zeros.py) · 自我檢查：`python3 scripts/check.py ch05_07`
 
 ### 題目
 
@@ -487,8 +473,6 @@ None [1, 3, 12, 0, 0]
 
 <!-- solution: ch05_08_most_frequent -->
 
-> 練習：[`practice/ch05_08_most_frequent.py`](practice/ch05_08_most_frequent.py) · 自我檢查：`python3 scripts/check.py ch05_08`
-
 ### 題目
 
 回傳 list 裡出現最多次的元素；同樣多次時回傳**最先出現**的那個；空 list 回傳 `None`。
@@ -543,8 +527,6 @@ print(most_frequent_dict([1, 3, 2, 3, 1, 3]), most_frequent_dict([2, 1, 1, 2]), 
 ## 5.9 買賣股票的最佳時機【常考】
 
 <!-- solution: ch05_09_best_time_to_buy_sell_stock -->
-
-> 練習：[`practice/ch05_09_best_time_to_buy_sell_stock.py`](practice/ch05_09_best_time_to_buy_sell_stock.py) · 自我檢查：`python3 scripts/check.py ch05_09`
 
 ### 題目
 
@@ -614,8 +596,6 @@ print(max_profit([7, 1, 5, 3, 6, 4]), max_profit([7, 6, 4, 3, 1]), max_profit([]
 ## 5.10 最大連續子陣列和【加分】
 
 <!-- solution: ch05_10_max_subarray -->
-
-> 練習：[`practice/ch05_10_max_subarray.py`](practice/ch05_10_max_subarray.py) · 自我檢查：`python3 scripts/check.py ch05_10`
 
 ### 題目
 

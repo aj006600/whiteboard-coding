@@ -14,8 +14,6 @@
 
 <!-- solution: ch03_01_fizzbuzz -->
 
-> 練習：[`practice/ch03_01_fizzbuzz.py`](practice/ch03_01_fizzbuzz.py) · 自我檢查：`python3 scripts/check.py ch03_01`
-
 ### 題目
 
 回傳 1 到 n 的字串 list：3 的倍數換成 `"Fizz"`，5 的倍數換成 `"Buzz"`，同時是 3 和 5 的倍數換成 `"FizzBuzz"`，其他的放數字本身（轉成字串）。
@@ -124,8 +122,6 @@ for year in [2024, 2023, 1900, 2000, 2100]:
 
 <!-- solution: ch03_02_is_prime -->
 
-> 練習：[`practice/ch03_02_is_prime.py`](practice/ch03_02_is_prime.py) · 自我檢查：`python3 scripts/check.py ch03_02`
-
 ### 題目
 
 判斷整數 n 是不是質數：大於 1，而且只能被 1 和自己整除。
@@ -229,8 +225,6 @@ print(primes_sieve(30), primes_sieve(1))
 
 <!-- solution: ch03_03_gcd_lcm -->
 
-> 練習：[`practice/ch03_03_gcd_lcm.py`](practice/ch03_03_gcd_lcm.py) · 自我檢查：`python3 scripts/check.py ch03_03`
-
 ### 題目
 
 - `gcd(a, b)`：同時整除 a 和 b 的最大整數（Greatest Common Divisor）。
@@ -297,8 +291,6 @@ print(lcm(4, 6), lcm(7, 5), lcm(0, 5))
 ## 3.4 反轉整數與回文數【常考】
 
 <!-- solution: ch03_04_reverse_integer -->
-
-> 練習：[`practice/ch03_04_reverse_integer.py`](practice/ch03_04_reverse_integer.py) · 自我檢查：`python3 scripts/check.py ch03_04`
 
 ### 題目
 
@@ -383,8 +375,6 @@ print([is_palindrome_num_math(x) for x in (121, 123, -121, 10, 0)])
 ## 3.5 1 到 n 的總和與奇偶數和【常考】
 
 <!-- solution: ch03_05_sum_odd_even -->
-
-> 練習：[`practice/ch03_05_sum_odd_even.py`](practice/ch03_05_sum_odd_even.py) · 自我檢查：`python3 scripts/check.py ch03_05`
 
 ### 題目
 

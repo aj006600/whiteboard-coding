@@ -1,21 +1,14 @@
-"""Shared test helpers.
-
-TARGET (environment variable) picks the folder the tests import from:
-solutions (default) or practice. scripts/check.py sets it for you.
-"""
+"""Shared test helpers."""
 
 import contextlib
 import importlib
 import io
-import os
 import unittest
-
-TARGET = os.environ.get("TARGET", "solutions")
 
 
 def load(name):
-    """Import solutions.<name> or practice.<name>, depending on TARGET."""
-    return importlib.import_module(f"{TARGET}.{name}")
+    """Import solutions.<name>."""
+    return importlib.import_module(f"solutions.{name}")
 
 
 def printed(func, *args):

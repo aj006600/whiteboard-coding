@@ -16,8 +16,6 @@
 
 <!-- solution: ch02_01_climb_stairs -->
 
-> 練習：[`practice/ch02_01_climb_stairs.py`](practice/ch02_01_climb_stairs.py) · 自我檢查：`python3 scripts/check.py ch02_01`
-
 ### 題目
 
 1. **爬樓梯**：有 n 階樓梯，每次可以走 1 階或 2 階，走到頂端共有幾種不同的走法？
@@ -159,8 +157,6 @@ print([climb3_list(n) for n in range(1, 8)])
 
 <!-- solution: ch02_02_factorial -->
 
-> 練習：[`practice/ch02_02_factorial.py`](practice/ch02_02_factorial.py) · 自我檢查：`python3 scripts/check.py ch02_02`
-
 ### 題目
 
 回傳 n! = 1 × 2 × … × n，規定 0! = 1。
@@ -225,8 +221,6 @@ print(factorial_loop(4), factorial_loop(1), factorial_loop(0))
 ## 2.3 次方【必考】
 
 <!-- solution: ch02_03_power -->
-
-> 練習：[`practice/ch02_03_power.py`](practice/ch02_03_power.py) · 自我檢查：`python3 scripts/check.py ch02_03`
 
 ### 題目
 
@@ -297,8 +291,6 @@ print(power_fast(2, 10), power_fast(3, 0), power_fast(-2, 3))
 
 <!-- solution: ch02_04_digit_sum -->
 
-> 練習：[`practice/ch02_04_digit_sum.py`](practice/ch02_04_digit_sum.py) · 自我檢查：`python3 scripts/check.py ch02_04`
-
 ### 題目
 
 回傳整數 n 每一位數字的和，負數忽略負號。
@@ -366,8 +358,6 @@ print(digit_sum_recursive(1234), digit_sum_recursive(0), digit_sum_recursive(-50
 ## 2.5 打家劫舍【常考】
 
 <!-- solution: ch02_05_house_robber -->
-
-> 練習：[`practice/ch02_05_house_robber.py`](practice/ch02_05_house_robber.py) · 自我檢查：`python3 scripts/check.py ch02_05`
 
 ### 題目
 
@@ -438,8 +428,6 @@ print(rob_two_vars([1, 2, 3, 1]), rob_two_vars([2, 7, 9, 3, 1]), rob_two_vars([2
 ## 2.6 零錢兌換【常考】
 
 <!-- solution: ch02_06_coin_change -->
-
-> 練習：[`practice/ch02_06_coin_change.py`](practice/ch02_06_coin_change.py) · 自我檢查：`python3 scripts/check.py ch02_06`
 
 ### 題目
 
@@ -515,8 +503,6 @@ print(coin_change([1, 2, 5], 11), coin_change([1, 3, 4], 6), coin_change([2], 3)
 ## 2.7 走格子【常考】
 
 <!-- solution: ch02_07_unique_paths -->
-
-> 練習：[`practice/ch02_07_unique_paths.py`](practice/ch02_07_unique_paths.py) · 自我檢查：`python3 scripts/check.py ch02_07`
 
 ### 題目
 

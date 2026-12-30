@@ -16,8 +16,6 @@
 
 <!-- solution: ch08_01_linked_list_basics -->
 
-> 練習：[`practice/ch08_01_linked_list_basics.py`](practice/ch08_01_linked_list_basics.py) · 自我檢查：`python3 scripts/check.py ch08_01`
-
 ### 題目
 
 寫三個函式：
@@ -140,8 +138,6 @@ print(list_length(build_list([1, 2, 3])), list_length(None))
 
 <!-- solution: ch08_02_remove_value -->
 
-> 練習：[`practice/ch08_02_remove_value.py`](practice/ch08_02_remove_value.py) · 自我檢查：`python3 scripts/check.py ch08_02`
-
 ### 題目
 
 給一條 linked list 的頭節點 `head` 和一個值 `val`，刪掉**所有**值等於 `val` 的節點，回傳新的頭節點。（LeetCode 203）
@@ -197,8 +193,6 @@ print(remove_value(build_list([6, 6, 1]), 6), remove_value(build_list([7, 7]), 7
 
 <!-- solution: ch08_03_remove_duplicates -->
 
-> 練習：[`practice/ch08_03_remove_duplicates.py`](practice/ch08_03_remove_duplicates.py) · 自我檢查：`python3 scripts/check.py ch08_03`
-
 ### 題目
 
 給一條已經**由小到大排好**的 linked list，刪掉重複的值，讓每個值只留一個，回傳頭節點。（LeetCode 83）
@@ -250,8 +244,6 @@ print(remove_duplicates(build_list([1, 1, 2, 3, 3])), remove_duplicates(build_li
 ## 8.4 反轉 linked list【常考】
 
 <!-- solution: ch08_04_reverse_linked_list -->
-
-> 練習：[`practice/ch08_04_reverse_linked_list.py`](practice/ch08_04_reverse_linked_list.py) · 自我檢查：`python3 scripts/check.py ch08_04`
 
 ### 題目
 
@@ -306,8 +298,6 @@ print(reverse_list_iterative(build_list([1, 2, 3])), reverse_list_iterative(None
 ## 8.5 合併兩條排序好的 linked list【常考】
 
 <!-- solution: ch08_05_merge_two_lists -->
-
-> 練習：[`practice/ch08_05_merge_two_lists.py`](practice/ch08_05_merge_two_lists.py) · 自我檢查：`python3 scripts/check.py ch08_05`
 
 ### 題目
 
@@ -368,8 +358,6 @@ print(merge_two_lists(None, build_list([1, 2])), merge_two_lists(None, None))
 ## 8.6 找中間節點【常考】
 
 <!-- solution: ch08_06_middle_node -->
-
-> 練習：[`practice/ch08_06_middle_node.py`](practice/ch08_06_middle_node.py) · 自我檢查：`python3 scripts/check.py ch08_06`
 
 ### 題目
 
@@ -447,8 +435,6 @@ print(middle_node(build_list([1, 2, 3, 4])))
 ## 8.7 判斷 linked list 有沒有環【常考】
 
 <!-- solution: ch08_07_linked_list_cycle -->
-
-> 練習：[`practice/ch08_07_linked_list_cycle.py`](practice/ch08_07_linked_list_cycle.py) · 自我檢查：`python3 scripts/check.py ch08_07`
 
 ### 題目
 

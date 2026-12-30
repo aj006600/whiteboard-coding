@@ -12,8 +12,6 @@
 
 <!-- solution: ch06_01_transpose -->
 
-> 練習：[`practice/ch06_01_transpose.py`](practice/ch06_01_transpose.py) · 自我檢查：`python3 scripts/check.py ch06_01`
-
 ### 題目
 
 給一個 m × n 的矩陣 `matrix`，回傳它的轉置：原本第 r 列第 c 欄的數字，要放到第 c 列第 r 欄。不一定是正方形。（LeetCode 867）
@@ -65,8 +63,6 @@ print(transpose([[1, 2, 3], [4, 5, 6]]), transpose([[1, 2], [3, 4]]))
 ## 6.2 順時針轉 90 度【常考】
 
 <!-- solution: ch06_02_rotate_matrix -->
-
-> 練習：[`practice/ch06_02_rotate_matrix.py`](practice/ch06_02_rotate_matrix.py) · 自我檢查：`python3 scripts/check.py ch06_02`
 
 ### 題目
 
@@ -143,8 +139,6 @@ None [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
 ## 6.3 矩陣乘法（不用 numpy）【常考】
 
 <!-- solution: ch06_03_matrix_multiply -->
-
-> 練習：[`practice/ch06_03_matrix_multiply.py`](practice/ch06_03_matrix_multiply.py) · 自我檢查：`python3 scripts/check.py ch06_03`
 
 ### 題目
 

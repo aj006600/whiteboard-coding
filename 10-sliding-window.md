@@ -11,8 +11,6 @@
 
 <!-- solution: ch10_01_max_sum_subarray -->
 
-> 練習：[`practice/ch10_01_max_sum_subarray.py`](practice/ch10_01_max_sum_subarray.py) · 自我檢查：`python3 scripts/check.py ch10_01`
-
 ### 題目
 
 給一個整數 list `nums` 和整數 `k`，回傳「長度剛好是 k 的**連續**子陣列」裡最大的和。`k` 小於等於 0，或比 `nums` 的長度大時，回傳 `None`。
@@ -85,8 +83,6 @@ print(max_sum_window([2, 1, 5, 1, 3, 2], 3), max_sum_window([-3, -1, -2], 2), ma
 ## 10.2 最長不重複子字串【常考】
 
 <!-- solution: ch10_02_longest_unique_substring -->
-
-> 練習：[`practice/ch10_02_longest_unique_substring.py`](practice/ch10_02_longest_unique_substring.py) · 自我檢查：`python3 scripts/check.py ch10_02`
 
 ### 題目
 

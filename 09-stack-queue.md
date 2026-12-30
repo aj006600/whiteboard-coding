@@ -13,8 +13,6 @@
 
 <!-- solution: ch09_01_stack_queue -->
 
-> 練習：[`practice/ch09_01_stack_queue.py`](practice/ch09_01_stack_queue.py) · 自我檢查：`python3 scripts/check.py ch09_01`
-
 ### 題目
 
 實作兩個 class。從空的 stack 或 queue 拿東西（`pop`、`dequeue`、`peek`）時 raise `IndexError`。
@@ -125,8 +123,6 @@ print(q.dequeue(), q.peek(), q.size(), q.is_empty())
 
 <!-- solution: ch09_02_valid_parentheses -->
 
-> 練習：[`practice/ch09_02_valid_parentheses.py`](practice/ch09_02_valid_parentheses.py) · 自我檢查：`python3 scripts/check.py ch09_02`
-
 ### 題目
 
 字串 `s` 只包含 `()[]{}` 這六種字元，判斷括號是不是正確配對：每個左括號都要被**同種類**的右括號關起來，而且**後開的要先關**。（LeetCode 20）
@@ -190,8 +186,6 @@ for s in ["()", "()[]{}", "([]{})", "([)]", "(]", "((", "", "]"]:
 ## 9.3 最小值 stack【常考】
 
 <!-- solution: ch09_03_min_stack -->
-
-> 練習：[`practice/ch09_03_min_stack.py`](practice/ch09_03_min_stack.py) · 自我檢查：`python3 scripts/check.py ch09_03`
 
 ### 題目
 
@@ -261,8 +255,6 @@ print(s.get_min(), s.pop(), s.pop(), s.get_min(), s.top())
 ## 9.4 用兩個 stack 做 queue【常考】
 
 <!-- solution: ch09_04_queue_by_stacks -->
-
-> 練習：[`practice/ch09_04_queue_by_stacks.py`](practice/ch09_04_queue_by_stacks.py) · 自我檢查：`python3 scripts/check.py ch09_04`
 
 ### 題目
 

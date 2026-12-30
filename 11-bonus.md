@@ -14,8 +14,6 @@
 
 <!-- solution: ch11_01_tree_traversal -->
 
-> 練習：[`practice/ch11_01_tree_traversal.py`](practice/ch11_01_tree_traversal.py) · 自我檢查：`python3 scripts/check.py ch11_01`
-
 ### 題目
 
 給一棵二元樹的根節點 `root`，分別回傳前序、中序、後序、層序走訪的值。用這棵樹當例子：
@@ -123,8 +121,6 @@ print(level_order(root), level_order(None))
 
 <!-- solution: ch11_02_tree_depth_invert -->
 
-> 練習：[`practice/ch11_02_tree_depth_invert.py`](practice/ch11_02_tree_depth_invert.py) · 自我檢查：`python3 scripts/check.py ch11_02`
-
 ### 題目
 
 給一棵二元樹的根節點 `root`，寫兩個函式：
@@ -201,8 +197,6 @@ print(level_order(invert_tree(root)), invert_tree(None))
 
 <!-- solution: ch11_03_top_k -->
 
-> 練習：[`practice/ch11_03_top_k.py`](practice/ch11_03_top_k.py) · 自我檢查：`python3 scripts/check.py ch11_03`
-
 ### 題目
 
 寫兩種函式：
@@ -268,8 +262,6 @@ print(top_k_largest([3, 2, 1, 5, 6, 4], 2), top_k_largest([1, 1, 1], 2))
 ## 11.4 LRU cache【加分】
 
 <!-- solution: ch11_04_lru_cache -->
-
-> 練習：[`practice/ch11_04_lru_cache.py`](practice/ch11_04_lru_cache.py) · 自我檢查：`python3 scripts/check.py ch11_04`
 
 ### 題目
 
@@ -343,8 +335,6 @@ print(cache.get(2), cache.get(3), list(cache.cache))
 ## 11.5 島嶼數量【加分】
 
 <!-- solution: ch11_05_num_islands -->
-
-> 練習：[`practice/ch11_05_num_islands.py`](practice/ch11_05_num_islands.py) · 自我檢查：`python3 scripts/check.py ch11_05`
 
 ### 題目
 

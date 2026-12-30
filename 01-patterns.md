@@ -14,8 +14,6 @@
 
 <!-- solution: ch01_01_right_triangle -->
 
-> 練習：[`practice/ch01_01_right_triangle.py`](practice/ch01_01_right_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_01`
-
 ### 題目
 
 印出 n 行的直角三角形：第 i 行印 i 個星號。n = 4 時要印出：
@@ -137,8 +135,6 @@ number_triangle_accumulate(4)
 
 <!-- solution: ch01_02_pyramid -->
 
-> 練習：[`practice/ch01_02_pyramid.py`](practice/ch01_02_pyramid.py) · 自我檢查：`python3 scripts/check.py ch01_02`
-
 ### 題目
 
 印出 n 行的置中金字塔。n = 4 時要印出：
@@ -243,8 +239,6 @@ diamond_mul(4)
 ## 1.3 空心直角三角形【必考】
 
 <!-- solution: ch01_03_hollow_triangle -->
-
-> 練習：[`practice/ch01_03_hollow_triangle.py`](practice/ch01_03_hollow_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_03`
 
 ### 題目
 
@@ -353,8 +347,6 @@ hollow_square_mul(2)
 
 <!-- solution: ch01_04_multiplication_table -->
 
-> 練習：[`practice/ch01_04_multiplication_table.py`](practice/ch01_04_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_04`
-
 ### 題目
 
 印出下三角形的乘法表：第 i 行印出 1×i 到 i×i，項目之間用一個空格隔開，行尾不要有空格。n 預設是 9。n = 4 時要印出：
@@ -411,8 +403,6 @@ multiplication_table_join(4)
 ## 1.5 巴斯卡三角形【常考】
 
 <!-- solution: ch01_05_pascal_triangle -->
-
-> 練習：[`practice/ch01_05_pascal_triangle.py`](practice/ch01_05_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_05`
 
 ### 題目
 

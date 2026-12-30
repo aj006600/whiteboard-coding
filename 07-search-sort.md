@@ -12,8 +12,6 @@
 
 <!-- solution: ch07_01_binary_search -->
 
-> 練習：[`practice/ch07_01_binary_search.py`](practice/ch07_01_binary_search.py) · 自我檢查：`python3 scripts/check.py ch07_01`
-
 ### 題目
 
 `nums` 已經**由小到大排好**，而且沒有重複的數字。找 `target` 的 index，找不到回傳 -1。
@@ -90,8 +88,6 @@ print(binary_search_loop(nums, 7), binary_search_loop(nums, 4), binary_search_lo
 
 <!-- solution: ch07_02_bubble_sort -->
 
-> 練習：[`practice/ch07_02_bubble_sort.py`](practice/ch07_02_bubble_sort.py) · 自我檢查：`python3 scripts/check.py ch07_02`
-
 ### 題目
 
 不用 `sorted()` 和 `list.sort()`，把 `nums` 由小到大排好。原地修改 `nums`，並回傳同一個 list。
@@ -146,8 +142,6 @@ print(bubble_sort_early_exit([5, 1, 4, 2, 8]), bubble_sort_early_exit([3, 3, 1])
 ## 7.3 合併區間【常考】
 
 <!-- solution: ch07_03_merge_intervals -->
-
-> 練習：[`practice/ch07_03_merge_intervals.py`](practice/ch07_03_merge_intervals.py) · 自我檢查：`python3 scripts/check.py ch07_03`
 
 ### 題目
 
