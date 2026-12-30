@@ -11,24 +11,6 @@
 """
 
 
-# 最直覺：get_min 每次用 min() 掃過整個 stack，O(n)
-class MinStackScan:
-    def __init__(self):
-        self.items = []
-
-    def push(self, x):
-        self.items.append(x)
-
-    def pop(self):
-        return self.items.pop()
-
-    def top(self):
-        return self.items[-1]
-
-    def get_min(self):
-        return min(self.items)
-
-
 # 解法：多一個 stack 記「到這一層為止的最小值」，get_min 是 O(1)
 class MinStack:
     def __init__(self):

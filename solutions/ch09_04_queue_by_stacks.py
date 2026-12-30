@@ -13,29 +13,6 @@ pop、peek 只會在 queue 不是空的時候呼叫。
 """
 
 
-# 最直覺：一個 stack 的最上面永遠是最早進來的；push 時先倒到暫存的 stack 再倒回來，O(n)
-class MyQueueNaive:
-    def __init__(self):
-        self.stack = []
-
-    def push(self, x):
-        temp = []
-        while self.stack:
-            temp.append(self.stack.pop())
-        self.stack.append(x)
-        while temp:
-            self.stack.append(temp.pop())
-
-    def pop(self):
-        return self.stack.pop()
-
-    def peek(self):
-        return self.stack[-1]
-
-    def empty(self):
-        return not self.stack
-
-
 # 解法：in_stack 只管放、out_stack 只管拿；out_stack 空了才把 in_stack 整個倒過去，攤銷 O(1)
 class MyQueue:
     def __init__(self):

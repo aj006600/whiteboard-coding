@@ -35,11 +35,6 @@ MIXED = {
 
 
 class TestValidParentheses(unittest.TestCase):
-    def test_counter_round_brackets(self):
-        for s, want in ROUND_ONLY.items():
-            with self.subTest(func="is_valid_counter", s=s):
-                self.assertEqual(m.is_valid_counter(s), want)
-
     def test_stack_round_brackets(self):
         for s, want in ROUND_ONLY.items():
             with self.subTest(func="is_valid_stack", s=s):

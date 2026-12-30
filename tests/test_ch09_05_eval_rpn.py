@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch09_05_eval_rpn")
-FUNCS = ["eval_rpn", "eval_rpn_dict"]
+FUNCS = ["eval_rpn"]
 
 
 class TestEvalRPN(unittest.TestCase):

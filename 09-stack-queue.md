@@ -28,6 +28,16 @@
 依序放進 1、2、3 之後：stack 的 `pop()` 拿到 3，queue 的 `dequeue()` 拿到 1。`peek()` 只看不拿。
 
 <details>
+<summary>思路</summary>
+
+- **stack**：只在一端放和拿。list 的尾巴 `append`、`pop()` 都是 O(1)，所以把尾巴當成最上面。
+- **queue**：一端放、另一端拿。list 的 `pop(0)` 要把後面全部往前搬，是 O(n)；`collections.deque` 的 `append`、`popleft()` 都是 O(1)。
+- **空的時候**：先檢查再拿，raise 一個看得懂的 `IndexError`；`is_empty` 寫 `not self.items`，list 和 deque 都適用。
+- **最常見的錯**：queue 用 list 的 `pop()` 從尾巴拿，就變成 stack 了；`peek` 寫成 `pop`，每看一次就少一個。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **Stack：用 list**（每個操作 O(1)）
@@ -55,7 +65,18 @@ class Stack:
 
     def size(self):
         return len(self.items)
+
+s = Stack()
+for x in (1, 2, 3):
+    s.push(x)
+print(s.pop(), s.peek(), s.size(), s.is_empty())
 ```
+
+<!-- output -->
+```text
+3 2 2 False
+```
+<!-- /output -->
 
 **Queue：用 deque**（每個操作 O(1)）
 
@@ -84,13 +105,7 @@ class Queue:
 
     def size(self):
         return len(self.items)
-```
 
-```python
-s = Stack()
-for x in (1, 2, 3):
-    s.push(x)
-print(s.pop(), s.peek(), s.size(), s.is_empty())
 q = Queue()
 for x in (1, 2, 3):
     q.enqueue(x)
@@ -99,23 +114,7 @@ print(q.dequeue(), q.peek(), q.size(), q.is_empty())
 
 <!-- output -->
 ```text
-3 2 2 False
 1 2 2 False
-```
-<!-- /output -->
-
-<!-- verify: error IndexError -->
-
-```python
-s = Stack()
-print(s.is_empty(), s.size())
-s.pop()
-```
-
-<!-- output -->
-```text
-True 0
-IndexError: pop from empty stack
 ```
 <!-- /output -->
 
@@ -143,24 +142,18 @@ IndexError: pop from empty stack
 | `""` | `True` | 空字串 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：「後開的先關」就是後進先出，用 stack。左括號 `append`；右括號時 stack 是空的、或 `pop()` 出來的不是對應的左括號，就是 False；全部讀完 stack 要是空的。
+- **dict 配對**：`pairs = {")": "(", "]": "[", "}": "{"}` 記「右括號 → 左括號」，比寫一串 `if` 乾淨。
+- **最常見的錯**：最後忘了檢查 stack 是不是空的，`"(("` 會被當成 True；只數數量（計數器）不知道順序，`"([)]"` 每種都一左一右，卻不是正確配對。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**解法一（直覺，只能處理圓括號）：計數器**（O(n) 時間、O(1) 空間）
-
-```python
-def is_valid_counter(s):
-    count = 0
-    for ch in s:
-        if ch == "(":
-            count += 1
-        elif ch == ")":
-            count -= 1
-            if count < 0:
-                return False
-    return count == 0
-```
-
-**解法二：堆疊**（三種括號都能處理；O(n) 時間、O(n) 空間）
+**解法：堆疊**（O(n) 時間、O(n) 空間）
 
 ```python
 def is_valid_stack(s):
@@ -173,12 +166,9 @@ def is_valid_stack(s):
         else:
             stack.append(ch)
     return not stack
-```
 
-```python
 for s in ["()", "()[]{}", "([]{})", "([)]", "(]", "((", "", "]"]:
     print(repr(s), is_valid_stack(s))
-print(is_valid_counter("(())"), is_valid_counter("(()"), is_valid_counter(")("))
 ```
 
 <!-- output -->
@@ -191,7 +181,6 @@ print(is_valid_counter("(())"), is_valid_counter("(()"), is_valid_counter(")("))
 '((' False
 '' True
 ']' False
-True False False
 ```
 <!-- /output -->
 
@@ -218,29 +207,18 @@ True False False
 | `get_min()` | `5` | `[5]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：多一個 stack `mins`，和資料的 stack 一樣高，每一層記「從最底下到這一層為止的最小值」：push 時放 `min(x, 目前的最小值)`，pop 時兩個一起 pop，最小值永遠是 `mins[-1]`。
+- **直覺解**：`get_min` 每次 `min(self.items)` 掃一遍，O(n)。
+- **最常見的錯**：只用一個變數記最小值，最小值被 pop 掉之後就不知道第二小的是誰；pop 時忘了一起 pop `mins`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：每次掃一遍**（`get_min` O(n)，其他 O(1)）
-
-```python
-class MinStackScan:
-    def __init__(self):
-        self.items = []
-
-    def push(self, x):
-        self.items.append(x)
-
-    def pop(self):
-        return self.items.pop()
-
-    def top(self):
-        return self.items[-1]
-
-    def get_min(self):
-        return min(self.items)
-```
-
-**解法：多一個 stack 記最小值**（面試的主解；每個操作 O(1)，多一個 stack 的 O(n) 空間）
+**解法：多一個 stack 記最小值**（每個操作 O(1)，多一個 stack 的 O(n) 空間）
 
 ```python
 class MinStack:
@@ -264,20 +242,16 @@ class MinStack:
 
     def get_min(self):
         return self.mins[-1]
-```
 
-```python
-for cls in (MinStackScan, MinStack):
-    s = cls()
-    for x in (5, 3, 7):
-        s.push(x)
-    print(cls.__name__, s.get_min(), s.pop(), s.pop(), s.get_min(), s.top())
+s = MinStack()
+for x in (5, 3, 7):
+    s.push(x)
+print(s.get_min(), s.pop(), s.pop(), s.get_min(), s.top())
 ```
 
 <!-- output -->
 ```text
-MinStackScan 3 7 3 5 5
-MinStack 3 7 3 5 5
+3 7 3 5 5
 ```
 <!-- /output -->
 
@@ -307,34 +281,18 @@ MinStack 3 7 3 5 5
 | `empty()` | `True` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：一疊盤子整個倒到另一疊，順序就反過來了。`in_stack` 只管放，`out_stack` 只管拿；要拿的時候，`out_stack` 是空的才把 `in_stack` 整個倒過去。
+- **攤銷 O(1)**：每個元素只會被倒一次，某一次 pop 可能要倒 n 個，但 n 次操作加起來還是 O(n)，平均每次 O(1)。
+- **最常見的錯**：每次拿都把 `in_stack` 倒過去，後放的會疊到先放的上面；`empty` 只看一個 stack，兩個都空才是空的。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**最直覺：push 時倒過去再倒回來**（`push` O(n)，`pop`、`peek` O(1)）
-
-```python
-class MyQueueNaive:
-    def __init__(self):
-        self.stack = []
-
-    def push(self, x):
-        temp = []
-        while self.stack:
-            temp.append(self.stack.pop())
-        self.stack.append(x)
-        while temp:
-            self.stack.append(temp.pop())
-
-    def pop(self):
-        return self.stack.pop()
-
-    def peek(self):
-        return self.stack[-1]
-
-    def empty(self):
-        return not self.stack
-```
-
-**解法：兩個 stack 分工**（面試的主解；`push` O(1)，`pop`、`peek` 攤銷 O(1)）
+**解法：兩個 stack 分工**（`push` O(1)，`pop`、`peek` 攤銷 O(1)）
 
 ```python
 class MyQueue:
@@ -360,22 +318,18 @@ class MyQueue:
         if not self.out_stack:
             while self.in_stack:
                 self.out_stack.append(self.in_stack.pop())
-```
 
-```python
-for cls in (MyQueueNaive, MyQueue):
-    q = cls()
-    for x in (1, 2, 3):
-        q.push(x)
-    first = [q.peek(), q.pop(), q.pop()]
-    q.push(4)
-    print(cls.__name__, first, q.pop(), q.pop(), q.empty())
+q = MyQueue()
+for x in (1, 2, 3):
+    q.push(x)
+first = [q.peek(), q.pop(), q.pop()]
+q.push(4)
+print(first, q.pop(), q.pop(), q.empty())
 ```
 
 <!-- output -->
 ```text
-MyQueueNaive [1, 1, 2] 3 4 True
-MyQueue [1, 1, 2] 3 4 True
+[1, 1, 2] 3 4 True
 ```
 <!-- /output -->
 
@@ -400,9 +354,18 @@ MyQueue [1, 1, 2] 3 4 True
 | `["6", "-4", "/"]` | `6 / -4` | `-1` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：從左到右讀，數字就 push；遇到運算子就 pop 兩個數字出來算，結果 push 回去，最後 stack 剩下的那一個就是答案。
+- **順序**：先 pop 出來的是右邊的數字，`b = pop()`、`a = pop()`，算 `a - b`。
+- **最常見的錯**：除法用 `//`，負數會往負無窮捨去（`-6 // 4` 是 -2），題目要往 0 捨去，要寫 `int(a / b)`；用 `isdigit()` 判斷數字，`"-3"` 會被當成運算子。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**解法一：stack + if**（面試的主解；O(n) 時間、O(n) 空間）
+**解法：stack + if**（O(n) 時間、O(n) 空間）
 
 ```python
 def eval_rpn(tokens):
@@ -422,46 +385,16 @@ def eval_rpn(tokens):
         else:
             stack.append(int(t))
     return stack.pop()
-```
 
-**解法二：運算子查 dict**（O(n) 時間、O(n) 空間）
-
-```python
-def eval_rpn_dict(tokens):
-    ops = {
-        "+": lambda a, b: a + b,
-        "-": lambda a, b: a - b,
-        "*": lambda a, b: a * b,
-        "/": lambda a, b: int(a / b),
-    }
-    stack = []
-    for t in tokens:
-        if t in ops:
-            b = stack.pop()
-            a = stack.pop()
-            stack.append(ops[t](a, b))
-        else:
-            stack.append(int(t))
-    return stack.pop()
-```
-
-```python
-examples = [
-    ["2", "1", "+", "3", "*"],
-    ["4", "13", "5", "/", "+"],
-    ["6", "-4", "/"],
-    ["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"],
-]
-for tokens in examples:
-    print(eval_rpn(tokens), eval_rpn_dict(tokens))
+for tokens in (["2", "1", "+", "3", "*"], ["4", "13", "5", "/", "+"], ["6", "-4", "/"]):
+    print(eval_rpn(tokens))
 ```
 
 <!-- output -->
 ```text
-9 9
-6 6
--1 -1
-22 22
+9
+6
+-1
 ```
 <!-- /output -->
 

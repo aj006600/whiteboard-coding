@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch09_03_min_stack")
-CLASSES = ["MinStackScan", "MinStack"]
+CLASSES = ["MinStack"]
 
 
 class TestMinStack(unittest.TestCase):

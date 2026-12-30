@@ -12,7 +12,7 @@ tokens 是一個後綴運算式（逆波蘭表示法：運算子寫在它的兩�
 """
 
 
-# 解法一：stack；數字放進去，遇到運算子拿出兩個算完再放回去
+# 解法：stack；數字放進去，遇到運算子拿出兩個算完再放回去
 def eval_rpn(tokens):
     stack = []
     for t in tokens:
@@ -27,25 +27,6 @@ def eval_rpn(tokens):
                 stack.append(a * b)
             else:
                 stack.append(int(a / b))
-        else:
-            stack.append(int(t))
-    return stack.pop()
-
-
-# 解法二：一樣用 stack，運算子用 dict 對應到要做的計算，少一串 if
-def eval_rpn_dict(tokens):
-    ops = {
-        "+": lambda a, b: a + b,
-        "-": lambda a, b: a - b,
-        "*": lambda a, b: a * b,
-        "/": lambda a, b: int(a / b),
-    }
-    stack = []
-    for t in tokens:
-        if t in ops:
-            b = stack.pop()
-            a = stack.pop()
-            stack.append(ops[t](a, b))
         else:
             stack.append(int(t))
     return stack.pop()

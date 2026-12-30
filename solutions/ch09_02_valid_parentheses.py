@@ -13,20 +13,7 @@
 """
 
 
-# 解法一（直覺，只能處理圓括號）：計數器，左括號 +1、右括號 -1
-def is_valid_counter(s):
-    count = 0
-    for ch in s:
-        if ch == "(":
-            count += 1
-        elif ch == ")":
-            count -= 1
-            if count < 0:
-                return False
-    return count == 0
-
-
-# 解法二：堆疊，遇到右括號就檢查最上面的左括號是不是同一種
+# 解法：堆疊，遇到右括號就檢查最上面的左括號是不是同一種
 def is_valid_stack(s):
     pairs = {")": "(", "]": "[", "}": "{"}
     stack = []

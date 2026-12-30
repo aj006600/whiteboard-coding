@@ -4,7 +4,7 @@ from collections import deque
 from tests.support import load
 
 m = load("ch09_04_queue_by_stacks")
-CLASSES = ["MyQueueNaive", "MyQueue"]
+CLASSES = ["MyQueue"]
 
 
 class TestQueueByStacks(unittest.TestCase):
