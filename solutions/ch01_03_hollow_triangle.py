@@ -18,18 +18,7 @@
 """
 
 
-# 解法一：巢狀迴圈，每個位置判斷要印星號還是空格
-def hollow_triangle_loop(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            if j == 1 or j == i or i == n:
-                print("*", end="")
-            else:
-                print(" ", end="")
-        print()
-
-
-# 解法二：字串乘法，分三種行
+# 解法：字串乘法，分三種行
 def hollow_triangle_mul(n):
     for i in range(1, n + 1):
         if i == 1:

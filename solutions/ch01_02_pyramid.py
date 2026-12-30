@@ -16,17 +16,7 @@
 """
 
 
-# 解法一：巢狀迴圈
-def pyramid_loop(n):
-    for i in range(1, n + 1):
-        for j in range(n - i):
-            print(" ", end="")
-        for j in range(2 * i - 1):
-            print("*", end="")
-        print()
-
-
-# 解法二：字串乘法
+# 解法：字串乘法
 def pyramid_mul(n):
     for i in range(1, n + 1):
         print(" " * (n - i) + "*" * (2 * i - 1))

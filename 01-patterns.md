@@ -37,9 +37,9 @@
 <details>
 <summary>思路</summary>
 
-- **規律**：第 i 行印 i 個星號；外層 `for i in range(1, n + 1)` 跑 n 行，i 就是「第幾行」。
-- **巢狀迴圈**：內層 `print("*", end="")` 不換行，一行印完再 `print()` 換行；字串乘法直接 `"*" * i`。
+- **規律**：第 i 行印 i 個星號，`print("*" * i)`；外層 `for i in range(1, n + 1)` 跑 n 行，i 就是「第幾行」。
 - **變化題**：倒的是 n − i + 1 個星號；靠右是 n − i 個空格 + i 個星號，行尾不補空格。
+- **不准用字串乘法時**：改成巢狀迴圈，內層 `print("*", end="")` 不換行，一行印完再 `print()` 換行。
 - **最常見的錯**：外層寫 `range(n)`，i 從 0 開始，第一行變成空行、最後一行少一顆。
 
 </details>
@@ -47,39 +47,14 @@
 <details>
 <summary>解法</summary>
 
-**解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
-
-```python
-def right_triangle_loop(n):
-    for i in range(1, n + 1):
-        for j in range(i):
-            print("*", end="")
-        print()
-```
-
-```python
-right_triangle_loop(4)
-```
-
-<!-- output -->
-```text
-*
-**
-***
-****
-```
-<!-- /output -->
-
-**解法二：字串乘法**（O(n²) 時間、O(n) 空間）
+**解法：字串乘法**（O(n²) 時間、O(n) 空間）
 
 ```python
 def right_triangle_mul(n):
     for i in range(1, n + 1):
         print("*" * i)
-```
 
-```python
-right_triangle_mul(5)
+right_triangle_mul(4)
 ```
 
 <!-- output -->
@@ -88,7 +63,6 @@ right_triangle_mul(5)
 **
 ***
 ****
-*****
 ```
 <!-- /output -->
 
@@ -138,7 +112,6 @@ right_aligned_mul(4)
 </details>
 
 ---
-
 ## 1.2 置中金字塔【必考】
 
 <!-- solution: ch01_02_pyramid -->
@@ -175,20 +148,14 @@ right_aligned_mul(4)
 <details>
 <summary>解法</summary>
 
-**解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
+**解法：字串乘法**（O(n²) 時間、O(n) 空間）
 
 ```python
-def pyramid_loop(n):
+def pyramid_mul(n):
     for i in range(1, n + 1):
-        for j in range(n - i):
-            print(" ", end="")
-        for j in range(2 * i - 1):
-            print("*", end="")
-        print()
-```
+        print(" " * (n - i) + "*" * (2 * i - 1))
 
-```python
-pyramid_loop(4)
+pyramid_mul(4)
 ```
 
 <!-- output -->
@@ -197,28 +164,6 @@ pyramid_loop(4)
   ***
  *****
 *******
-```
-<!-- /output -->
-
-**解法二：字串乘法**（O(n²) 時間、O(n) 空間）
-
-```python
-def pyramid_mul(n):
-    for i in range(1, n + 1):
-        print(" " * (n - i) + "*" * (2 * i - 1))
-```
-
-```python
-pyramid_mul(5)
-```
-
-<!-- output -->
-```text
-    *
-   ***
-  *****
- *******
-*********
 ```
 <!-- /output -->
 
@@ -273,7 +218,6 @@ diamond_mul(4)
 </details>
 
 ---
-
 ## 1.3 空心直角三角形【必考】
 
 <!-- solution: ch01_03_hollow_triangle -->
@@ -302,7 +246,7 @@ diamond_mul(4)
 <summary>思路</summary>
 
 - **規律**：第 1 行一顆、第 n 行 n 顆；中間的行頭尾各一顆，中間 i − 2 個空格。
-- **巢狀迴圈**：每一格判斷在不在邊上：`j == 1`（左邊）、`j == i`（斜邊）、`i == n`（底邊），在邊上印星號，不然印空格。空心正方形、X 形都是同一招。
+- **另一種想法**：一格一格判斷在不在邊上（`j == 1` 左邊、`j == i` 斜邊、`i == n` 底邊），在邊上印星號，不然印空格；空心正方形、X 形都能用這招。
 - **變化題**：空心正方形是第 1 行和第 n 行全滿，中間的行頭尾各一顆、中間 n − 2 個空格。
 - **最常見的錯**：第 1 行沒有特別處理。`" " * (1 - 2)` 不會報錯，而是空字串，第一行就變成兩顆星。
 
@@ -311,34 +255,7 @@ diamond_mul(4)
 <details>
 <summary>解法</summary>
 
-**解法一：巢狀迴圈，每一格判斷**（O(n²) 時間、O(1) 空間）
-
-```python
-def hollow_triangle_loop(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            if j == 1 or j == i or i == n:
-                print("*", end="")
-            else:
-                print(" ", end="")
-        print()
-```
-
-```python
-hollow_triangle_loop(5)
-```
-
-<!-- output -->
-```text
-*
-**
-* *
-*  *
-*****
-```
-<!-- /output -->
-
-**解法二：字串乘法，一行一行分類**（O(n²) 時間、O(n) 空間）
+**解法：字串乘法，一行一行分類**（O(n²) 時間、O(n) 空間）
 
 ```python
 def hollow_triangle_mul(n):
@@ -349,10 +266,8 @@ def hollow_triangle_mul(n):
             print("*" * n)
         else:
             print("*" + " " * (i - 2) + "*")
-```
 
-```python
-hollow_triangle_mul(6)
+hollow_triangle_mul(5)
 ```
 
 <!-- output -->
@@ -361,8 +276,7 @@ hollow_triangle_mul(6)
 **
 * *
 *  *
-*   *
-******
+*****
 ```
 <!-- /output -->
 
@@ -412,7 +326,6 @@ hollow_square_mul(2)
 </details>
 
 ---
-
 ## 1.4 數字三角形【必考】
 
 <!-- solution: ch01_04_number_triangle -->
@@ -423,7 +336,7 @@ hollow_square_mul(2)
 
 印出 n 行：第 i 行印出 1 到 i 的數字，中間不空格。n = 4 時要印出：
 
-<!-- gen: printed(number_triangle_loop(4)) -->
+<!-- gen: printed(number_triangle_accumulate(4)) -->
 
 ```text
 1
@@ -437,40 +350,15 @@ hollow_square_mul(2)
 <details>
 <summary>思路</summary>
 
-- **規律**：第 i 行印 1 到 i，跟直角三角形一樣，只是內層印 `j`，不印星號。
-- **一層迴圈**：用字串 `row` 記住上一行，每一行接上 `str(i)` 再印。
-- **最常見的錯**：內層印成 `i`，會變成 `1`、`22`、`333`（另一種圖形）；`row += i` 沒轉成字串會 `TypeError`。
+- **規律**：第 i 行就是上一行再接上 i：用字串 `row` 記住上一行，每一行 `row += str(i)` 再印。
+- **最常見的錯**：`row += i` 沒轉成字串會 `TypeError`；印成 `str(i) * i` 會變成 `1`、`22`、`333`，那是另一種圖形。
 
 </details>
 
 <details>
 <summary>解法</summary>
 
-**解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
-
-```python
-def number_triangle_loop(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            print(j, end="")
-        print()
-```
-
-```python
-number_triangle_loop(5)
-```
-
-<!-- output -->
-```text
-1
-12
-123
-1234
-12345
-```
-<!-- /output -->
-
-**解法二：一層迴圈，每行接上一個數字**（O(n²) 時間、O(n) 空間）
+**解法：一層迴圈，每行接上一個數字**（O(n²) 時間、O(n) 空間）
 
 ```python
 def number_triangle_accumulate(n):
@@ -478,9 +366,7 @@ def number_triangle_accumulate(n):
     for i in range(1, n + 1):
         row += str(i)
         print(row)
-```
 
-```python
 number_triangle_accumulate(4)
 ```
 
@@ -496,7 +382,6 @@ number_triangle_accumulate(4)
 </details>
 
 ---
-
 ## 1.5 九九乘法表【必考】
 
 <!-- solution: ch01_05_multiplication_table -->
@@ -523,26 +408,14 @@ number_triangle_accumulate(4)
 
 - **規律**：外層 i 是第幾行，內層 j 從 1 跑到 i，每一項是 `f"{j}x{i}={j * i}"`。
 - **空格**：把一行的項目放進 list，`" ".join(row)` 只在項目之間放空格，不用判斷是不是最後一項。
-- **最常見的錯**：每一項後面都印空格，行尾多一個空格，肉眼看不出來，逐字比對的測試會錯；內層寫成 `range(1, i)` 會少最後一項。
+- **最常見的錯**：用 `print(..., end=" ")` 每一項後面都印空格，行尾會多一個空格，肉眼看不出來，逐字比對的測試會錯；內層寫成 `range(1, i)` 會少最後一項。
 
 </details>
 
 <details>
 <summary>解法</summary>
 
-**解法一：巢狀迴圈，用 `end` 控制空格和換行**（O(n²) 時間、O(1) 空間）
-
-```python
-def multiplication_table_loop(n=9):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            if j < i:
-                print(f"{j}x{i}={j * i}", end=" ")
-            else:
-                print(f"{j}x{i}={j * i}")
-```
-
-**解法二：每行先組成 list，再 `join`**（O(n²) 時間、O(n) 空間）
+**解法：每行先組成 list，再 `join`**（O(n²) 時間、O(n) 空間）
 
 ```python
 def multiplication_table_join(n=9):
@@ -551,10 +424,8 @@ def multiplication_table_join(n=9):
         for j in range(1, i + 1):
             row.append(f"{j}x{i}={j * i}")
         print(" ".join(row))
-```
 
-```python
-multiplication_table_loop()
+multiplication_table_join(4)
 ```
 
 <!-- output -->
@@ -563,18 +434,12 @@ multiplication_table_loop()
 1x2=2 2x2=4
 1x3=3 2x3=6 3x3=9
 1x4=4 2x4=8 3x4=12 4x4=16
-1x5=5 2x5=10 3x5=15 4x5=20 5x5=25
-1x6=6 2x6=12 3x6=18 4x6=24 5x6=30 6x6=36
-1x7=7 2x7=14 3x7=21 4x7=28 5x7=35 6x7=42 7x7=49
-1x8=8 2x8=16 3x8=24 4x8=32 5x8=40 6x8=48 7x8=56 8x8=64
-1x9=9 2x9=18 3x9=27 4x9=36 5x9=45 6x9=54 7x9=63 8x9=72 9x9=81
 ```
 <!-- /output -->
 
 </details>
 
 ---
-
 ## 1.6 巴斯卡三角形【常考】
 
 <!-- solution: ch01_06_pascal_triangle -->
@@ -620,7 +485,7 @@ print(pascal_rows(5))
 <details>
 <summary>解法</summary>
 
-**解法一：由上一行推出下一行**（O(n²) 時間、O(n²) 空間）
+**解法：由上一行推出下一行**（O(n²) 時間、O(n²) 空間）
 
 ```python
 def pascal_rows(n):
@@ -631,7 +496,15 @@ def pascal_rows(n):
             row[j] = rows[i - 1][j - 1] + rows[i - 1][j]
         rows.append(row)
     return rows
+
+print(pascal_rows(5))
 ```
+
+<!-- output -->
+```text
+[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]
+```
+<!-- /output -->
 
 **印出置中的三角形**（O(n²) 時間、O(n²) 空間）
 
@@ -640,9 +513,7 @@ def print_pascal(n):
     rows = pascal_rows(n)
     for i in range(1, n + 1):
         print(" " * (n - i) + " ".join(str(x) for x in rows[i - 1]))
-```
 
-```python
 print_pascal(4)
 ```
 

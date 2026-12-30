@@ -27,7 +27,7 @@ AI 應用工程師技術面試的白板題。面試方式是邊講思路邊寫�
 
 ## 用 practice 和 tests 自我練習
 
-1. 打開 `practice/` 裡的題目檔，例如 [`practice/ch01_02_pyramid.py`](practice/ch01_02_pyramid.py)。檔案裡只有題目說明和函式簽名，每個函式的 docstring 寫了這個函式要用哪種寫法（例如「解法一：巢狀迴圈」）。
+1. 打開 `practice/` 裡的題目檔，例如 [`practice/ch01_02_pyramid.py`](practice/ch01_02_pyramid.py)。檔案裡只有題目說明和函式簽名，每個函式的 docstring 寫了這個函式要用哪種寫法（例如「解法：字串乘法」）。
 2. 直接在函式裡寫（docstring 留著沒關係）。**先在紙上寫，再打進檔案**，最接近面試現場。
 3. 跑這一題的測試：
 

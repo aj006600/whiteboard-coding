@@ -3,7 +3,7 @@ import unittest
 from tests.support import PrintCase, load
 
 m = load("ch01_02_pyramid")
-FUNCS = ["pyramid_loop", "pyramid_mul"]
+FUNCS = ["pyramid_mul"]
 INVERTED = ["inverted_pyramid_mul"]
 DIAMOND = ["diamond_mul"]
 

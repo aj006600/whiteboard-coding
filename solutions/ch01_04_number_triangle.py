@@ -12,15 +12,7 @@
 """
 
 
-# 解法一：巢狀迴圈，一次印一個數字
-def number_triangle_loop(n):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            print(j, end="")
-        print()
-
-
-# 解法二：一層迴圈，每行是上一行再接一個數字
+# 解法：一層迴圈，每行是上一行再接一個數字
 def number_triangle_accumulate(n):
     row = ""
     for i in range(1, n + 1):

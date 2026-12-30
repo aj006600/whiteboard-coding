@@ -15,9 +15,5 @@
 """
 
 
-def number_triangle_loop(n):
-    """解法一：巢狀迴圈，一次印一個數字"""
-
-
 def number_triangle_accumulate(n):
-    """解法二：一層迴圈，每行是上一行再接一個數字"""
+    """解法：一層迴圈，每行是上一行再接一個數字"""

@@ -21,12 +21,8 @@
 """
 
 
-def hollow_triangle_loop(n):
-    """解法一：巢狀迴圈，每個位置判斷要印星號還是空格"""
-
-
 def hollow_triangle_mul(n):
-    """解法二：字串乘法，分三種行"""
+    """解法：字串乘法，分三種行"""
 
 
 def square_mul(n):

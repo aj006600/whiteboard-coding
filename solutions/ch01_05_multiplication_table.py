@@ -13,17 +13,7 @@ n 預設是 9，可以傳小一點的 n 方便練習。
 """
 
 
-# 解法一：巢狀迴圈，用 end 控制空格和換行
-def multiplication_table_loop(n=9):
-    for i in range(1, n + 1):
-        for j in range(1, i + 1):
-            if j < i:
-                print(f"{j}x{i}={j * i}", end=" ")
-            else:
-                print(f"{j}x{i}={j * i}")
-
-
-# 解法二：每行先組成 list，再用 join 接起來
+# 解法：每行先組成 list，再用 join 接起來
 def multiplication_table_join(n=9):
     for i in range(1, n + 1):
         row = []

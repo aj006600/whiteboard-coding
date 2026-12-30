@@ -3,7 +3,7 @@ import unittest
 from tests.support import PrintCase, load
 
 m = load("ch01_01_right_triangle")
-FUNCS = ["right_triangle_loop", "right_triangle_mul"]
+FUNCS = ["right_triangle_mul"]
 INVERTED = ["inverted_triangle_mul"]
 RIGHT_ALIGNED = ["right_aligned_mul"]
 

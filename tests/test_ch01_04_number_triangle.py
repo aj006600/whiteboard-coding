@@ -3,7 +3,7 @@ import unittest
 from tests.support import PrintCase, load
 
 m = load("ch01_04_number_triangle")
-FUNCS = ["number_triangle_loop", "number_triangle_accumulate"]
+FUNCS = ["number_triangle_accumulate"]
 
 
 class TestNumberTriangle(PrintCase):

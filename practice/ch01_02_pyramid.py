@@ -19,12 +19,8 @@
 """
 
 
-def pyramid_loop(n):
-    """解法一：巢狀迴圈"""
-
-
 def pyramid_mul(n):
-    """解法二：字串乘法"""
+    """解法：字串乘法"""
 
 
 def inverted_pyramid_mul(n):

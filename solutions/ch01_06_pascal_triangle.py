@@ -20,7 +20,7 @@ print_pascal 假設 n <= 5（數字都是一位數才排得整齊）。n = 0 時
 """
 
 
-# 解法一：由上一行推出下一行
+# 解法：由上一行推出下一行
 def pascal_rows(n):
     rows = []
     for i in range(n):
