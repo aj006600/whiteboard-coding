@@ -8,11 +8,6 @@
 """
 
 
-# 用內建：dict 的 key 不會重複，而且保留放進去的順序
-def dedupe_builtin(nums):
-    return list(dict.fromkeys(nums))
-
-
 # 解法一：放進結果前先檢查有沒有（in list 是 O(n)）
 def dedupe_loop(nums):
     result = []

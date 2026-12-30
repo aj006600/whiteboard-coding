@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch05_05_merge_sorted")
-FUNCS = ["merge_builtin", "merge_two_pointers"]
+FUNCS = ["merge_two_pointers"]
 
 
 class TestMergeSorted(unittest.TestCase):

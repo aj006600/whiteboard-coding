@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch05_08_most_frequent")
-FUNCS = ["most_frequent_builtin", "most_frequent_brute", "most_frequent_dict"]
+FUNCS = ["most_frequent_dict"]
 
 
 class TestMostFrequent(unittest.TestCase):

@@ -12,9 +12,5 @@
 """
 
 
-def max_min_builtin(nums):
-    """用內建：max 和 min"""
-
-
 def max_min_loop(nums):
-    """解法一：不用內建，走一次同時記住最大和最小"""
+    """解法：走一次同時記住最大和最小"""

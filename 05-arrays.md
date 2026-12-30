@@ -12,7 +12,6 @@
 | 5.8 | [找出現最多次的元素](#58-找出現最多次的元素常考) | 【常考】 |
 | 5.9 | [買賣股票的最佳時機](#59-買賣股票的最佳時機常考) | 【常考】 |
 | 5.10 | [最大連續子陣列和](#510-最大連續子陣列和加分) | 【加分】 |
-| 5.11 | [三數之和](#511-三數之和加分) | 【加分】 |
 
 ---
 
@@ -33,18 +32,18 @@
 | `[]` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：拿 `nums[0]` 當起點，從第二個開始走，比目前最大還大就更新最大、比目前最小還小就更新最小，走一次 O(n)。
+- **用內建**：`max(nums)`、`min(nums)`，通常會被要求不准用。
+- **最常見的錯**：初始值用 0，全是負數時最大值會變成 0；空 list 沒先擋掉，`nums[0]` 會 `IndexError`。變數也別取名 `max`、`min`，會蓋掉內建函式。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**用內建**（O(n) 時間、O(1) 空間）
-
-```python
-def max_min_builtin(nums):
-    if not nums:
-        return None
-    return max(nums), min(nums)
-```
-
-**不用內建：走一次同時記住最大和最小**（O(n) 時間、O(1) 空間）
+**解法：走一次，同時記住最大和最小**（O(n) 時間、O(1) 空間）
 
 ```python
 def max_min_loop(nums):
@@ -58,19 +57,13 @@ def max_min_loop(nums):
         if x < smallest:
             smallest = x
     return biggest, smallest
-```
 
-```python
-for nums in ([3, 7, 1, 9, 4], [-5], [-3, -8, -1], []):
-    print(nums, max_min_builtin(nums), max_min_loop(nums))
+print(max_min_loop([3, 7, 1, 9, 4]), max_min_loop([-5]), max_min_loop([]))
 ```
 
 <!-- output -->
 ```text
-[3, 7, 1, 9, 4] (9, 1) (9, 1)
-[-5] (-5, -5) (-5, -5)
-[-3, -8, -1] (-1, -8) (-1, -8)
-[] None None
+(9, 1) (-5, -5) None
 ```
 <!-- /output -->
 
@@ -95,6 +88,16 @@ for nums in ([3, 7, 1, 9, 4], [-5], [-3, -8, -1], []):
 | `[5, 5]` | `None` | 只有一種值 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：走一次，記住 `first` 和 `second`。比 `first` 大，舊的 `first` 降成 `second`；不等於 `first` 又比 `second` 大，就更新 `second`。兩個都從 `None` 開始，負數也不會錯。
+- **直覺解**：`sorted(set(nums))` 去重複再排序，拿倒數第二個，O(n log n)。
+- **先問**：`[5, 5, 3]` 的第二大是 5 還是 3？這題要的是不同的值，所以是 3。
+- **最常見的錯**：沒有跳過和最大值一樣的數，`[9, 9, 3]` 的第二大會變成 9。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：去重複再排序**（O(n log n) 時間、O(n) 空間）
@@ -105,7 +108,15 @@ def second_largest_sort(nums):
     if len(values) < 2:
         return None
     return values[-2]
+
+print(second_largest_sort([3, 7, 1, 9, 4]), second_largest_sort([5, 5, 3]), second_largest_sort([5, 5]))
 ```
+
+<!-- output -->
+```text
+7 3 None
+```
+<!-- /output -->
 
 **解法二：走一次，記住最大和第二大**（O(n) 時間、O(1) 空間）
 
@@ -120,21 +131,13 @@ def second_largest_one_pass(nums):
         elif x != first and (second is None or x > second):
             second = x
     return second
-```
 
-```python
-for nums in ([3, 7, 1, 9, 4], [5, 5, 3], [5, 9, 9, 7], [-3, -8, -1], [5, 5], []):
-    print(nums, second_largest_sort(nums), second_largest_one_pass(nums))
+print(second_largest_one_pass([3, 7, 1, 9, 4]), second_largest_one_pass([5, 5, 3]), second_largest_one_pass([5, 5]))
 ```
 
 <!-- output -->
 ```text
-[3, 7, 1, 9, 4] 7 7
-[5, 5, 3] 3 3
-[5, 9, 9, 7] 7 7
-[-3, -8, -1] -3 -3
-[5, 5] None None
-[] None None
+7 3 None
 ```
 <!-- /output -->
 
@@ -159,14 +162,16 @@ for nums in ([3, 7, 1, 9, 4], [5, 5, 3], [5, 9, 9, 7], [-3, -8, -1], [5, 5], [])
 | `[]` | `[]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：走一次，沒看過才放進結果。用 set 記住看過的值，`x in set` 是 O(1)，整體 O(n)；直接查結果 list 也行，但 `x in list` 要從頭找，整體變 O(n²)。
+- **用內建**：`list(dict.fromkeys(nums))`，dict 會保留放進去的順序。
+- **最常見的錯**：`list(set(nums))` 不保證順序；邊走訪邊刪元素，後面的往前補，會跳過元素。
+
+</details>
+
+<details>
 <summary>解法</summary>
-
-**用內建**（O(n) 時間、O(n) 空間）
-
-```python
-def dedupe_builtin(nums):
-    return list(dict.fromkeys(nums))
-```
 
 **解法一：查結果 list（O(n²)）**（O(n) 空間）
 
@@ -177,7 +182,15 @@ def dedupe_loop(nums):
         if x not in result:
             result.append(x)
     return result
+
+print(dedupe_loop([3, 1, 3, 2, 1]), dedupe_loop([]))
 ```
+
+<!-- output -->
+```text
+[3, 1, 2] []
+```
+<!-- /output -->
 
 **解法二：用 set 記住看過的（O(n)）**（O(n) 空間）
 
@@ -190,19 +203,13 @@ def dedupe_set(nums):
             seen.add(x)
             result.append(x)
     return result
-```
 
-```python
-for nums in ([3, 1, 3, 2, 1], ["b", "a", "b", "c"], [2, 2, 2], []):
-    print(nums, dedupe_builtin(nums), dedupe_loop(nums), dedupe_set(nums))
+print(dedupe_set([3, 1, 3, 2, 1]), dedupe_set([]))
 ```
 
 <!-- output -->
 ```text
-[3, 1, 3, 2, 1] [3, 1, 2] [3, 1, 2] [3, 1, 2]
-['b', 'a', 'b', 'c'] ['b', 'a', 'c'] ['b', 'a', 'c'] ['b', 'a', 'c']
-[2, 2, 2] [2] [2] [2]
-[] [] [] []
+[3, 1, 2] []
 ```
 <!-- /output -->
 
@@ -228,6 +235,16 @@ for nums in ([3, 1, 3, 2, 1], ["b", "a", "b", "c"], [2, 2, 2], []):
 | `nums = [1, 2], target = 7` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：走一次，對每個 `x` 算需要的另一半 `need = target - x`。dict 存「看過的數字 → 索引」，`need` 在 dict 裡就找到了；不在，就把自己放進去給後面查。O(n)。
+- **先查再放**：先放自己再查，`x` 會跟自己配成一對，`[3, 2, 4]` 找 6 會回傳 `[0, 0]`。
+- **已排序的話**：可以不用 dict，左右雙指標往中間夾，和太小就 `left += 1`、太大就 `right -= 1`，O(1) 空間。
+- **最常見的錯**：先排序再找，排序後的索引已經不是原本的位置。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：暴力，每一對都試**（O(n²) 時間、O(1) 空間）
@@ -239,7 +256,15 @@ def two_sum_brute(nums, target):
             if nums[i] + nums[j] == target:
                 return [i, j]
     return None
+
+print(two_sum_brute([2, 7, 11, 15], 9), two_sum_brute([3, 2, 4], 6), two_sum_brute([1, 2], 7))
 ```
+
+<!-- output -->
+```text
+[0, 1] [1, 2] None
+```
+<!-- /output -->
 
 **解法二：dict 記住「看過的數字 → 索引」**（O(n) 時間、O(n) 空間）
 
@@ -252,20 +277,13 @@ def two_sum_dict(nums, target):
             return [seen[need], j]
         seen[x] = j
     return None
-```
 
-```python
-cases = [([2, 7, 11, 15], 9), ([3, 2, 4], 6), ([3, 3], 6), ([1, 2], 7)]
-for nums, target in cases:
-    print(nums, target, two_sum_brute(nums, target), two_sum_dict(nums, target))
+print(two_sum_dict([2, 7, 11, 15], 9), two_sum_dict([3, 2, 4], 6), two_sum_dict([1, 2], 7))
 ```
 
 <!-- output -->
 ```text
-[2, 7, 11, 15] 9 [0, 1] [0, 1]
-[3, 2, 4] 6 [1, 2] [1, 2]
-[3, 3] 6 [0, 1] [0, 1]
-[1, 2] 7 None None
+[0, 1] [1, 2] None
 ```
 <!-- /output -->
 
@@ -289,16 +307,18 @@ for nums, target in cases:
 | `a = [], b = [1, 2]` | `[1, 2]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`i`、`j` 指著 `a`、`b` 還沒拿的第一個，每次拿比較小的放進結果，那一邊往前一格；一邊拿完，另一邊剩下的整段接上。
+- **用內建**：`sorted(a + b)`，O((m + n) log(m + n))，沒用到「已經排好」這個條件。
+- **最常見的錯**：忘了接剩下的那一段；迴圈條件寫成 `or`，一邊拿完還繼續讀，會 `IndexError`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**用內建**（O((m + n) log(m + n)) 時間、O(m + n) 空間）
-
-```python
-def merge_builtin(a, b):
-    return sorted(a + b)
-```
-
-**解法一：雙指標**（O(m + n) 時間、O(m + n) 空間）
+**解法：雙指標**（O(m + n) 時間、O(m + n) 空間）
 
 ```python
 def merge_two_pointers(a, b):
@@ -314,19 +334,13 @@ def merge_two_pointers(a, b):
     result.extend(a[i:])
     result.extend(b[j:])
     return result
-```
 
-```python
-for a, b in (([1, 3, 5], [2, 4, 6, 8]), ([1, 2, 2], [2, 3]), ([], [1, 2]), ([], [])):
-    print(a, b, merge_builtin(a, b), merge_two_pointers(a, b))
+print(merge_two_pointers([1, 3, 5], [2, 4, 6, 8]), merge_two_pointers([], [1, 2]))
 ```
 
 <!-- output -->
 ```text
-[1, 3, 5] [2, 4, 6, 8] [1, 2, 3, 4, 5, 6, 8] [1, 2, 3, 4, 5, 6, 8]
-[1, 2, 2] [2, 3] [1, 2, 2, 2, 3] [1, 2, 2, 2, 3]
-[] [1, 2] [1, 2] [1, 2]
-[] [] [] []
+[1, 2, 3, 4, 5, 6, 8] [1, 2]
 ```
 <!-- /output -->
 
@@ -351,6 +365,15 @@ for a, b in (([1, 3, 5], [2, 4, 6, 8]), ([1, 2, 2], [2, 3]), ([], [1, 2]), ([], 
 | `[]` | `1` | n = 1 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：1 到 n 的總和是 `n * (n + 1) // 2`，減掉實際的總和就是少掉的數字，不用額外空間。n 是 `len(nums) + 1`，因為少了一個。
+- **直覺解**：把 `nums` 放進 set，從 1 數到 n，第一個不在 set 裡的就是答案。
+- **最常見的錯**：n 寫成 `len(nums)`，少算了 n 本身；用 `/` 會得到 `4.0` 這種 float。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：set**（O(n) 時間、O(n) 空間）
@@ -362,7 +385,15 @@ def missing_set(nums):
     for x in range(1, n + 1):
         if x not in seen:
             return x
+
+print(missing_set([3, 1, 5, 2]), missing_set([2, 3]), missing_set([]))
 ```
+
+<!-- output -->
+```text
+4 1 1
+```
+<!-- /output -->
 
 **解法二：總和相減**（O(n) 時間、O(1) 空間）
 
@@ -370,19 +401,13 @@ def missing_set(nums):
 def missing_sum(nums):
     n = len(nums) + 1
     return n * (n + 1) // 2 - sum(nums)
-```
 
-```python
-for nums in ([3, 1, 5, 2], [2, 3], [1, 2], []):
-    print(nums, missing_set(nums), missing_sum(nums))
+print(missing_sum([3, 1, 5, 2]), missing_sum([2, 3]), missing_sum([]))
 ```
 
 <!-- output -->
 ```text
-[3, 1, 5, 2] 4 4
-[2, 3] 1 1
-[1, 2] 3 3
-[] 1 1
+4 1 1
 ```
 <!-- /output -->
 
@@ -407,6 +432,15 @@ for nums in ([3, 1, 5, 2], [2, 3], [1, 2], []):
 | `[1, 2]` | `[1, 2]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`slow` 是下一個非零要放的位置，`fast` 從頭掃到尾，遇到非零就跟 `nums[slow]` 交換，`slow` 往前一格。換到後面的一定是 0，掃完 0 自然都在最後，其他數字的順序不變。
+- **直覺解**：建新 list，先放非零的，再補上 0。
+- **最常見的錯**：用覆寫代替交換，卻忘了在後面補 0；以為原地修改的函式會回傳結果，它回傳的是 `None`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：建新 list**（O(n) 時間、O(n) 空間）
@@ -415,7 +449,15 @@ for nums in ([3, 1, 5, 2], [2, 3], [1, 2], []):
 def move_zeros_new_list(nums):
     result = [x for x in nums if x != 0]
     return result + [0] * (len(nums) - len(result))
+
+print(move_zeros_new_list([0, 1, 0, 3, 12]))
 ```
+
+<!-- output -->
+```text
+[1, 3, 12, 0, 0]
+```
+<!-- /output -->
 
 **解法二：原地修改，雙指標**（O(n) 時間、O(1) 空間）
 
@@ -426,17 +468,13 @@ def move_zeros_in_place(nums):
         if nums[fast] != 0:
             nums[slow], nums[fast] = nums[fast], nums[slow]
             slow += 1
-```
 
-```python
 nums = [0, 1, 0, 3, 12]
-print(move_zeros_new_list(nums), nums)
 print(move_zeros_in_place(nums), nums)
 ```
 
 <!-- output -->
 ```text
-[1, 3, 12, 0, 0] [0, 1, 0, 3, 12]
 None [1, 3, 12, 0, 0]
 ```
 <!-- /output -->
@@ -462,34 +500,19 @@ None [1, 3, 12, 0, 0]
 | `[]` | `None` | |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：dict 計數走一次，再走一次 dict 找次數最大的。dict 保留放進去的順序，也就是第一次出現的順序。
+- **同票**：比較時用 `>` 不用 `>=`，先出現的才不會被後面的蓋掉。
+- **用內建**：`Counter(nums).most_common(1)[0][0]`。
+- **最常見的錯**：直接 `counts[x] += 1`，第一次看到的 key 會 `KeyError`；`max(counts)` 比的是 key 不是次數，要寫 `max(counts, key=counts.get)`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**用內建：`Counter`**（O(n) 時間、O(k) 空間，k 是不同元素的個數）
-
-```python
-from collections import Counter
-
-def most_frequent_builtin(nums):
-    if not nums:
-        return None
-    return Counter(nums).most_common(1)[0][0]
-```
-
-**解法一：暴力**（O(n²) 時間、O(1) 空間）
-
-```python
-def most_frequent_brute(nums):
-    best = None
-    best_count = 0
-    for x in nums:
-        c = nums.count(x)
-        if c > best_count:
-            best = x
-            best_count = c
-    return best
-```
-
-**解法二：dict 計數**（O(n) 時間、O(k) 空間）
+**解法：dict 計數**（O(n) 時間、O(k) 空間，k 是不同元素的個數）
 
 ```python
 def most_frequent_dict(nums):
@@ -503,19 +526,13 @@ def most_frequent_dict(nums):
             best = x
             best_count = c
     return best
-```
 
-```python
-for nums in ([1, 3, 2, 3, 1, 3], [2, 1, 1, 2], ["a", "b", "b"], []):
-    print(nums, most_frequent_builtin(nums), most_frequent_brute(nums), most_frequent_dict(nums))
+print(most_frequent_dict([1, 3, 2, 3, 1, 3]), most_frequent_dict([2, 1, 1, 2]), most_frequent_dict([]))
 ```
 
 <!-- output -->
 ```text
-[1, 3, 2, 3, 1, 3] 3 3 3
-[2, 1, 1, 2] 2 2 2
-['a', 'b', 'b'] b b b
-[] None None None
+3 2 None
 ```
 <!-- /output -->
 
@@ -540,6 +557,15 @@ for nums in ([1, 3, 2, 3, 1, 3], [2, 1, 1, 2], ["a", "b", "b"], []):
 | `[]` | `0` | |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：如果今天賣，最好的買點一定是今天以前最便宜的那天。走一次，記住目前看過的最低價 `lowest`，今天賣的利潤是 `p - lowest`，再跟目前最好的比。
+- **直覺解**：每一天買、之後的每一天賣，全部試過，O(n²)。
+- **最常見的錯**：用最高價減最低價，但最高價可能在最低價前面（`[7, 1, 5, 3, 6, 4]` 會算出 6，正確是 5）；`lowest` 從 0 開始，算出來的會是最高價。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **最直覺：每一天買、之後的每一天賣，全部試過**（O(n²) 時間、O(1) 空間）
@@ -551,7 +577,15 @@ def max_profit_brute(prices):
         for j in range(i + 1, len(prices)):
             best = max(best, prices[j] - prices[i])
     return best
+
+print(max_profit_brute([7, 1, 5, 3, 6, 4]), max_profit_brute([7, 6, 4, 3, 1]))
 ```
+
+<!-- output -->
+```text
+5 0
+```
+<!-- /output -->
 
 **解法：走一次，記住到今天為止的最低價**（面試的主解；O(n) 時間、O(1) 空間）
 
@@ -563,19 +597,13 @@ def max_profit(prices):
         lowest = min(lowest, p)
         best = max(best, p - lowest)
     return best
-```
 
-```python
-for prices in ([7, 1, 5, 3, 6, 4], [7, 6, 4, 3, 1], [], [5]):
-    print(prices, max_profit_brute(prices), max_profit(prices))
+print(max_profit([7, 1, 5, 3, 6, 4]), max_profit([7, 6, 4, 3, 1]), max_profit([]))
 ```
 
 <!-- output -->
 ```text
-[7, 1, 5, 3, 6, 4] 5 5
-[7, 6, 4, 3, 1] 0 0
-[] 0 0
-[5] 0 0
+5 0 0
 ```
 <!-- /output -->
 
@@ -600,6 +628,15 @@ for prices in ([7, 1, 5, 3, 6, 4], [7, 6, 4, 3, 1], [], [5]):
 | `[-3, -1, -2]` | `-1` | 全負數時取最大的一個 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：Kadane。`current` 是「以目前這一格結尾」的最大和：接在前面那段後面（`current + x`），或從自己重新開始（`x`），取比較大的，也就是前面累積的和是負的就丟掉。`best` 記住看過最大的 `current`。
+- **直覺解**：每個起點往右一路加，記住最大的和，O(n²)。
+- **最常見的錯**：`best` 從 0 開始，全是負數時會回傳 0，但題目要至少選一個，`[-3, -1, -2]` 應該是 -1。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：暴力**（O(n²) 時間、O(1) 空間）
@@ -613,7 +650,15 @@ def max_subarray_brute(nums):
             total += nums[end]
             best = max(best, total)
     return best
+
+print(max_subarray_brute([-2, 1, -3, 4, -1, 2, 1, -5, 4]), max_subarray_brute([-3, -1, -2]))
 ```
+
+<!-- output -->
+```text
+6 -1
+```
+<!-- /output -->
 
 **解法二：Kadane**（O(n) 時間、O(1) 空間）
 
@@ -625,95 +670,13 @@ def max_subarray_kadane(nums):
         current = max(x, current + x)
         best = max(best, current)
     return best
-```
 
-```python
-for nums in ([-2, 1, -3, 4, -1, 2, 1, -5, 4], [5, 4, -1, 7, 8], [-3, -1, -2]):
-    print(nums, max_subarray_brute(nums), max_subarray_kadane(nums))
+print(max_subarray_kadane([-2, 1, -3, 4, -1, 2, 1, -5, 4]), max_subarray_kadane([-3, -1, -2]))
 ```
 
 <!-- output -->
 ```text
-[-2, 1, -3, 4, -1, 2, 1, -5, 4] 6 6
-[5, 4, -1, 7, 8] 23 23
-[-3, -1, -2] -1 -1
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 5.11 三數之和【加分】
-
-<!-- solution: ch05_11_three_sum -->
-
-> 練習：[`practice/ch05_11_three_sum.py`](practice/ch05_11_three_sum.py) · 自我檢查：`python3 scripts/check.py ch05_11`
-
-### 題目
-
-找出 `nums` 裡所有「三個數加起來是 0」的組合。每個組合由小到大排好，組合之間不能重複，整個答案也由小到大排好。（LeetCode 15）
-
-| 輸入 | 輸出 |
-|---|---|
-| `[-1, 0, 1, 2, -1, -4]` | `[[-1, -1, 2], [-1, 0, 1]]` |
-| `[0, 1, 1]` | `[]` |
-| `[0, 0, 0, 0]` | `[[0, 0, 0]]` |
-
-<details>
-<summary>解法</summary>
-
-**最直覺：三層迴圈，用 set 去掉重複**（O(n³) 時間、O(答案的組數) 空間）
-
-```python
-def three_sum_brute(nums):
-    found = set()
-    n = len(nums)
-    for i in range(n):
-        for j in range(i + 1, n):
-            for k in range(j + 1, n):
-                if nums[i] + nums[j] + nums[k] == 0:
-                    found.add(tuple(sorted((nums[i], nums[j], nums[k]))))
-    return sorted(list(t) for t in found)
-```
-
-**解法：排序後固定一個，另外兩個用左右雙指標**（面試的主解；O(n²) 時間、O(n) 空間）
-
-```python
-def three_sum(nums):
-    nums = sorted(nums)
-    result = []
-    n = len(nums)
-    for i in range(n - 2):
-        if i > 0 and nums[i] == nums[i - 1]:
-            continue
-        left, right = i + 1, n - 1
-        while left < right:
-            total = nums[i] + nums[left] + nums[right]
-            if total < 0:
-                left += 1
-            elif total > 0:
-                right -= 1
-            else:
-                result.append([nums[i], nums[left], nums[right]])
-                left += 1
-                right -= 1
-                while left < right and nums[left] == nums[left - 1]:
-                    left += 1
-    return result
-```
-
-```python
-for nums in ([-1, 0, 1, 2, -1, -4], [0, 1, 1], [0, 0, 0, 0], [-2, 0, 0, 2, 2]):
-    print(nums, three_sum_brute(nums), three_sum(nums))
-```
-
-<!-- output -->
-```text
-[-1, 0, 1, 2, -1, -4] [[-1, -1, 2], [-1, 0, 1]] [[-1, -1, 2], [-1, 0, 1]]
-[0, 1, 1] [] []
-[0, 0, 0, 0] [[0, 0, 0]] [[0, 0, 0]]
-[-2, 0, 0, 2, 2] [[-2, 0, 2]] [[-2, 0, 2]]
+6 -1
 ```
 <!-- /output -->
 

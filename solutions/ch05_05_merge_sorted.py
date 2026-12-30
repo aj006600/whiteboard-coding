@@ -8,12 +8,7 @@ a 和 b 都已經由小到大排好，回傳合併後、一樣由小到大排好
 """
 
 
-# 用內建：接起來再排序
-def merge_builtin(a, b):
-    return sorted(a + b)
-
-
-# 解法一：雙指標，每次拿兩邊比較小的那個
+# 解法：雙指標，每次拿兩邊比較小的那個
 def merge_two_pointers(a, b):
     result = []
     i, j = 0, 0

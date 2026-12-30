@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch05_01_max_min")
-FUNCS = ["max_min_builtin", "max_min_loop"]
+FUNCS = ["max_min_loop"]
 
 
 class TestMaxMin(unittest.TestCase):

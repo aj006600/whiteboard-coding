@@ -12,13 +12,5 @@
 """
 
 
-def most_frequent_builtin(nums):
-    """用內建：Counter 計數，most_common(1) 拿第一名"""
-
-
-def most_frequent_brute(nums):
-    """解法一：暴力，每個元素都數一次（count 是 O(n)）"""
-
-
 def most_frequent_dict(nums):
-    """解法二：dict 計數走一次，再找次數最多的"""
+    """解法：dict 計數走一次，再找次數最多的"""

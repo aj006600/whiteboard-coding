@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch05_03_remove_duplicates")
-FUNCS = ["dedupe_builtin", "dedupe_loop", "dedupe_set"]
+FUNCS = ["dedupe_loop", "dedupe_set"]
 
 
 class TestRemoveDuplicates(unittest.TestCase):
