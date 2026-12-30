@@ -8,14 +8,17 @@
     s = "aA a" → {"a": 2, "A": 1, " ": 1}
     s = "" → {}
 
+變化題（同一個檔案）：
+    count_vowels_loop：回傳 s 裡母音（a、e、i、o、u，大小寫都算）的個數
+
 講義：04-strings.md
 自我檢查：python3 scripts/check.py ch04_03
 """
 
 
-def char_count_counter(s):
-    """用內建：Counter 幫你數好，再轉成一般的 dict"""
-
-
 def char_count_dict(s):
-    """解法一：自己用 dict 數，沒看過的字元從 0 開始"""
+    """解法：自己用 dict 數，沒看過的字元從 0 開始"""
+
+
+def count_vowels_loop(s):
+    """變化題：計算母音個數，一個一個字元檢查"""

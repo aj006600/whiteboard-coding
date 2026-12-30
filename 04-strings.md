@@ -7,10 +7,8 @@
 | 4.3 | [統計每個字元出現次數](#43-統計每個字元出現次數常考) | 【常考】 |
 | 4.4 | [判斷兩個字串是否為相同字母重排](#44-判斷兩個字串是否為相同字母重排常考) | 【常考】 |
 | 4.5 | [找第一個不重複的字元](#45-找第一個不重複的字元常考) | 【常考】 |
-| 4.6 | [計算母音個數](#46-計算母音個數常考) | 【常考】 |
-| 4.7 | [反轉句子裡的單字順序](#47-反轉句子裡的單字順序常考) | 【常考】 |
-| 4.8 | [字母重排分組](#48-字母重排分組常考) | 【常考】 |
-| 4.9 | [字串壓縮](#49-字串壓縮加分) | 【加分】 |
+| 4.6 | [反轉句子裡的單字順序](#46-反轉句子裡的單字順序常考) | 【常考】 |
+| 4.7 | [字串壓縮](#47-字串壓縮加分) | 【加分】 |
 
 ---
 
@@ -39,26 +37,18 @@
 | `[]` | `[]` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`left` 從頭、`right` 從尾，交換後往中間走，`left < right` 才繼續，只走一半。字串不能改，要先 `list(s)`，換完再 `"".join()`；list 可以原地換，不用回傳。
+- **用內建**：`s[::-1]` 字串、list 都能用，產生新的；`nums.reverse()` 原地反轉，回傳 `None`。
+- **最常見的錯**：直接在字串上交換會 `TypeError`；陣列版跑完整個 list，前半換過去、後半又換回來，等於沒反轉。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**字串，用內建**（面試官沒禁止時；O(n) 時間、O(n) 空間）
-
-```python
-def reverse_builtin(s):
-    return s[::-1]
-```
-
-**字串，解法一：從後往前接**（最直覺；最壞 O(n²) 時間、O(n) 空間）
-
-```python
-def reverse_loop(s):
-    result = ""
-    for i in range(len(s) - 1, -1, -1):
-        result += s[i]
-    return result
-```
-
-**字串，解法二：左右指標交換**（不用內建、也不靠 `+=`；O(n) 時間、O(n) 空間）
+**字串：左右指標交換**（O(n) 時間、O(n) 空間）
 
 ```python
 def reverse_two_pointers(s):
@@ -69,23 +59,17 @@ def reverse_two_pointers(s):
         left += 1
         right -= 1
     return "".join(chars)
-```
 
-```python
-for s in ["hello", "ab", "a", ""]:
-    print(repr(s), repr(reverse_builtin(s)), repr(reverse_loop(s)), repr(reverse_two_pointers(s)))
+print(reverse_two_pointers("hello"), repr(reverse_two_pointers("")))
 ```
 
 <!-- output -->
 ```text
-'hello' 'olleh' 'olleh' 'olleh'
-'ab' 'ba' 'ba' 'ba'
-'a' 'a' 'a' 'a'
-'' '' '' ''
+olleh ''
 ```
 <!-- /output -->
 
-**陣列，不用內建：原地，左右交換**（O(n) 時間、O(1) 空間）
+**陣列：原地，左右交換**（O(n) 時間、O(1) 空間）
 
 ```python
 def reverse_array_in_place(nums):
@@ -94,17 +78,13 @@ def reverse_array_in_place(nums):
         nums[left], nums[right] = nums[right], nums[left]
         left += 1
         right -= 1
-```
 
-```python
 nums = [1, 2, 3, 4, 5]
-print(reverse_builtin(nums), nums)
 print(reverse_array_in_place(nums), nums)
 ```
 
 <!-- output -->
 ```text
-[5, 4, 3, 2, 1] [1, 2, 3, 4, 5]
 None [5, 4, 3, 2, 1]
 ```
 <!-- /output -->
@@ -132,16 +112,19 @@ None [5, 4, 3, 2, 1]
 | `""` | `True` | 空字串反過來還是空字串 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`left` 從頭、`right` 從尾，一樣就往中間走，一有不一樣就回傳 False，全部比完才回傳 True。不用建新字串，O(1) 空間。
+- **用內建**：`s == s[::-1]`，好寫，但多用 O(n) 空間。
+- **先問**：大小寫、空白、標點要不要管？LeetCode 125 是忽略大小寫、只看英文字母和數字，比較前要跳過其他字元。
+- **最常見的錯**：迴圈裡第一組一樣就回傳 True；`return True` 要放在迴圈外面。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**用內建：跟反轉後的自己比**（O(n) 時間、O(n) 空間）
-
-```python
-def is_palindrome_builtin(s):
-    return s == s[::-1]
-```
-
-**解法一：左右指標**（O(n) 時間、O(1) 空間）
+**解法：左右指標**（O(n) 時間、O(1) 空間）
 
 ```python
 def is_palindrome_two_pointers(s):
@@ -152,20 +135,13 @@ def is_palindrome_two_pointers(s):
         left += 1
         right -= 1
     return True
-```
 
-```python
-for s in ["racecar", "abba", "abc", "Aba", ""]:
-    print(repr(s), is_palindrome_builtin(s), is_palindrome_two_pointers(s))
+print([is_palindrome_two_pointers(s) for s in ("racecar", "abba", "abc", "Aba", "")])
 ```
 
 <!-- output -->
 ```text
-'racecar' True True
-'abba' True True
-'abc' False False
-'Aba' False False
-'' True True
+[True, True, False, False, True]
 ```
 <!-- /output -->
 
@@ -189,20 +165,22 @@ for s in ["racecar", "abba", "abc", "Aba", ""]:
 | `"aA a"` | `{'a': 2, 'A': 1, ' ': 1}` |
 | `""` | `{}` |
 
+變化題：計算字串裡母音（a、e、i、o、u，大小寫都算）的個數。
+
+<details>
+<summary>思路</summary>
+
+- **規律**：dict 當「字元 → 次數」的表，每個字元 `counts[ch] = counts.get(ch, 0) + 1`；`get(ch, 0)` 讓第一次看到的字元從 0 開始。
+- **用內建**：`collections.Counter(s)`，`most_common(1)` 直接拿出現最多的。
+- **變化題**：數母音，就是只數 `ch in "aeiouAEIOU"` 的字元。
+- **最常見的錯**：直接 `counts[ch] += 1`，第一次看到的字元會 `KeyError`；每個字元都用 `s.count(ch)` 重新數，變成 O(n²)。
+
+</details>
+
 <details>
 <summary>解法</summary>
 
-**用內建：`Counter`**（O(n) 時間、O(k) 空間，k 是不同字元的個數）
-
-```python
-from collections import Counter
-
-
-def char_count_counter(s):
-    return dict(Counter(s))
-```
-
-**解法一：自己用 dict 數**（O(n) 時間、O(k) 空間）
+**解法：用 dict 數**（O(n) 時間、O(k) 空間，k 是不同字元的個數）
 
 ```python
 def char_count_dict(s):
@@ -210,28 +188,37 @@ def char_count_dict(s):
     for ch in s:
         counts[ch] = counts.get(ch, 0) + 1
     return counts
-```
 
-```python
-def char_count_if(s):
-    counts = {}
-    for ch in s:
-        if ch in counts:
-            counts[ch] += 1
-        else:
-            counts[ch] = 1
-    return counts
-
-
-for s in ["banana", "aA a", ""]:
-    print(repr(s), char_count_counter(s), char_count_dict(s), char_count_if(s))
+print(char_count_dict("banana"), char_count_dict(""))
 ```
 
 <!-- output -->
 ```text
-'banana' {'b': 1, 'a': 3, 'n': 2} {'b': 1, 'a': 3, 'n': 2} {'b': 1, 'a': 3, 'n': 2}
-'aA a' {'a': 2, 'A': 1, ' ': 1} {'a': 2, 'A': 1, ' ': 1} {'a': 2, 'A': 1, ' ': 1}
-'' {} {} {}
+{'b': 1, 'a': 3, 'n': 2} {}
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>變化題</summary>
+
+**變化題：計算母音個數**（O(n) 時間、O(1) 空間）
+
+```python
+def count_vowels_loop(s):
+    count = 0
+    for ch in s:
+        if ch in "aeiouAEIOU":
+            count += 1
+    return count
+
+print(count_vowels_loop("Hello World"), count_vowels_loop("rhythm"), count_vowels_loop(""))
+```
+
+<!-- output -->
+```text
+3 0 0
 ```
 <!-- /output -->
 
@@ -256,6 +243,17 @@ for s in ["banana", "aA a", ""]:
 | `"aab"`, `"abb"` | `False` | 字母種類一樣，但個數不同 |
 | `""`, `""` | `True` | |
 
+變化題：把一串單字裡互為 anagram 的分在同一組（LeetCode 49）。
+
+<details>
+<summary>思路</summary>
+
+- **規律**：兩個字串排序後相等，就是 anagram，O(n log n)。用 dict 計數更快：`a` 的字元加上去，`b` 的字元扣回來，O(n)。
+- **變化題**：同一組的單字排序後都一樣，拿 `"".join(sorted(w))` 當 dict 的 key，value 放這組的單字。
+- **最常見的錯**：只比 set，`"aab"` 和 `"abb"` 會被當成一樣，個數的資訊不見了；計數版忘了先比長度。
+
+</details>
+
 <details>
 <summary>解法</summary>
 
@@ -264,7 +262,15 @@ for s in ["banana", "aA a", ""]:
 ```python
 def is_anagram_sorted(a, b):
     return sorted(a) == sorted(b)
+
+print(is_anagram_sorted("listen", "silent"), is_anagram_sorted("rat", "car"), is_anagram_sorted("aab", "abb"))
 ```
+
+<!-- output -->
+```text
+True False False
+```
+<!-- /output -->
 
 **解法二：計數後扣回去**（O(n) 時間、O(k) 空間，k 是不同字元的個數）
 
@@ -280,19 +286,39 @@ def is_anagram_count(a, b):
             return False
         counts[ch] -= 1
     return True
-```
 
-```python
-for a, b in [("listen", "silent"), ("rat", "car"), ("aab", "abb"), ("", "")]:
-    print(repr(a), repr(b), is_anagram_sorted(a, b), is_anagram_count(a, b))
+print(is_anagram_count("listen", "silent"), is_anagram_count("rat", "car"), is_anagram_count("aab", "abb"))
 ```
 
 <!-- output -->
 ```text
-'listen' 'silent' True True
-'rat' 'car' False False
-'aab' 'abb' False False
-'' '' True True
+True False False
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>變化題</summary>
+
+**變化題：字母重排分組**（O(n k log k) 時間、O(nk) 空間，n 個單字、每個最長 k 個字母）
+
+```python
+def group_anagrams_sorted(words):
+    groups = {}
+    for w in words:
+        key = "".join(sorted(w))
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return list(groups.values())
+
+print(group_anagrams_sorted(["eat", "tea", "tan", "ate", "nat", "bat"]))
+```
+
+<!-- output -->
+```text
+[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
 ```
 <!-- /output -->
 
@@ -319,6 +345,15 @@ for a, b in [("listen", "silent"), ("rat", "car"), ("aab", "abb"), ("", "")]:
 | `""` | `None` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：分兩遍。第一遍用 dict 數每個字元的次數；第二遍照原字串的順序走，第一個次數是 1 的就是答案。兩遍都是 O(n)。
+- **直覺解**：每個字元都 `s.count(ch)`，每次都掃整串，O(n²)。
+- **最常見的錯**：第一遍邊數邊回傳，還沒看完整串不能下結論；第二遍照字母順序找或走 set，就不是原字串的順序了。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：每個字元都去數**（O(n²) 時間、O(1) 空間）
@@ -329,7 +364,15 @@ def first_unique_brute(s):
         if s.count(ch) == 1:
             return ch
     return None
+
+print(first_unique_brute("leetcode"), first_unique_brute("loveleetcode"), first_unique_brute("aabb"))
 ```
+
+<!-- output -->
+```text
+l v None
+```
+<!-- /output -->
 
 **解法二：先計數，再照順序找**（O(n) 時間、O(k) 空間，k 是不同字元的個數）
 
@@ -342,20 +385,13 @@ def first_unique_count(s):
         if counts[ch] == 1:
             return ch
     return None
-```
 
-```python
-for s in ["leetcode", "loveleetcode", "swiss", "aabb", ""]:
-    print(repr(s), first_unique_brute(s), first_unique_count(s))
+print(first_unique_count("leetcode"), first_unique_count("loveleetcode"), first_unique_count("aabb"))
 ```
 
 <!-- output -->
 ```text
-'leetcode' l l
-'loveleetcode' v v
-'swiss' w w
-'aabb' None None
-'' None None
+l v None
 ```
 <!-- /output -->
 
@@ -363,69 +399,11 @@ for s in ["leetcode", "loveleetcode", "swiss", "aabb", ""]:
 
 ---
 
-## 4.6 計算母音個數【常考】
+## 4.6 反轉句子裡的單字順序【常考】
 
-<!-- solution: ch04_06_count_vowels -->
+<!-- solution: ch04_06_reverse_words -->
 
-> 練習：[`practice/ch04_06_count_vowels.py`](practice/ch04_06_count_vowels.py) · 自我檢查：`python3 scripts/check.py ch04_06`
-
-### 題目
-
-回傳 `s` 裡母音（a、e、i、o、u，大小寫都算）的個數。
-
-| 輸入 | 輸出 |
-|---|---|
-| `"hello"` | `2` |
-| `"Hello World"` | `3` |
-| `"AEIOU"` | `5` |
-| `"rhythm"` | `0` |
-| `""` | `0` |
-
-<details>
-<summary>解法</summary>
-
-**解法一：一個一個字元檢查**（O(n) 時間、O(1) 空間）
-
-```python
-def count_vowels_loop(s):
-    count = 0
-    for ch in s:
-        if ch in "aeiouAEIOU":
-            count += 1
-    return count
-```
-
-**用內建：轉小寫 + `sum`**（O(n) 時間、O(1) 空間）
-
-```python
-def count_vowels_builtin(s):
-    return sum(1 for ch in s.lower() if ch in "aeiou")
-```
-
-```python
-for s in ["hello", "Hello World", "AEIOU", "rhythm", ""]:
-    print(repr(s), count_vowels_loop(s), count_vowels_builtin(s))
-```
-
-<!-- output -->
-```text
-'hello' 2 2
-'Hello World' 3 3
-'AEIOU' 5 5
-'rhythm' 0 0
-'' 0 0
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 4.7 反轉句子裡的單字順序【常考】
-
-<!-- solution: ch04_07_reverse_words -->
-
-> 練習：[`practice/ch04_07_reverse_words.py`](practice/ch04_07_reverse_words.py) · 自我檢查：`python3 scripts/check.py ch04_07`
+> 練習：[`practice/ch04_06_reverse_words.py`](practice/ch04_06_reverse_words.py) · 自我檢查：`python3 scripts/check.py ch04_06`
 
 ### 題目
 
@@ -439,133 +417,29 @@ for s in ["hello", "Hello World", "AEIOU", "rhythm", ""]:
 | `""` | `""` |
 
 <details>
-<summary>解法</summary>
+<summary>思路</summary>
 
-**用內建**（O(n) 時間、O(n) 空間）
-
-```python
-def reverse_words_builtin(s):
-    return " ".join(s.split()[::-1])
-```
-
-**解法一：自己掃字元切單字**（O(n) 時間、O(n) 空間）
-
-```python
-def reverse_words_manual(s):
-    words = []
-    word = ""
-    for ch in s:
-        if ch == " ":
-            if word != "":
-                words.append(word)
-            word = ""
-        else:
-            word += ch
-    if word != "":
-        words.append(word)
-    result = []
-    for i in range(len(words) - 1, -1, -1):
-        result.append(words[i])
-    return " ".join(result)
-```
-
-```python
-for s in ["the sky is blue", "  hello world  ", "a good   example", ""]:
-    print(repr(s), repr(reverse_words_builtin(s)), repr(reverse_words_manual(s)))
-```
-
-<!-- output -->
-```text
-'the sky is blue' 'blue is sky the' 'blue is sky the'
-'  hello world  ' 'world hello' 'world hello'
-'a good   example' 'example good a' 'example good a'
-'' '' ''
-```
-<!-- /output -->
+- **規律**：`s.split()` 不給參數，會用連續的空白來切，還會去掉前後空白；切完 `[::-1]` 反轉，再 `" ".join()` 接回去。
+- **不准用 `split` 時**：自己掃字元，用 `word` 收集目前的單字，遇到空白就放進 list；迴圈結束後，最後一個單字要再放一次。
+- **最常見的錯**：用 `split(" ")`，連續空白會切出空字串；直接 `s[::-1]` 連單字裡的字母都反過來了。
 
 </details>
-
----
-
-## 4.8 字母重排分組【常考】
-
-<!-- solution: ch04_08_group_anagrams -->
-
-> 練習：[`practice/ch04_08_group_anagrams.py`](practice/ch04_08_group_anagrams.py) · 自我檢查：`python3 scripts/check.py ch04_08`
-
-### 題目
-
-給一串只有小寫英文字母的單字，把互為 anagram 的單字分在同一組（判斷 anagram 見 [4.4](#44-判斷兩個字串是否為相同字母重排常考)）。組的順序照「這組第一個單字出現的位置」，組內照原本的順序。（LeetCode 49）
-
-| 輸入 | 輸出 |
-|---|---|
-| `["eat", "tea", "tan", "ate", "nat", "bat"]` | `[["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]` |
-| `[""]` | `[[""]]` |
-| `[]` | `[]` |
 
 <details>
 <summary>解法</summary>
 
-**最直覺：跟已經有的組一個一個比**（最壞 O(n² k log k) 時間、O(nk) 空間，n 個單字、每個最長 k 個字母）
+**解法：`split` 再反轉**（O(n) 時間、O(n) 空間）
 
 ```python
-def group_anagrams_compare(words):
-    groups = []
-    for w in words:
-        found = False
-        for g in groups:
-            if sorted(g[0]) == sorted(w):
-                g.append(w)
-                found = True
-                break
-        if not found:
-            groups.append([w])
-    return groups
-```
+def reverse_words_builtin(s):
+    return " ".join(s.split()[::-1])
 
-**解法一：排序後的字串當 dict 的 key**（面試的主解；O(n k log k) 時間、O(nk) 空間）
-
-```python
-def group_anagrams_sorted(words):
-    groups = {}
-    for w in words:
-        key = "".join(sorted(w))
-        if key not in groups:
-            groups[key] = []
-        groups[key].append(w)
-    return list(groups.values())
-```
-
-**解法二：26 個字母的次數當 key**（O(nk) 時間、O(nk) 空間）
-
-```python
-def group_anagrams_count(words):
-    groups = {}
-    for w in words:
-        counts = [0] * 26
-        for ch in w:
-            counts[ord(ch) - ord("a")] += 1
-        key = tuple(counts)
-        if key not in groups:
-            groups[key] = []
-        groups[key].append(w)
-    return list(groups.values())
-```
-
-```python
-words = ["eat", "tea", "tan", "ate", "nat", "bat"]
-print(group_anagrams_compare(words))
-print(group_anagrams_sorted(words))
-print(group_anagrams_count(words))
-print(group_anagrams_sorted([""]), group_anagrams_sorted([]))
+print(repr(reverse_words_builtin("the sky is blue")), repr(reverse_words_builtin("  hello world  ")))
 ```
 
 <!-- output -->
 ```text
-[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
-[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
-[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
-[['']] []
+'blue is sky the' 'world hello'
 ```
 <!-- /output -->
 
@@ -573,11 +447,11 @@ print(group_anagrams_sorted([""]), group_anagrams_sorted([]))
 
 ---
 
-## 4.9 字串壓縮【加分】
+## 4.7 字串壓縮【加分】
 
-<!-- solution: ch04_09_compress_string -->
+<!-- solution: ch04_07_compress_string -->
 
-> 練習：[`practice/ch04_09_compress_string.py`](practice/ch04_09_compress_string.py) · 自我檢查：`python3 scripts/check.py ch04_09`
+> 練習：[`practice/ch04_07_compress_string.py`](practice/ch04_07_compress_string.py) · 自我檢查：`python3 scripts/check.py ch04_07`
 
 ### 題目
 
@@ -591,9 +465,19 @@ print(group_anagrams_sorted([""]), group_anagrams_sorted([]))
 | `""` | `""` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：記住目前這段的字元 `current` 和個數 `count`；下一個字元一樣就 `count += 1`，不一樣就接上 `current + str(count)`，再換成新的字元。
+- **別忘了**：迴圈結束時最後一段還沒接上，要在迴圈外面再補一次；空字串先擋掉。
+- **更快**：結果先放進 list，最後 `"".join()`，避免 `+=` 一直複製字串。
+- **最常見的錯**：用 `Counter` 數，那是整串的總數，不管是不是連續（`"aabaa"` 會變成 `a4b1`，正確是 `a2b1a2`）。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**解法一：跟目前這段的字元比**（最壞 O(n²) 時間、O(n) 空間）
+**解法：跟目前這段的字元比**（最壞 O(n²) 時間、O(n) 空間）
 
 ```python
 def compress_concat(s):
@@ -611,34 +495,13 @@ def compress_concat(s):
             count = 1
     result += current + str(count)
     return result
-```
 
-**解法二：找出每一段的頭和尾**（O(n) 時間、O(n) 空間）
-
-```python
-def compress_list(s):
-    parts = []
-    i = 0
-    while i < len(s):
-        j = i
-        while j < len(s) and s[j] == s[i]:
-            j += 1
-        parts.append(s[i] + str(j - i))
-        i = j
-    return "".join(parts)
-```
-
-```python
-for s in ["aaabb", "aabcccccaaa", "abc", ""]:
-    print(repr(s), repr(compress_concat(s)), repr(compress_list(s)))
+print(compress_concat("aabcccccaaa"), compress_concat("abc"), repr(compress_concat("")))
 ```
 
 <!-- output -->
 ```text
-'aaabb' 'a3b2' 'a3b2'
-'aabcccccaaa' 'a2b1c5a3' 'a2b1c5a3'
-'abc' 'a1b1c1' 'a1b1c1'
-'' '' ''
+a2b1c5a3 a1b1c1 ''
 ```
 <!-- /output -->
 

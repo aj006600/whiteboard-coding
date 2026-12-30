@@ -8,6 +8,9 @@
     a = "rat", b = "car" → False
     a = "aab", b = "abb" → False（字母種類一樣，但個數不同）
     a = "", b = "" → True
+
+變化題（同一個檔案）：
+    group_anagrams_sorted：把一串小寫單字裡互為 anagram 的分在同一組，組照第一次出現的順序
 """
 
 
@@ -28,3 +31,14 @@ def is_anagram_count(a, b):
             return False
         counts[ch] -= 1
     return True
+
+
+# 變化題：字母重排分組，排序後的字串當 dict 的 key
+def group_anagrams_sorted(words):
+    groups = {}
+    for w in words:
+        key = "".join(sorted(w))
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(w)
+    return list(groups.values())

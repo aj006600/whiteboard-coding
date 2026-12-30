@@ -11,12 +11,7 @@
 """
 
 
-# 用內建：跟反轉後的自己比
-def is_palindrome_builtin(s):
-    return s == s[::-1]
-
-
-# 解法一：左右兩個指標往中間比，一不一樣就回傳 False
+# 解法：左右兩個指標往中間比，一不一樣就回傳 False
 def is_palindrome_two_pointers(s):
     left, right = 0, len(s) - 1
     while left < right:

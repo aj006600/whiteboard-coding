@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch04_01_reverse_string")
-FUNCS = ["reverse_builtin", "reverse_loop", "reverse_two_pointers"]
+FUNCS = ["reverse_two_pointers"]
 
 
 class TestReverseString(unittest.TestCase):
@@ -33,13 +33,6 @@ ARRAY_CASES = [
 
 
 class TestReverseArray(unittest.TestCase):
-    def test_builtin_returns_new_list(self):
-        for nums, want in ARRAY_CASES:
-            original = nums[:]
-            with self.subTest(nums=original):
-                self.assertEqual(m.reverse_builtin(nums), want)
-                self.assertEqual(nums, original, "不能改到輸入")
-
     def test_in_place(self):
         for nums, want in ARRAY_CASES:
             data = nums[:]

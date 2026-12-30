@@ -2,8 +2,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch04_07_reverse_words")
-FUNCS = ["reverse_words_builtin", "reverse_words_manual"]
+m = load("ch04_06_reverse_words")
+FUNCS = ["reverse_words_builtin"]
 
 
 class TestReverseWords(unittest.TestCase):

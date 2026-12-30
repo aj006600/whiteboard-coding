@@ -14,9 +14,5 @@
 """
 
 
-def is_palindrome_builtin(s):
-    """用內建：跟反轉後的自己比"""
-
-
 def is_palindrome_two_pointers(s):
-    """解法一：左右兩個指標往中間比，一不一樣就回傳 False"""
+    """解法：左右兩個指標往中間比，一不一樣就回傳 False"""

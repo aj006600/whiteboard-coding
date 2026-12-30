@@ -12,17 +12,9 @@
 """
 
 
-def reverse_builtin(s):
-    """用內建：切片的 step 是 -1，從尾巴走到頭"""
-
-
-def reverse_loop(s):
-    """解法一：從最後一個字元往前，一個一個接起來"""
-
-
 def reverse_two_pointers(s):
-    """解法二：轉成 list，左右兩端交換往中間走，最後 join 接回字串"""
+    """字串：轉成 list，左右兩端交換往中間走，最後 join 接回字串"""
 
 
 def reverse_array_in_place(nums):
-    """陣列，不用內建：原地修改，左右兩端交換往中間走"""
+    """陣列：原地修改，左右兩端交換往中間走"""

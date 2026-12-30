@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch04_02_palindrome")
-FUNCS = ["is_palindrome_builtin", "is_palindrome_two_pointers"]
+FUNCS = ["is_palindrome_two_pointers"]
 
 
 class TestPalindrome(unittest.TestCase):
