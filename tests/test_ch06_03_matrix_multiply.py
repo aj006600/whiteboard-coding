@@ -50,5 +50,20 @@ class TestMatrixMultiply(unittest.TestCase):
                 self.assertEqual((a, b), before)
 
 
+
+class TestCosineSimilarity(unittest.TestCase):
+    def test_cases(self):
+        cases = [
+            ([1, 2, 3], [2, 4, 6], 1.0),
+            ([1, 0], [0, 1], 0.0),
+            ([1, 0], [-1, 0], -1.0),
+            ([1, 1], [1, 0], 0.7071067811865475),
+            ([3, 4], [4, 3], 0.96),
+        ]
+        for a, b, want in cases:
+            with self.subTest(a=a, b=b):
+                self.assertAlmostEqual(m.cosine_similarity(a, b), want)
+
+
 if __name__ == "__main__":
     unittest.main()

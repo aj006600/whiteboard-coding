@@ -158,12 +158,15 @@ None [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
 
 結果的第 i 列第 j 欄，是 `a` 的第 i 列和 `b` 的第 j 欄**對應位置相乘再加起來**（內積）。例如左上角的 58 = 1 × 7 + 2 × 9 + 3 × 11。
 
+變化題：不用 numpy，算兩個向量的 cosine similarity（AI 應用常拿它比較兩個 embedding 有多像）。
+
 <details>
 <summary>思路</summary>
 
 - **規律**：`result[i][j]` = `a` 的第 i 列和 `b` 的第 j 欄做內積，也就是把 `a[i][k] * b[k][j]` 從 k = 0 加到 m − 1；三層迴圈 i、j、k。結果是 n × p。
 - **先檢查維度**：`a` 的欄數要等於 `b` 的列數，不合就 raise `ValueError`，不然會默默算出錯的答案。
 - **用內建**：`zip(*b)` 拿到 `b` 的每一欄，再 `sum(x * y for x, y in zip(row, col))`；實務上用 numpy 的 `a @ b`。
+- **變化題**：cosine similarity = 兩個向量的內積 ÷ 兩個長度相乘，長度是 `math.sqrt(sum(x * x for x in a))`；方向一樣是 1、垂直是 0、相反是 -1。有一個是零向量時不能除，先問要回傳什麼。
 - **最常見的錯**：`b` 的索引寫成 `b[j][k]`，拿到的是 `b` 的第 j 列，算出來是 `a` 乘上 `b` 的轉置，正方形時不會報錯，最難發現。
 
 </details>
@@ -191,6 +194,32 @@ print(matrix_multiply([[1, 2, 3], [4, 5, 6]], [[7, 8], [9, 10], [11, 12]]))
 <!-- output -->
 ```text
 [[58, 64], [139, 154]]
+```
+<!-- /output -->
+
+</details>
+
+<details>
+<summary>變化題</summary>
+
+**變化題：cosine similarity（不用 numpy）**（O(n) 時間、O(1) 空間）
+
+```python
+import math
+
+
+def cosine_similarity(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(y * y for y in b))
+    return dot / (norm_a * norm_b)
+
+print(cosine_similarity([1, 2, 3], [2, 4, 6]), cosine_similarity([1, 0], [0, 1]), cosine_similarity([1, 0], [-1, 0]), round(cosine_similarity([1, 1], [1, 0]), 4))
+```
+
+<!-- output -->
+```text
+1.0 0.0 -1.0 0.7071
 ```
 <!-- /output -->
 
