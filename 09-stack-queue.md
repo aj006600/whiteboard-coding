@@ -6,7 +6,6 @@
 | 9.2 | [括號配對](#92-括號配對常考) | 【常考】 |
 | 9.3 | [最小值 stack](#93-最小值-stack常考) | 【常考】 |
 | 9.4 | [用兩個 stack 做 queue](#94-用兩個-stack-做-queue常考) | 【常考】 |
-| 9.5 | [後綴運算式求值](#95-後綴運算式求值常考) | 【常考】 |
 
 ---
 
@@ -330,71 +329,6 @@ print(first, q.pop(), q.pop(), q.empty())
 <!-- output -->
 ```text
 [1, 1, 2] 3 4 True
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 9.5 後綴運算式求值【常考】
-
-<!-- solution: ch09_05_eval_rpn -->
-
-> 練習：[`practice/ch09_05_eval_rpn.py`](practice/ch09_05_eval_rpn.py) · 自我檢查：`python3 scripts/check.py ch09_05`
-
-### 題目
-
-`tokens` 是一個**後綴運算式**（逆波蘭表示法：運算子寫在它的兩個數字**後面**），算出結果。運算子只有 `+ - * /`，數字可能是負的；除法要**往 0 的方向捨去**。運算式一定合法，也不會除以 0。（LeetCode 150）
-
-| 輸入 | 一般的寫法 | 輸出 |
-|---|---|---|
-| `["2", "1", "+", "3", "*"]` | `(2 + 1) * 3` | `9` |
-| `["4", "13", "5", "/", "+"]` | `4 + 13 / 5` | `6` |
-| `["6", "-4", "/"]` | `6 / -4` | `-1` |
-
-<details>
-<summary>思路</summary>
-
-- **規律**：從左到右讀，數字就 push；遇到運算子就 pop 兩個數字出來算，結果 push 回去，最後 stack 剩下的那一個就是答案。
-- **順序**：先 pop 出來的是右邊的數字，`b = pop()`、`a = pop()`，算 `a - b`。
-- **最常見的錯**：除法用 `//`，負數會往負無窮捨去（`-6 // 4` 是 -2），題目要往 0 捨去，要寫 `int(a / b)`；用 `isdigit()` 判斷數字，`"-3"` 會被當成運算子。
-
-</details>
-
-<details>
-<summary>解法</summary>
-
-**解法：stack + if**（O(n) 時間、O(n) 空間）
-
-```python
-def eval_rpn(tokens):
-    stack = []
-    for t in tokens:
-        if t in ("+", "-", "*", "/"):
-            b = stack.pop()
-            a = stack.pop()
-            if t == "+":
-                stack.append(a + b)
-            elif t == "-":
-                stack.append(a - b)
-            elif t == "*":
-                stack.append(a * b)
-            else:
-                stack.append(int(a / b))
-        else:
-            stack.append(int(t))
-    return stack.pop()
-
-for tokens in (["2", "1", "+", "3", "*"], ["4", "13", "5", "/", "+"], ["6", "-4", "/"]):
-    print(eval_rpn(tokens))
-```
-
-<!-- output -->
-```text
-9
-6
--1
 ```
 <!-- /output -->
 
