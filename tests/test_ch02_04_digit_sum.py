@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch02_04_digit_sum")
-FUNCS = ["digit_sum_str", "digit_sum_loop", "digit_sum_recursive"]
+FUNCS = ["digit_sum_loop", "digit_sum_recursive"]
 
 
 class TestDigitSum(unittest.TestCase):

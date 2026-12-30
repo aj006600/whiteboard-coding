@@ -20,13 +20,5 @@ def unique_paths_recursive(m, n):
     """解法一：遞迴，paths(m, n) = paths(m - 1, n) + paths(m, n - 1)（會重複計算）"""
 
 
-def unique_paths_memo(m, n, memo=None):
-    """解法二：遞迴 + 記憶化（算過的存進 memo）"""
-
-
 def unique_paths_table(m, n):
-    """解法三：二維表格，每格 = 上面 + 左邊"""
-
-
-def unique_paths_row(m, n):
-    """解法四：只留一列，row[c] 加上左邊就是新的一列"""
+    """解法二：二維表格，每格 = 上面 + 左邊"""

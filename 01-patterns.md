@@ -112,6 +112,7 @@ right_aligned_mul(4)
 </details>
 
 ---
+
 ## 1.2 置中金字塔【必考】
 
 <!-- solution: ch01_02_pyramid -->
@@ -218,6 +219,7 @@ diamond_mul(4)
 </details>
 
 ---
+
 ## 1.3 空心直角三角形【必考】
 
 <!-- solution: ch01_03_hollow_triangle -->
@@ -326,6 +328,7 @@ hollow_square_mul(2)
 </details>
 
 ---
+
 ## 1.4 數字三角形【必考】
 
 <!-- solution: ch01_04_number_triangle -->
@@ -382,6 +385,7 @@ number_triangle_accumulate(4)
 </details>
 
 ---
+
 ## 1.5 九九乘法表【必考】
 
 <!-- solution: ch01_05_multiplication_table -->
@@ -440,6 +444,7 @@ multiplication_table_join(4)
 </details>
 
 ---
+
 ## 1.6 巴斯卡三角形【常考】
 
 <!-- solution: ch01_06_pascal_triangle -->

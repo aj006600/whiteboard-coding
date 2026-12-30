@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch02_01_climb_stairs")
-FUNCS = ["climb_recursive", "climb_memo", "climb_list", "climb_two_vars"]
+FUNCS = ["climb_recursive", "climb_two_vars"]
 
 
 class TestClimbStairs(unittest.TestCase):
@@ -21,16 +21,8 @@ class TestClimbStairs(unittest.TestCase):
                     self.assertEqual(getattr(m, name)(n), want)
 
     def test_large_n(self):
-        # 沒有記憶化的遞迴版太慢，不測大的 n
-        for name in ["climb_memo", "climb_list", "climb_two_vars"]:
-            with self.subTest(func=name):
-                self.assertEqual(getattr(m, name)(45), 1836311903)
-
-    def test_memo_called_twice(self):
-        # memo 不能在兩次呼叫之間殘留錯的值
-        self.assertEqual(m.climb_memo(5), 8)
-        self.assertEqual(m.climb_memo(6), 13)
-
+        # 遞迴版太慢，只測兩個變數的版本
+        self.assertEqual(m.climb_two_vars(45), 1836311903)
 
 
 class TestFibonacci(unittest.TestCase):
@@ -46,7 +38,7 @@ class TestFibonacci(unittest.TestCase):
 
 
 class TestClimbStairs123(unittest.TestCase):
-    FUNCS = ["climb3_recursive", "climb3_list"]
+    FUNCS = ["climb3_list"]
 
     def test_small_n(self):
         cases = {3: 4, 4: 7, 5: 13, 10: 274}

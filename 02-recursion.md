@@ -9,8 +9,6 @@
 | 2.5 | [打家劫舍](#25-打家劫舍常考) | 【常考】 |
 | 2.6 | [零錢兌換](#26-零錢兌換常考) | 【常考】 |
 | 2.7 | [走格子](#27-走格子常考) | 【常考】 |
-| 2.8 | [每階有成本，求最小成本](#28-爬樓梯變化每階有成本求最小成本加分) | 【加分】 |
-| 2.9 | [最長遞增子序列](#29-最長遞增子序列加分) | 【加分】 |
 
 ---
 
@@ -42,6 +40,17 @@
 變化題：一次可以走 1、2、3 階。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：想最後一步。站上第 n 階之前，一定在第 n − 1 階（跨 1）或第 n − 2 階（跨 2），所以 f(n) = f(n − 1) + f(n − 2)，f(1) = 1、f(2) = 2。費氏是同一個遞推式，只是從 F(0) = 0、F(1) = 1 開始，爬樓梯的 f(n) 就是 F(n + 1)。
+- **為什麼要改成迴圈**：純遞迴會重複算同一個 f(k)，呼叫次數指數成長（n = 25 就要 15 萬次）；從小算到大只需要前兩項，用兩個變數就是 O(n) 時間、O(1) 空間。
+- **記憶化**：不想改成迴圈的話，把算過的存進 dict，或在函式上加 `@functools.cache`，一樣是 O(n)。
+- **變化題**：一次可以走 1、2、3 階，就是每一階把「可以跨上來的那幾階」加起來；`ways[0] = 1`，記得檢查 `i - step >= 0`。
+- **最常見的錯**：`a = b`、`b = a + b` 分兩行寫，第二行用到的是新的 `a`；要寫成 `a, b = b, a + b` 同時更新。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **爬樓梯，解法一：遞迴**（最直覺，照公式寫；O(2^n) 時間、O(n) 空間）
@@ -51,37 +60,17 @@ def climb_recursive(n):
     if n <= 2:
         return n
     return climb_recursive(n - 1) + climb_recursive(n - 2)
+
+print([climb_recursive(n) for n in range(1, 8)])
 ```
 
-**爬樓梯，解法二：記憶化**（算過的存起來；O(n) 時間、O(n) 空間）
-
-```python
-def climb_memo(n, memo=None):
-    if memo is None:
-        memo = {}
-    if n <= 2:
-        return n
-    if n in memo:
-        return memo[n]
-    memo[n] = climb_memo(n - 1, memo) + climb_memo(n - 2, memo)
-    return memo[n]
+<!-- output -->
+```text
+[1, 2, 3, 5, 8, 13, 21]
 ```
+<!-- /output -->
 
-**爬樓梯，解法三：迴圈存 list**（從小算到大；O(n) 時間、O(n) 空間）
-
-```python
-def climb_list(n):
-    if n <= 2:
-        return n
-    ways = [0] * (n + 1)
-    ways[1] = 1
-    ways[2] = 2
-    for i in range(3, n + 1):
-        ways[i] = ways[i - 1] + ways[i - 2]
-    return ways[n]
-```
-
-**爬樓梯，解法四：只用兩個變數**（面試的最終版；O(n) 時間、O(1) 空間）
+**爬樓梯，解法二：只用兩個變數**（面試的最終版；O(n) 時間、O(1) 空間）
 
 ```python
 def climb_two_vars(n):
@@ -91,22 +80,13 @@ def climb_two_vars(n):
     for i in range(3, n + 1):
         a, b = b, a + b
     return b
-```
 
-```python
-for n in range(1, 8):
-    print(n, climb_recursive(n), climb_memo(n), climb_list(n), climb_two_vars(n))
+print([climb_two_vars(n) for n in range(1, 8)], climb_two_vars(45))
 ```
 
 <!-- output -->
 ```text
-1 1 1 1 1
-2 2 2 2 2
-3 3 3 3 3
-4 5 5 5 5
-5 8 8 8 8
-6 13 13 13 13
-7 21 21 21 21
+[1, 2, 3, 5, 8, 13, 21] 1836311903
 ```
 <!-- /output -->
 
@@ -117,7 +97,15 @@ def fib_recursive(n):
     if n <= 1:
         return n
     return fib_recursive(n - 1) + fib_recursive(n - 2)
+
+print([fib_recursive(n) for n in range(11)])
 ```
+
+<!-- output -->
+```text
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+```
+<!-- /output -->
 
 **費氏數列，解法二：迴圈，只留最後兩個數字**（O(n) 時間、O(1) 空間）
 
@@ -127,19 +115,13 @@ def fib_loop(n):
     for _ in range(n):
         a, b = b, a + b
     return a
-```
 
-```python
-for n in (0, 1, 6, 10):
-    print(n, fib_recursive(n), fib_loop(n))
+print([fib_loop(n) for n in range(11)], fib_loop(50))
 ```
 
 <!-- output -->
 ```text
-0 0 0
-1 1 1
-6 8 8
-10 55 55
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55] 12586269025
 ```
 <!-- /output -->
 
@@ -148,18 +130,7 @@ for n in (0, 1, 6, 10):
 <details>
 <summary>變化題</summary>
 
-**變化題：一次可以走 1、2 或 3 階，遞迴**（O(3^n) 時間、O(n) 空間）
-
-```python
-def climb3_recursive(n):
-    if n == 0:
-        return 1
-    if n < 0:
-        return 0
-    return climb3_recursive(n - 1) + climb3_recursive(n - 2) + climb3_recursive(n - 3)
-```
-
-**變化題：一次可以走 1、2 或 3 階，迴圈**（O(n) 時間、O(n) 空間）
+**變化題：一次可以走 1、2 或 3 階**（O(n) 時間、O(n) 空間）
 
 ```python
 def climb3_list(n):
@@ -170,22 +141,13 @@ def climb3_list(n):
             if i - step >= 0:
                 ways[i] += ways[i - step]
     return ways[n]
-```
 
-```python
-for n in range(1, 8):
-    print(n, climb3_recursive(n), climb3_list(n))
+print([climb3_list(n) for n in range(1, 8)])
 ```
 
 <!-- output -->
 ```text
-1 1 1
-2 2 2
-3 4 4
-4 7 7
-5 13 13
-6 24 24
-7 44 44
+[1, 2, 4, 7, 13, 24, 44]
 ```
 <!-- /output -->
 
@@ -210,18 +172,35 @@ for n in range(1, 8):
 | `n = 0` | `1` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：n! = n × (n − 1)!，終止條件是 n <= 1 時回傳 1（0! 也是 1）。迴圈版從 `result = 1` 開始，乘到 n。
+- **跟爬樓梯不同**：每一層只呼叫自己一次，是一條直線，不會重複計算，遞迴和迴圈都是 O(n)；差在遞迴要 O(n) 的呼叫堆疊。
+- **最常見的錯**：`result` 從 0 開始（乘法的起點是 1）；`range(1, n)` 少乘了 n。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**寫法一：遞迴**（O(n) 時間、O(n) 空間）
+**解法一：遞迴**（O(n) 時間、O(n) 空間）
 
 ```python
 def factorial_recursive(n):
     if n <= 1:
         return 1
     return n * factorial_recursive(n - 1)
+
+print(factorial_recursive(4), factorial_recursive(1), factorial_recursive(0))
 ```
 
-**寫法二：迴圈**（O(n) 時間、O(1) 空間）
+<!-- output -->
+```text
+24 1 1
+```
+<!-- /output -->
+
+**解法二：迴圈**（O(n) 時間、O(1) 空間）
 
 ```python
 def factorial_loop(n):
@@ -229,7 +208,15 @@ def factorial_loop(n):
     for i in range(2, n + 1):
         result *= i
     return result
+
+print(factorial_loop(4), factorial_loop(1), factorial_loop(0))
 ```
+
+<!-- output -->
+```text
+24 1 1
+```
+<!-- /output -->
 
 </details>
 
@@ -252,14 +239,17 @@ def factorial_loop(n):
 | `base = -2, exp = 3` | `-8` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：迴圈從 `result = 1` 開始，乘 `exp` 次 `base`，O(exp)。
+- **快速冪**：先算一半 `half = power(base, exp // 2)`，偶數回傳 `half * half`，奇數再多乘一個 `base`；每次砍一半，O(log exp)。
+- **用內建**：`base ** exp` 或 `pow(base, exp)`，通常會被要求不准用。
+- **最常見的錯**：一半算了兩次（兩次呼叫再相乘），又退回 O(exp)；用 `/` 而不是 `//`，次方變成小數，遞迴停不下來。
+
+</details>
+
+<details>
 <summary>解法</summary>
-
-**用內建**（面試官沒禁止時）
-
-```python
-def power_builtin(base, exp):
-    return base ** exp
-```
 
 **解法一：迴圈乘 exp 次**（O(exp) 時間、O(1) 空間）
 
@@ -269,7 +259,15 @@ def power_loop(base, exp):
     for _ in range(exp):
         result *= base
     return result
+
+print(power_loop(2, 10), power_loop(3, 0), power_loop(-2, 3))
 ```
+
+<!-- output -->
+```text
+1024 1 -8
+```
+<!-- /output -->
 
 **解法二：快速冪**（O(log exp) 時間、O(log exp) 空間）
 
@@ -281,17 +279,13 @@ def power_fast(base, exp):
     if exp % 2 == 0:
         return half * half
     return half * half * base
-```
 
-```python
-print(power_builtin(2, 10), power_loop(2, 10), power_fast(2, 10))
-print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
+print(power_fast(2, 10), power_fast(3, 0), power_fast(-2, 3))
 ```
 
 <!-- output -->
 ```text
-1024 1024 1024
--8 -8 1
+1024 1 -8
 ```
 <!-- /output -->
 
@@ -316,14 +310,16 @@ print(power_loop(-2, 3), power_fast(-2, 3), power_fast(3, 0))
 | `n = -507` | `12` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`n % 10` 拿個位數、`n // 10` 去掉個位數，重複到 n 變成 0；負數先 `abs()`。遞迴版：各位數和 = 個位數 + 去掉個位數之後的各位數和，只剩一位數時就是它自己。
+- **用內建**：轉成字串，`sum(int(d) for d in str(abs(n)))`。
+- **最常見的錯**：負數沒有先取絕對值。`-1 // 10` 是 `-1`，永遠不會變成 0，`while n != 0` 會變成無窮迴圈。
+
+</details>
+
+<details>
 <summary>解法</summary>
-
-**用內建：轉成字串**（O(位數) 時間、O(位數) 空間）
-
-```python
-def digit_sum_str(n):
-    return sum(int(d) for d in str(abs(n)))
-```
 
 **解法一：迴圈**（O(位數) 時間、O(1) 空間）
 
@@ -335,7 +331,15 @@ def digit_sum_loop(n):
         total += n % 10
         n //= 10
     return total
+
+print(digit_sum_loop(1234), digit_sum_loop(0), digit_sum_loop(-507))
 ```
+
+<!-- output -->
+```text
+10 0 12
+```
+<!-- /output -->
 
 **解法二：遞迴**（O(位數) 時間、O(位數) 空間）
 
@@ -345,19 +349,13 @@ def digit_sum_recursive(n):
     if n < 10:
         return n
     return n % 10 + digit_sum_recursive(n // 10)
-```
 
-```python
-for n in (1234, 0, -507, 9):
-    print(n, digit_sum_str(n), digit_sum_loop(n), digit_sum_recursive(n))
+print(digit_sum_recursive(1234), digit_sum_recursive(0), digit_sum_recursive(-507))
 ```
 
 <!-- output -->
 ```text
-1234 10 10 10
-0 0 0 0
--507 12 12 12
-9 9 9 9
+10 0 12
 ```
 <!-- /output -->
 
@@ -383,6 +381,15 @@ for n in (1234, 0, -507, 9):
 | `[]` | `0` | |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：想最後一間偷不偷。不偷，就是前 k − 1 間的最好結果；偷，前一間就不能偷，是前 k − 2 間的最好結果加上這一間：best(k) = max(best(k − 1), best(k − 2) + nums[k − 1])。
+- **跟爬樓梯一樣**：只用到前兩項，可以從遞迴一路改到兩個變數；差別是爬樓梯把兩種來源加起來，這題取比較大的。
+- **最常見的錯**：以為是隔一間偷一間。`[2, 1, 1, 2]` 最好的是偷頭尾 2 + 2 = 4，中間連跳兩間。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：遞迴**（最直覺，照遞推式寫；O(2^n) 時間、O(n) 空間）
@@ -396,40 +403,17 @@ def rob_recursive(nums):
             return nums[0]
         return max(best(k - 1), best(k - 2) + nums[k - 1])
     return best(len(nums))
+
+print(rob_recursive([1, 2, 3, 1]), rob_recursive([2, 7, 9, 3, 1]), rob_recursive([2, 1, 1, 2]))
 ```
 
-**解法二：記憶化**（算過的存起來；O(n) 時間、O(n) 空間）
-
-```python
-def rob_memo(nums):
-    memo = {}
-
-    def best(k):
-        if k == 0:
-            return 0
-        if k == 1:
-            return nums[0]
-        if k not in memo:
-            memo[k] = max(best(k - 1), best(k - 2) + nums[k - 1])
-        return memo[k]
-    return best(len(nums))
+<!-- output -->
+```text
+4 12 4
 ```
+<!-- /output -->
 
-**解法三：迴圈存 list**（從小算到大；O(n) 時間、O(n) 空間）
-
-```python
-def rob_list(nums):
-    n = len(nums)
-    if n == 0:
-        return 0
-    dp = [0] * (n + 1)
-    dp[1] = nums[0]
-    for k in range(2, n + 1):
-        dp[k] = max(dp[k - 1], dp[k - 2] + nums[k - 1])
-    return dp[n]
-```
-
-**解法四：只用兩個變數**（面試的最終版；O(n) 時間、O(1) 空間）
+**解法二：只用兩個變數**（面試的最終版；O(n) 時間、O(1) 空間）
 
 ```python
 def rob_two_vars(nums):
@@ -437,20 +421,13 @@ def rob_two_vars(nums):
     for x in nums:
         a, b = b, max(b, a + x)
     return b
-```
 
-```python
-for nums in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [2, 1, 1, 2], [5], []):
-    print(nums, rob_recursive(nums), rob_memo(nums), rob_list(nums), rob_two_vars(nums))
+print(rob_two_vars([1, 2, 3, 1]), rob_two_vars([2, 7, 9, 3, 1]), rob_two_vars([2, 1, 1, 2]), rob_two_vars([]))
 ```
 
 <!-- output -->
 ```text
-[1, 2, 3, 1] 4 4 4 4
-[2, 7, 9, 3, 1] 12 12 12 12
-[2, 1, 1, 2] 4 4 4 4
-[5] 5 5 5 5
-[] 0 0 0 0
+4 12 4 0
 ```
 <!-- /output -->
 
@@ -476,9 +453,18 @@ for nums in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [2, 1, 1, 2], [5], []):
 | `coins = [1], amount = 0` | `0` | 不用任何硬幣 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：湊出 a 的最後一枚硬幣一定是某個面額 c，所以 fewest(a) = 1 + min(fewest(a − c))，fewest(0) = 0。迴圈版 `dp[a]` 從 1 算到 amount，用到的 `dp[a - c]` 都已經算好了。
+- **湊不出來**：`dp` 先設成 `float("inf")`，`min` 時會被真正的答案取代；最後還是 `inf` 就回傳 -1。
+- **最常見的錯**：先拿最大的面額（貪心）。`[1, 3, 4]` 湊 6，先拿 4 要 3 枚，其實 3 + 3 只要 2 枚。dp 的初始值用 0 也會錯，`min` 永遠停在 0。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**解法一：遞迴**（最直覺，會重複計算；指數 時間、O(amount) 空間）
+**解法一：遞迴**（最直覺，會重複計算；指數時間、O(amount) 空間）
 
 ```python
 def coin_change_recursive(coins, amount):
@@ -492,29 +478,17 @@ def coin_change_recursive(coins, amount):
         return best
     answer = fewest(amount)
     return answer if answer != float("inf") else -1
+
+print(coin_change_recursive([1, 2, 5], 11), coin_change_recursive([1, 3, 4], 6), coin_change_recursive([2], 3))
 ```
 
-**解法二：記憶化**（算過的存起來；O(amount × k) 時間、O(amount) 空間，k 是面額的種類數）
-
-```python
-def coin_change_memo(coins, amount):
-    memo = {}
-
-    def fewest(a):
-        if a == 0:
-            return 0
-        if a not in memo:
-            best = float("inf")
-            for c in coins:
-                if c <= a:
-                    best = min(best, fewest(a - c) + 1)
-            memo[a] = best
-        return memo[a]
-    answer = fewest(amount)
-    return answer if answer != float("inf") else -1
+<!-- output -->
+```text
+3 2 -1
 ```
+<!-- /output -->
 
-**解法三：迴圈**（面試的主解；O(amount × k) 時間、O(amount) 空間）
+**解法二：迴圈**（面試的主解；O(amount × k) 時間、O(amount) 空間，k 是面額的種類數）
 
 ```python
 def coin_change(coins, amount):
@@ -524,21 +498,13 @@ def coin_change(coins, amount):
             if c <= a:
                 dp[a] = min(dp[a], dp[a - c] + 1)
     return dp[amount] if dp[amount] != float("inf") else -1
-```
 
-```python
-for coins, amount in (([1, 2, 5], 11), ([1, 3, 4], 6), ([2], 3), ([1], 0)):
-    print(coins, amount, coin_change_recursive(coins, amount), coin_change_memo(coins, amount), coin_change(coins, amount))
-print(coin_change([186, 419, 83, 408], 6249))
+print(coin_change([1, 2, 5], 11), coin_change([1, 3, 4], 6), coin_change([2], 3))
 ```
 
 <!-- output -->
 ```text
-[1, 2, 5] 11 3 3 3
-[1, 3, 4] 6 2 2 2
-[2] 3 -1 -1 -1
-[1] 0 0 0 0
-20
+3 2 -1
 ```
 <!-- /output -->
 
@@ -564,31 +530,35 @@ m 列、n 欄的格子，從左上角走到右下角，每一步只能**往右**
 | `m = 1, n = 1` | `1` | 起點就是終點 |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：走到右下角的最後一步，只可能從上面或左邊過來，所以每一格 = 上面一格 + 左邊一格；第一列和第一欄都只有 1 種走法。
+- **表格**：先開一張全是 1 的表，從 `grid[1][1]` 開始填，答案在 `grid[m - 1][n - 1]`。算下一列只需要上一列，所以也可以只留一列，空間降到 O(n)。
+- **最常見的錯**：遞迴的終止條件只寫 `m == 1`，n 那一支會一直減下去停不下來；`m == 1 or n == 1` 都要回傳 1。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**解法一：遞迴**（最直覺，照遞推式寫；指數 時間、O(m + n) 空間）
+**解法一：遞迴**（最直覺，照遞推式寫；指數時間、O(m + n) 空間）
 
 ```python
 def unique_paths_recursive(m, n):
     if m == 1 or n == 1:
         return 1
     return unique_paths_recursive(m - 1, n) + unique_paths_recursive(m, n - 1)
+
+print(unique_paths_recursive(3, 7), unique_paths_recursive(3, 2), unique_paths_recursive(1, 1))
 ```
 
-**解法二：記憶化**（算過的存起來；O(m × n) 時間、O(m × n) 空間）
-
-```python
-def unique_paths_memo(m, n, memo=None):
-    if memo is None:
-        memo = {}
-    if m == 1 or n == 1:
-        return 1
-    if (m, n) not in memo:
-        memo[(m, n)] = unique_paths_memo(m - 1, n, memo) + unique_paths_memo(m, n - 1, memo)
-    return memo[(m, n)]
+<!-- output -->
+```text
+28 3 1
 ```
+<!-- /output -->
 
-**解法三：二維表格**（從左上算到右下；O(m × n) 時間、O(m × n) 空間）
+**解法二：二維表格**（從左上算到右下；O(m × n) 時間、O(m × n) 空間）
 
 ```python
 def unique_paths_table(m, n):
@@ -597,154 +567,13 @@ def unique_paths_table(m, n):
         for c in range(1, n):
             grid[r][c] = grid[r - 1][c] + grid[r][c - 1]
     return grid[m - 1][n - 1]
-```
 
-**解法四：只留一列**（面試的最終版；O(m × n) 時間、O(n) 空間）
-
-```python
-def unique_paths_row(m, n):
-    row = [1] * n
-    for _ in range(1, m):
-        for c in range(1, n):
-            row[c] += row[c - 1]
-    return row[-1]
-```
-
-```python
-for rows, cols in ((3, 7), (3, 2), (3, 3), (1, 1)):
-    print(rows, cols, unique_paths_recursive(rows, cols), unique_paths_memo(rows, cols),
-          unique_paths_table(rows, cols), unique_paths_row(rows, cols))
+print(unique_paths_table(3, 7), unique_paths_table(3, 2), unique_paths_table(1, 1))
 ```
 
 <!-- output -->
 ```text
-3 7 28 28 28 28
-3 2 3 3 3 3
-3 3 6 6 6 6
-1 1 1 1 1 1
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 2.8 爬樓梯變化：每階有成本，求最小成本【加分】
-
-<!-- solution: ch02_08_min_cost_stairs -->
-
-> 練習：[`practice/ch02_08_min_cost_stairs.py`](practice/ch02_08_min_cost_stairs.py) · 自我檢查：`python3 scripts/check.py ch02_08`
-
-### 題目
-
-`cost[i]` 是踩上第 i 階要付的錢。可以從第 0 階或第 1 階開始，每次走 1 或 2 階，要走到**頂端**（最後一階再往上一步）。最少要付多少錢？（LeetCode 746）
-
-| 輸入 | 輸出 | 說明 |
-|---|---|---|
-| `cost = [10, 15, 20]` | `15` | 從第 1 階開始，付 15，跨 2 階到頂端 |
-| `cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]` | `6` | 避開所有 100 |
-
-<details>
-<summary>解法</summary>
-
-**解法一：list**（O(n) 時間、O(n) 空間）
-
-```python
-def min_cost_list(cost):
-    n = len(cost)
-    best = [0] * (n + 1)
-    for i in range(2, n + 1):
-        best[i] = min(best[i - 1] + cost[i - 1], best[i - 2] + cost[i - 2])
-    return best[n]
-```
-
-**解法二：只留最後兩個數字**（O(n) 時間、O(1) 空間）
-
-```python
-def min_cost_two_vars(cost):
-    a, b = 0, 0
-    for i in range(2, len(cost) + 1):
-        a, b = b, min(b + cost[i - 1], a + cost[i - 2])
-    return b
-```
-
-```python
-print(min_cost_list([10, 15, 20]), min_cost_two_vars([10, 15, 20]))
-print(min_cost_list([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), min_cost_two_vars([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]))
-```
-
-<!-- output -->
-```text
-15 15
-6 6
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 2.9 最長遞增子序列【加分】
-
-<!-- solution: ch02_09_longest_increasing_subsequence -->
-
-> 練習：[`practice/ch02_09_longest_increasing_subsequence.py`](practice/ch02_09_longest_increasing_subsequence.py) · 自我檢查：`python3 scripts/check.py ch02_09`
-
-### 題目
-
-回傳 `nums` 裡最長的**嚴格遞增子序列**有多長。子序列可以跳著選，但要維持原本的先後順序。（LeetCode 300）
-
-| 輸入 | 輸出 | 說明 |
-|---|---|---|
-| `[10, 9, 2, 5, 3, 7, 101, 18]` | `4` | 例如 2, 3, 7, 18 |
-| `[0, 1, 0, 3, 2, 3]` | `4` | 0, 1, 2, 3 |
-| `[7, 7, 7, 7]` | `1` | 相等不算遞增 |
-| `[]` | `0` | |
-
-<details>
-<summary>解法</summary>
-
-**解法一：DP，O(n²)**（面試的主解；O(n) 空間）
-
-```python
-def lis_dp(nums):
-    if not nums:
-        return 0
-    dp = [1] * len(nums)
-    for i in range(len(nums)):
-        for j in range(i):
-            if nums[j] < nums[i]:
-                dp[i] = max(dp[i], dp[j] + 1)
-    return max(dp)
-```
-
-**解法二：二分搜尋，O(n log n)**（加分；O(n) 空間）
-
-```python
-from bisect import bisect_left
-
-def lis_bisect(nums):
-    tails = []
-    for x in nums:
-        i = bisect_left(tails, x)
-        if i == len(tails):
-            tails.append(x)
-        else:
-            tails[i] = x
-    return len(tails)
-```
-
-```python
-for nums in ([10, 9, 2, 5, 3, 7, 101, 18], [0, 1, 0, 3, 2, 3], [7, 7, 7, 7], []):
-    print(nums, lis_dp(nums), lis_bisect(nums))
-```
-
-<!-- output -->
-```text
-[10, 9, 2, 5, 3, 7, 101, 18] 4 4
-[0, 1, 0, 3, 2, 3] 4 4
-[7, 7, 7, 7] 1 1
-[] 0 0
+28 3 1
 ```
 <!-- /output -->
 

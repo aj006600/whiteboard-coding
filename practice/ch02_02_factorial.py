@@ -15,8 +15,8 @@
 
 
 def factorial_recursive(n):
-    """寫法一：遞迴"""
+    """解法一：遞迴"""
 
 
 def factorial_loop(n):
-    """寫法二：迴圈"""
+    """解法二：迴圈"""

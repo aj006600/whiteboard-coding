@@ -14,10 +14,6 @@
 """
 
 
-def power_builtin(base, exp):
-    """用內建：面試官沒禁止時最簡單"""
-
-
 def power_loop(base, exp):
     """解法一：迴圈乘 exp 次"""
 

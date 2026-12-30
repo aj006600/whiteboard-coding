@@ -20,13 +20,5 @@ def rob_recursive(nums):
     """解法一：遞迴，best(k) = 前 k 間房子最多能偷多少（會重複計算）"""
 
 
-def rob_memo(nums):
-    """解法二：遞迴 + 記憶化（算過的存進 memo）"""
-
-
-def rob_list(nums):
-    """解法三：迴圈，從小算到大存進 list"""
-
-
 def rob_two_vars(nums):
-    """解法四：只留兩個變數，a 是 best(k - 2)、b 是 best(k - 1)"""
+    """解法二：只留兩個變數，a 是 best(k - 2)、b 是 best(k - 1)"""

@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch02_03_power")
-FUNCS = ["power_builtin", "power_loop", "power_fast"]
+FUNCS = ["power_loop", "power_fast"]
 
 
 class TestPower(unittest.TestCase):

@@ -11,14 +11,14 @@
 """
 
 
-# 寫法一：遞迴
+# 解法一：遞迴
 def factorial_recursive(n):
     if n <= 1:
         return 1
     return n * factorial_recursive(n - 1)
 
 
-# 寫法二：迴圈
+# 解法二：迴圈
 def factorial_loop(n):
     result = 1
     for i in range(2, n + 1):

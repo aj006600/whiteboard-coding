@@ -27,25 +27,7 @@ def coin_change_recursive(coins, amount):
     return answer if answer != float("inf") else -1
 
 
-# 解法二：遞迴 + 記憶化
-def coin_change_memo(coins, amount):
-    memo = {}
-
-    def fewest(a):
-        if a == 0:
-            return 0
-        if a not in memo:
-            best = float("inf")
-            for c in coins:
-                if c <= a:
-                    best = min(best, fewest(a - c) + 1)
-            memo[a] = best
-        return memo[a]
-    answer = fewest(amount)
-    return answer if answer != float("inf") else -1
-
-
-# 解法三：迴圈，dp[a] = 湊出 a 最少幾個硬幣，從 0 算到 amount
+# 解法二：迴圈，dp[a] = 湊出 a 最少幾個硬幣，從 0 算到 amount
 def coin_change(coins, amount):
     dp = [0] + [float("inf")] * amount
     for a in range(1, amount + 1):

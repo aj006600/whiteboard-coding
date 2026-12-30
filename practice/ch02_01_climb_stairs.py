@@ -13,7 +13,7 @@
 假設爬樓梯 n >= 1，費氏 n >= 0。
 
 變化題（同一個檔案）：
-    climb3_recursive、climb3_list：一次可以走 1、2 或 3 階
+    climb3_list：一次可以走 1、2 或 3 階
 
 講義：02-recursion.md
 自我檢查：python3 scripts/check.py ch02_01
@@ -24,16 +24,8 @@ def climb_recursive(n):
     """解法一：照遞推式直接寫遞迴（會重複計算）"""
 
 
-def climb_memo(n, memo=None):
-    """解法二：遞迴 + 記憶化（算過的存進 memo）"""
-
-
-def climb_list(n):
-    """解法三：迴圈，從小算到大存進 list"""
-
-
 def climb_two_vars(n):
-    """解法四：只留最後兩個數字"""
+    """解法二：只留最後兩個數字"""
 
 
 def fib_recursive(n):
@@ -42,10 +34,6 @@ def fib_recursive(n):
 
 def fib_loop(n):
     """費氏數列，解法二：迴圈，只留最後兩個數字"""
-
-
-def climb3_recursive(n):
-    """變化 1：一次可以走 1、2 或 3 階，遞迴（剛好走到 0 算 1 種，走過頭算 0 種）"""
 
 
 def climb3_list(n):

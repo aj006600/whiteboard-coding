@@ -3,7 +3,7 @@ import unittest
 from tests.support import load
 
 m = load("ch02_05_house_robber")
-FUNCS = ["rob_recursive", "rob_memo", "rob_list", "rob_two_vars"]
+FUNCS = ["rob_recursive", "rob_two_vars"]
 
 
 class TestHouseRobber(unittest.TestCase):

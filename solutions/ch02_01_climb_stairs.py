@@ -13,7 +13,7 @@
 假設爬樓梯 n >= 1，費氏 n >= 0。
 
 變化題（同一個檔案）：
-    climb3_recursive、climb3_list：一次可以走 1、2 或 3 階
+    climb3_list：一次可以走 1、2 或 3 階
 """
 
 
@@ -24,31 +24,7 @@ def climb_recursive(n):
     return climb_recursive(n - 1) + climb_recursive(n - 2)
 
 
-# 解法二：遞迴 + 記憶化（算過的存進 memo）
-def climb_memo(n, memo=None):
-    if memo is None:
-        memo = {}
-    if n <= 2:
-        return n
-    if n in memo:
-        return memo[n]
-    memo[n] = climb_memo(n - 1, memo) + climb_memo(n - 2, memo)
-    return memo[n]
-
-
-# 解法三：迴圈，從小算到大存進 list
-def climb_list(n):
-    if n <= 2:
-        return n
-    ways = [0] * (n + 1)
-    ways[1] = 1
-    ways[2] = 2
-    for i in range(3, n + 1):
-        ways[i] = ways[i - 1] + ways[i - 2]
-    return ways[n]
-
-
-# 解法四：只留最後兩個數字
+# 解法二：只留最後兩個數字
 def climb_two_vars(n):
     if n <= 2:
         return n
@@ -71,15 +47,6 @@ def fib_loop(n):
     for _ in range(n):
         a, b = b, a + b
     return a
-
-
-# 變化 1：一次可以走 1、2 或 3 階，遞迴（剛好走到 0 算 1 種，走過頭算 0 種）
-def climb3_recursive(n):
-    if n == 0:
-        return 1
-    if n < 0:
-        return 0
-    return climb3_recursive(n - 1) + climb3_recursive(n - 2) + climb3_recursive(n - 3)
 
 
 # 變化 1：迴圈，每一階加總「從哪幾階可以跨上來」

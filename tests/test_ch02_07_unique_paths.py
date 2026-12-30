@@ -4,8 +4,8 @@ import unittest
 from tests.support import load
 
 m = load("ch02_07_unique_paths")
-FUNCS = ["unique_paths_recursive", "unique_paths_memo", "unique_paths_table", "unique_paths_row"]
-FAST = ["unique_paths_memo", "unique_paths_table", "unique_paths_row"]
+FUNCS = ["unique_paths_recursive", "unique_paths_table"]
+FAST = ["unique_paths_table"]
 
 
 class TestUniquePaths(unittest.TestCase):

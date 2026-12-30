@@ -9,11 +9,6 @@
 """
 
 
-# 用內建：轉成字串再一個一個加
-def digit_sum_str(n):
-    return sum(int(d) for d in str(abs(n)))
-
-
 # 解法一：迴圈，用 % 10 取個位數、// 10 去掉個位數
 def digit_sum_loop(n):
     n = abs(n)

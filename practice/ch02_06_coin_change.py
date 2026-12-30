@@ -20,9 +20,5 @@ def coin_change_recursive(coins, amount):
     """解法一：遞迴，fewest(a) = 1 + min(fewest(a - c))（會重複計算）"""
 
 
-def coin_change_memo(coins, amount):
-    """解法二：遞迴 + 記憶化"""
-
-
 def coin_change(coins, amount):
-    """解法三：迴圈，dp[a] = 湊出 a 最少幾個硬幣，從 0 算到 amount"""
+    """解法二：迴圈，dp[a] = 湊出 a 最少幾個硬幣，從 0 算到 amount"""
