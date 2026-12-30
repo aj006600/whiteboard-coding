@@ -3,8 +3,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch11_07_num_islands")
-FUNCS = ["num_islands_dfs", "num_islands_bfs"]
+m = load("ch11_05_num_islands")
+FUNCS = ["num_islands_dfs"]
 
 LEETCODE_1 = [
     [1, 1, 1, 1, 0],

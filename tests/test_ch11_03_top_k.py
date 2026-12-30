@@ -2,8 +2,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch11_05_top_k")
-KTH = ["kth_largest_sort", "kth_largest_heap"]
+m = load("ch11_03_top_k")
+KTH = ["kth_largest_heap"]
 
 
 class TestKthLargest(unittest.TestCase):

@@ -22,11 +22,7 @@ from solutions.ch11_01_tree_traversal import TreeNode, level_order  # 11.1 的�
 
 
 def max_depth(root):
-    """最大深度，解法一：遞迴，深度 = 1 + 左右子樹比較深的那邊"""
-
-
-def max_depth_bfs(root):
-    """最大深度，解法二：層序（BFS），數總共有幾層"""
+    """最大深度：遞迴，深度 = 1 + 左右子樹比較深的那邊"""
 
 
 def invert_tree(root):

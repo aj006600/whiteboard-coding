@@ -4,7 +4,7 @@ from tests.support import load
 
 m = load("ch11_02_tree_depth_invert")
 T = m.TreeNode
-DEPTH = ["max_depth", "max_depth_bfs"]
+DEPTH = ["max_depth"]
 
 
 def sample():

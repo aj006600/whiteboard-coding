@@ -89,7 +89,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 8 | [Linked list](08-linked-list.md) | 【常考】 | 另外用指標從頭走到 `None`；改 `.next` 前先存下一個；頭可能被刪就接 dummy；找中間、有沒有環用快慢指標 | ⬜ |
 | 9 | [Stack 和 Queue](09-stack-queue.md) | 【常考】 | stack 後進先出用 list，queue 先進先出用 deque；括號配對、最小值 stack、兩個 stack 做 queue、後綴運算式 | ⬜ |
 | 10 | [滑動視窗](10-sliding-window.md) | 【常考】 | 連續的一段用 `left`、`right` 夾住，右邊加進來、左邊移出去；長度固定就加新減舊，長度會變就在不合規定時縮左邊 | ⬜ |
-| 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉、BST；排列；heap 前 k 大、LRU cache、網格 DFS/BFS、XOR；拓撲排序、Trie、`n & (n - 1)` 數 1；點到為止 | ⬜ |
+| 11 | [加分題](11-bonus.md) | 【加分】 | 樹的走訪、深度和翻轉；heap 前 k 大、LRU cache、網格 DFS；點到為止 | ⬜ |
 
 | 其他檔案 | 內容 |
 |---|---|
@@ -110,7 +110,7 @@ uv run --python 3.13 --no-project scripts/verify.py       # 用 3.13 跑完整�
 | 第 8 章 Linked list | [06-linked-list](https://github.com/aj006600/blind75/tree/main/06-linked-list) |
 | 第 9 章 Stack 和 Queue | [04-stack](https://github.com/aj006600/blind75/tree/main/04-stack) |
 | 第 10 章 滑動視窗 | [03-sliding-window](https://github.com/aj006600/blind75/tree/main/03-sliding-window) |
-| 第 11 章 加分題 | [07-trees](https://github.com/aj006600/blind75/tree/main/07-trees)、[08-tries](https://github.com/aj006600/blind75/tree/main/08-tries)、[09-heap](https://github.com/aj006600/blind75/tree/main/09-heap)、[10-backtracking](https://github.com/aj006600/blind75/tree/main/10-backtracking)、[11-graphs](https://github.com/aj006600/blind75/tree/main/11-graphs)、[17-bit-manipulation](https://github.com/aj006600/blind75/tree/main/17-bit-manipulation) |
+| 第 11 章 加分題 | [07-trees](https://github.com/aj006600/blind75/tree/main/07-trees)、[09-heap](https://github.com/aj006600/blind75/tree/main/09-heap)、[11-graphs](https://github.com/aj006600/blind75/tree/main/11-graphs) |
 
 ## 學習順序
 

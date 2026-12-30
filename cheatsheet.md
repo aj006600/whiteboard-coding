@@ -56,7 +56,7 @@
 | linked list 刪節點、合併、反轉 | 站在**前一個**節點改 `.next`；頭可能被刪或換掉就接 **dummy**，回傳 `dummy.next`；改箭頭前先存下一個 | [8.2](08-linked-list.md#82-刪除指定值的節點常考)、[8.4](08-linked-list.md#84-反轉-linked-list常考)、[8.5](08-linked-list.md#85-合併兩條排序好的-linked-list常考) |
 | linked list 找中間、有沒有環 | **快慢指標**：`fast` 一次兩步；條件 `while fast and fast.next` | [8.6](08-linked-list.md#86-找中間節點常考)、[8.7](08-linked-list.md#87-判斷-linked-list-有沒有環常考) |
 | 二維陣列：轉置、旋轉、矩陣乘法 | `matrix[r][c]`；順時針 90 度 = 轉置 + 每列反轉 | [6.1](06-matrix.md#61-轉置矩陣常考)、[6.2](06-matrix.md#62-順時針轉-90-度常考)、[6.3](06-matrix.md#63-矩陣乘法不用-numpy常考) |
-| 網格上相連的一塊（島嶼） | **DFS / BFS**：先檢查出界，用 `seen` 記走過的；要改 grid 先問 | [11.7](11-bonus.md#117-島嶼數量加分) |
+| 網格上相連的一塊（島嶼） | **DFS / BFS**：先檢查出界，用 `seen` 記走過的；要改 grid 先問 | [11.5](11-bonus.md#115-島嶼數量加分) |
 | 已排序、找某個值 | **二分搜尋**：`while lo <= hi`、`lo = mid + 1`、`hi = mid - 1` | [7.1](07-search-sort.md#71-二分搜尋常考) |
 | 區間：合併重疊的時段、會議有沒有衝突 | **先照起點排序再走一次**：起點 `<=` 前一段終點就合併 | [7.3](07-search-sort.md#73-合併區間常考) |
 | 數字的每一位 | `n % 10` 拿個位、`n // 10` 去個位；負數先 `abs` | [2.4](02-recursion.md#24-數字各位數加總必考)、[3.4](03-numbers.md#34-反轉整數與回文數常考) |

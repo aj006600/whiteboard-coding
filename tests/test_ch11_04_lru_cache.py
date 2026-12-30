@@ -2,8 +2,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch11_06_lru_cache")
-CLASSES = ["LRUCacheList", "LRUCache"]
+m = load("ch11_04_lru_cache")
+CLASSES = ["LRUCache"]
 
 
 class TestLRUCache(unittest.TestCase):

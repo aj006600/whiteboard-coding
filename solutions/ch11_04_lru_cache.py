@@ -1,4 +1,4 @@
-"""11.6 LRU cache【加分】
+"""11.4 LRU cache【加分】
 
 實作一個容量固定的 cache，capacity >= 1：
     get(key)        有這個 key 就回傳它的值，沒有就回傳 -1
@@ -15,30 +15,6 @@ get 和 put 都算「用過」。（LeetCode 146）
 """
 
 from collections import OrderedDict
-
-
-# 最直覺：dict 存值，list 記使用順序（最久沒用的在最前面）
-class LRUCacheList:
-    def __init__(self, capacity):
-        self.capacity = capacity
-        self.values = {}
-        self.order = []
-
-    def get(self, key):
-        if key not in self.values:
-            return -1
-        self.order.remove(key)
-        self.order.append(key)
-        return self.values[key]
-
-    def put(self, key, value):
-        if key in self.values:
-            self.order.remove(key)
-        elif len(self.values) == self.capacity:
-            oldest = self.order.pop(0)
-            del self.values[oldest]
-        self.values[key] = value
-        self.order.append(key)
 
 
 # 解法：OrderedDict 記住順序，用過的移到最後面，最前面就是最久沒用的

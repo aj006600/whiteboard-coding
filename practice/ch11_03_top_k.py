@@ -1,4 +1,4 @@
-"""11.5 前 k 大的數【加分】
+"""11.3 前 k 大的數【加分】
 
 1. 回傳 nums 裡第 k 大的數；重複的值各算一次。1 <= k <= len(nums)。（LeetCode 215）
 2. 回傳 nums 裡最大的 k 個數，由大到小。
@@ -9,12 +9,8 @@
     nums = [3, 2, 1, 5, 6, 4]，k = 3               → 前 3 大是 [6, 5, 4]
 
 講義：11-bonus.md
-自我檢查：python3 scripts/check.py ch11_05
+自我檢查：python3 scripts/check.py ch11_03
 """
-
-
-def kth_largest_sort(nums, k):
-    """最直覺：由大到小排序，拿第 k 個"""
 
 
 def kth_largest_heap(nums, k):

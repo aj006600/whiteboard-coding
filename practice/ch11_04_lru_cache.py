@@ -1,4 +1,4 @@
-"""11.6 LRU cache【加分】
+"""11.4 LRU cache【加分】
 
 實作一個容量固定的 cache，capacity >= 1：
     get(key)        有這個 key 就回傳它的值，沒有就回傳 -1
@@ -14,21 +14,8 @@ get 和 put 都算「用過」。（LeetCode 146）
     get(1) → -1、get(3) → 3、get(4) → 4
 
 講義：11-bonus.md
-自我檢查：python3 scripts/check.py ch11_06
+自我檢查：python3 scripts/check.py ch11_04
 """
-
-
-class LRUCacheList:
-    """最直覺：dict 存值，list 記使用順序（最久沒用的在最前面）"""
-
-    def __init__(self, capacity):
-        """capacity：最多存幾個 key"""
-
-    def get(self, key):
-        """有這個 key 就回傳它的值（並算成用過），沒有就回傳 -1"""
-
-    def put(self, key, value):
-        """放入或更新 key（算成用過）；超過容量就丟掉最久沒用的"""
 
 
 class LRUCache:
