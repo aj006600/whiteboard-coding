@@ -19,8 +19,6 @@ print_pascal(5)（· 代表空格）
 print_pascal 假設 n <= 5（數字都是一位數才排得整齊）。n = 0 時回傳 []、什麼都不印。
 """
 
-import math
-
 
 # 解法一：由上一行推出下一行
 def pascal_rows(n):
@@ -31,11 +29,6 @@ def pascal_rows(n):
             row[j] = rows[i - 1][j - 1] + rows[i - 1][j]
         rows.append(row)
     return rows
-
-
-# 用內建：每個位置直接用組合數 C(i, j) 算
-def pascal_rows_comb(n):
-    return [[math.comb(i, j) for j in range(i + 1)] for i in range(n)]
 
 
 # 印出置中的三角形：空格用字串乘法，數字用 join

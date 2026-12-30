@@ -27,9 +27,5 @@ def pascal_rows(n):
     """解法一：由上一行推出下一行"""
 
 
-def pascal_rows_comb(n):
-    """用內建：每個位置直接用組合數 C(i, j) 算"""
-
-
 def print_pascal(n):
     """印出置中的三角形：空格用字串乘法，數字用 join"""

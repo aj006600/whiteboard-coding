@@ -3,7 +3,7 @@ import unittest
 from tests.support import PrintCase, load
 
 m = load("ch01_06_pascal_triangle")
-ROWS_FUNCS = ["pascal_rows", "pascal_rows_comb"]
+ROWS_FUNCS = ["pascal_rows"]
 
 
 class TestPascalRows(unittest.TestCase):

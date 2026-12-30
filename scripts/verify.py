@@ -65,7 +65,9 @@ OUTPUT_BEGIN = "<!-- output -->"
 OUTPUT_END = "<!-- /output -->"
 
 PARTS = ["題目"]
-FOLDS = (["解法"], ["解法", "變化題"])
+FOLDS = (["思路", "解法"], ["思路", "解法", "變化題"])
+OLD_FOLDS = (["解法"], ["解法", "變化題"])  # transitional: chapters without 思路 yet
+FREE_FOLD = "思路"
 LINK_CACHE: dict = {}
 PRIORITY = re.compile(r"【(必考|常考|加分)】")
 PART_HEADING = re.compile(r"^###\s+(.+?)\s*$")
@@ -380,14 +382,21 @@ def check_format(lines: list[str], rel: str, failures: list[str]) -> None:
         if names == PARTS:
             folds = [SUMMARY_LINE.match(lines[i].strip()).group(1) for i in range(s, e)
                      if not fence_line[i] and SUMMARY_LINE.match(lines[i].strip())]
-            if folds not in FOLDS:
-                failures.append(f"{where}: after 題目 come the folds 解法 and, optionally, 變化題; found {folds}")
+            if folds not in FOLDS and folds not in OLD_FOLDS:
+                failures.append(f"{where}: after 題目 come the folds 思路, 解法 and, optionally, 變化題; found {folds}")
             body_start = next((i for i in range(heads[0][0], e) if not fence_line[i] and lines[i].strip() == "<details>"), e)
         else:
             failures.append(f"{where}: the only heading should be {PARTS}, found {names}")
             continue
+        fold = None
         for i in range(body_start, e):
             text = lines[i].strip()
+            if not fence_line[i] and SUMMARY_LINE.match(text):
+                fold = SUMMARY_LINE.match(text).group(1)
+            elif not fence_line[i] and text == "</details>":
+                fold = None
+            if fold == FREE_FOLD:
+                continue
             if fence_line[i]:
                 m = FENCE_OPEN.match(lines[i])
                 if m and not (i == 0 or fence_line[i - 1]):

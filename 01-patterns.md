@@ -35,6 +35,16 @@
 變化題：倒過來的、靠右對齊的版本。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：第 i 行印 i 個星號；外層 `for i in range(1, n + 1)` 跑 n 行，i 就是「第幾行」。
+- **巢狀迴圈**：內層 `print("*", end="")` 不換行，一行印完再 `print()` 換行；字串乘法直接 `"*" * i`。
+- **變化題**：倒的是 n − i + 1 個星號；靠右是 n − i 個空格 + i 個星號，行尾不補空格。
+- **最常見的錯**：外層寫 `range(n)`，i 從 0 開始，第一行變成空行、最後一行少一顆。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
@@ -151,6 +161,16 @@ right_aligned_mul(4)
 <!-- /gen -->
 
 變化題：倒金字塔、菱形（金字塔接上少一行的倒金字塔）。
+
+<details>
+<summary>思路</summary>
+
+- **推法**：用 · 畫出 n = 4 的圖，列「第 i 行、空格數、星號數」的表，每一欄的公式都是：第 1 行的值 + (i − 1) × 每行變化。
+- **規律**：第 i 行 = n − i 個空格 + 2i − 1 個星號。星號是奇數，左右各多一顆才對稱。
+- **變化題**：倒金字塔是 i − 1 個空格 + 2(n − i) + 1 個星號；菱形是金字塔再接 i 從 n − 1 倒數到 1 的同一個公式，中間那行只印一次。
+- **最常見的錯**：`print(" " * a, "*" * b)` 用逗號隔開，中間會多印一個空格，每行都往右偏一格；要用 `+` 接起來。
+
+</details>
 
 <details>
 <summary>解法</summary>
@@ -279,6 +299,16 @@ diamond_mul(4)
 變化題：正方形與空心正方形。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：第 1 行一顆、第 n 行 n 顆；中間的行頭尾各一顆，中間 i − 2 個空格。
+- **巢狀迴圈**：每一格判斷在不在邊上：`j == 1`（左邊）、`j == i`（斜邊）、`i == n`（底邊），在邊上印星號，不然印空格。空心正方形、X 形都是同一招。
+- **變化題**：空心正方形是第 1 行和第 n 行全滿，中間的行頭尾各一顆、中間 n − 2 個空格。
+- **最常見的錯**：第 1 行沒有特別處理。`" " * (1 - 2)` 不會報錯，而是空字串，第一行就變成兩顆星。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：巢狀迴圈，每一格判斷**（O(n²) 時間、O(1) 空間）
@@ -405,6 +435,15 @@ hollow_square_mul(2)
 <!-- /gen -->
 
 <details>
+<summary>思路</summary>
+
+- **規律**：第 i 行印 1 到 i，跟直角三角形一樣，只是內層印 `j`，不印星號。
+- **一層迴圈**：用字串 `row` 記住上一行，每一行接上 `str(i)` 再印。
+- **最常見的錯**：內層印成 `i`，會變成 `1`、`22`、`333`（另一種圖形）；`row += i` 沒轉成字串會 `TypeError`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：巢狀迴圈**（O(n²) 時間、O(1) 空間）
@@ -478,6 +517,15 @@ number_triangle_accumulate(4)
 ```
 
 <!-- /gen -->
+
+<details>
+<summary>思路</summary>
+
+- **規律**：外層 i 是第幾行，內層 j 從 1 跑到 i，每一項是 `f"{j}x{i}={j * i}"`。
+- **空格**：把一行的項目放進 list，`" ".join(row)` 只在項目之間放空格，不用判斷是不是最後一項。
+- **最常見的錯**：每一項後面都印空格，行尾多一個空格，肉眼看不出來，逐字比對的測試會錯；內層寫成 `range(1, i)` 會少最後一項。
+
+</details>
 
 <details>
 <summary>解法</summary>
@@ -560,6 +608,16 @@ print(pascal_rows(5))
 <!-- /gen -->
 
 <details>
+<summary>思路</summary>
+
+- **規律**：每一行頭尾是 1，中間 `row[j] = 上一行[j - 1] + 上一行[j]`，j 從 1 跑到 i − 1。
+- **用內建**：第 i 行第 j 個就是組合數 `math.comb(i, j)`。
+- **印出來**：第 i 行（從 1 算）寬 2i − 1，跟金字塔一樣前面印 n − i 個空格。
+- **最常見的錯**：每一行重複用同一個 list，`rows` 裡全部會變成最後一行的樣子；每一行都要建新的 list。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：由上一行推出下一行**（O(n²) 時間、O(n²) 空間）
@@ -575,16 +633,6 @@ def pascal_rows(n):
     return rows
 ```
 
-**用內建：組合數**
-
-```python
-import math
-
-
-def pascal_rows_comb(n):
-    return [[math.comb(i, j) for j in range(i + 1)] for i in range(n)]
-```
-
 **印出置中的三角形**（O(n²) 時間、O(n²) 空間）
 
 ```python
@@ -595,13 +643,11 @@ def print_pascal(n):
 ```
 
 ```python
-print(pascal_rows(5) == pascal_rows_comb(5))
 print_pascal(4)
 ```
 
 <!-- output -->
 ```text
-True
    1
   1 1
  1 2 1
