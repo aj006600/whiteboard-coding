@@ -4,10 +4,9 @@
 |---|---|---|
 | 3.1 | [FizzBuzz](#31-fizzbuzz常考) | 【常考】 |
 | 3.2 | [判斷質數](#32-判斷質數常考) | 【常考】 |
-| 3.3 | [列出 n 以內的質數](#33-列出-n-以內的質數常考) | 【常考】 |
-| 3.4 | [最大公因數與最小公倍數](#34-最大公因數與最小公倍數常考) | 【常考】 |
-| 3.5 | [反轉整數與回文數](#35-反轉整數與回文數常考) | 【常考】 |
-| 3.6 | [1 到 n 的總和與奇偶數和](#36-1-到-n-的總和與奇偶數和常考) | 【常考】 |
+| 3.3 | [最大公因數與最小公倍數](#33-最大公因數與最小公倍數常考) | 【常考】 |
+| 3.4 | [反轉整數與回文數](#34-反轉整數與回文數常考) | 【常考】 |
+| 3.5 | [1 到 n 的總和與奇偶數和](#35-1-到-n-的總和與奇偶數和常考) | 【常考】 |
 
 ---
 
@@ -30,6 +29,16 @@
 變化題：判斷閏年。能被 4 整除是閏年，但能被 100 整除的不是，能被 400 整除的又是。
 
 <details>
+<summary>思路</summary>
+
+- **規律**：`i % 3 == 0` 就是 3 的倍數；同時是 3 和 5 的倍數，就是 15 的倍數。`if` / `elif` 要從最嚴格的條件開始：15 → 3 → 5 → 其他。
+- **接字串的寫法**：3 的倍數接上 `"Fizz"`、5 的倍數接上 `"Buzz"`，兩個都是就自然變成 `"FizzBuzz"`，不用管判斷順序，規則變多也好加。
+- **變化題**：閏年也是同一招，從最特殊的規則先判斷：400 的倍數是、100 的倍數不是、4 的倍數是。
+- **最常見的錯**：先判斷 3 的倍數，15 會被當成 `"Fizz"`；`range(n)` 從 0 開始，0 是任何數的倍數，而且少了 n 本身。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **解法一：if / elif，15 的倍數最先判斷**（O(n) 時間、O(n) 空間）
@@ -47,7 +56,15 @@ def fizzbuzz_if(n):
         else:
             result.append(str(i))
     return result
+
+print(fizzbuzz_if(15))
 ```
+
+<!-- output -->
+```text
+['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']
+```
+<!-- /output -->
 
 **解法二：把字串接起來**（O(n) 時間、O(n) 空間）
 
@@ -64,32 +81,13 @@ def fizzbuzz_concat(n):
             word = str(i)
         result.append(word)
     return result
-```
 
-```python
-print(fizzbuzz_if(15))
-print(fizzbuzz_concat(15) == fizzbuzz_if(15), fizzbuzz_if(0))
+print(fizzbuzz_concat(15))
 ```
 
 <!-- output -->
 ```text
 ['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']
-True []
-```
-<!-- /output -->
-
-```python
-for word in fizzbuzz_if(5):
-    print(word)
-```
-
-<!-- output -->
-```text
-1
-2
-Fizz
-4
-Buzz
 ```
 <!-- /output -->
 
@@ -139,6 +137,18 @@ for year in [2024, 2023, 1900, 2000, 2100]:
 | `n = 2` | `True` |
 | `n = 1` | `False` |
 
+變化題：列出 2 到 n 之間所有的質數。
+
+<details>
+<summary>思路</summary>
+
+- **規律**：n < 2 直接 False；從 2 開始試，只要 `n % i == 0` 就不是質數，全部試完才回傳 True。
+- **為什麼試到根號 n 就夠**：因數成對出現（12 = 2 × 6 = 3 × 4），比較小的那個不會超過根號 n，所以只要試到 `i * i <= n`，O(√n)。
+- **變化題**：列出 n 以內的質數用篩法：找到一個質數，就把它的倍數從 `i * i` 開始全部劃掉。
+- **最常見的錯**：條件寫成 `i * i < n` 漏了等號，25 會被當成質數；`return True` 放在迴圈裡面，只試了 2 就下結論。
+
+</details>
+
 <details>
 <summary>解法</summary>
 
@@ -152,7 +162,15 @@ def is_prime_basic(n):
         if n % i == 0:
             return False
     return True
+
+print([n for n in range(20) if is_prime_basic(n)])
 ```
+
+<!-- output -->
+```text
+[2, 3, 5, 7, 11, 13, 17, 19]
+```
+<!-- /output -->
 
 **解法二：只試到根號 n**（O(√n) 時間、O(1) 空間）
 
@@ -166,66 +184,22 @@ def is_prime_sqrt(n):
             return False
         i += 1
     return True
-```
 
-```python
-print([k for k in range(-2, 30) if is_prime_sqrt(k)])
-print(is_prime_basic(97), is_prime_sqrt(97), is_prime_sqrt(91))
+print([n for n in range(20) if is_prime_sqrt(n)], is_prime_sqrt(25))
 ```
 
 <!-- output -->
 ```text
-[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
-True True False
+[2, 3, 5, 7, 11, 13, 17, 19] False
 ```
 <!-- /output -->
 
 </details>
 
----
-
-## 3.3 列出 n 以內的質數【常考】
-
-<!-- solution: ch03_03_primes_up_to -->
-
-> 練習：[`practice/ch03_03_primes_up_to.py`](practice/ch03_03_primes_up_to.py) · 自我檢查：`python3 scripts/check.py ch03_03`
-
-### 題目
-
-回傳 2 到 n（含 n）之間所有的質數，由小到大。
-
-| 輸入 | 輸出 |
-|---|---|
-| `n = 10` | `[2, 3, 5, 7]` |
-| `n = 2` | `[2]` |
-| `n = 1` | `[]` |
-
 <details>
-<summary>解法</summary>
+<summary>變化題</summary>
 
-**解法一：每個數字都判斷一次**（`is_prime` 同 3.2 解法二；O(n√n) 時間、O(1) 空間）
-
-```python
-def is_prime(n):
-    if n < 2:
-        return False
-    i = 2
-    while i * i <= n:
-        if n % i == 0:
-            return False
-        i += 1
-    return True
-
-
-def primes_basic(n):
-    result = []
-    for k in range(2, n + 1):
-        if is_prime(k):
-            result.append(k)
-    return result
-```
-
-**解法二：篩法**（O(n log log n) 時間、O(n) 空間）
+**變化題：列出 n 以內的質數（篩法）**（O(n log log n) 時間、O(n) 空間）
 
 ```python
 def primes_sieve(n):
@@ -237,19 +211,13 @@ def primes_sieve(n):
             for j in range(i * i, n + 1, i):
                 prime[j] = False
     return result
-```
 
-```python
-print(primes_basic(30))
-print(primes_sieve(30))
-print(primes_sieve(2), primes_sieve(1), len(primes_sieve(1000)))
+print(primes_sieve(30), primes_sieve(1))
 ```
 
 <!-- output -->
 ```text
-[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
-[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
-[2] [] 168
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29] []
 ```
 <!-- /output -->
 
@@ -257,11 +225,11 @@ print(primes_sieve(2), primes_sieve(1), len(primes_sieve(1000)))
 
 ---
 
-## 3.4 最大公因數與最小公倍數【常考】
+## 3.3 最大公因數與最小公倍數【常考】
 
-<!-- solution: ch03_04_gcd_lcm -->
+<!-- solution: ch03_03_gcd_lcm -->
 
-> 練習：[`practice/ch03_04_gcd_lcm.py`](practice/ch03_04_gcd_lcm.py) · 自我檢查：`python3 scripts/check.py ch03_04`
+> 練習：[`practice/ch03_03_gcd_lcm.py`](practice/ch03_03_gcd_lcm.py) · 自我檢查：`python3 scripts/check.py ch03_03`
 
 ### 題目
 
@@ -276,36 +244,34 @@ print(primes_sieve(2), primes_sieve(1), len(primes_sieve(1000)))
 | `lcm(4, 6)` | `12` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：輾轉相除，gcd(a, b) = gcd(b, a % b)，一直做到 b 是 0，這時的 a 就是答案。`a % b` 一定比 b 小，所以一定會停。
+- **lcm**：a × b = gcd × lcm，所以 lcm = a // gcd × b，先除再乘，中間的數字比較小。
+- **也可以**：從 `min(a, b)` 往下試，第一個同時整除兩個數的就是答案，O(min(a, b))；內建是 `math.gcd`。
+- **最常見的錯**：lcm 直接用 a × b，那是公倍數，但不一定是最小的。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**用內建**
-
-```python
-import math
-
-
-def gcd_builtin(a, b):
-    return math.gcd(a, b)
-```
-
-**解法一：從比較小的數往下試**（O(min(a, b)) 時間、O(1) 空間）
-
-```python
-def gcd_loop(a, b):
-    for d in range(min(a, b), 0, -1):
-        if a % d == 0 and b % d == 0:
-            return d
-    return max(a, b)
-```
-
-**解法二：輾轉相除法**（O(log min(a, b)) 時間、O(1) 空間）
+**最大公因數：輾轉相除法**（O(log min(a, b)) 時間、O(1) 空間）
 
 ```python
 def gcd_euclid(a, b):
     while b != 0:
         a, b = b, a % b
     return a
+
+print(gcd_euclid(12, 18), gcd_euclid(7, 5), gcd_euclid(0, 5))
 ```
+
+<!-- output -->
+```text
+6 1 5
+```
+<!-- /output -->
 
 **最小公倍數**（O(log min(a, b)) 時間、O(1) 空間）
 
@@ -314,19 +280,13 @@ def lcm(a, b):
     if a == 0 or b == 0:
         return 0
     return a // gcd_euclid(a, b) * b
-```
 
-```python
-for a, b in [(12, 18), (7, 5), (0, 5), (48, 180)]:
-    print(a, b, gcd_builtin(a, b), gcd_loop(a, b), gcd_euclid(a, b), lcm(a, b))
+print(lcm(4, 6), lcm(7, 5), lcm(0, 5))
 ```
 
 <!-- output -->
 ```text
-12 18 6 6 6 36
-7 5 1 1 1 35
-0 5 5 5 5 0
-48 180 12 12 12 720
+12 35 0
 ```
 <!-- /output -->
 
@@ -334,11 +294,11 @@ for a, b in [(12, 18), (7, 5), (0, 5), (48, 180)]:
 
 ---
 
-## 3.5 反轉整數與回文數【常考】
+## 3.4 反轉整數與回文數【常考】
 
-<!-- solution: ch03_05_reverse_integer -->
+<!-- solution: ch03_04_reverse_integer -->
 
-> 練習：[`practice/ch03_05_reverse_integer.py`](practice/ch03_05_reverse_integer.py) · 自我檢查：`python3 scripts/check.py ch03_05`
+> 練習：[`practice/ch03_04_reverse_integer.py`](practice/ch03_04_reverse_integer.py) · 自我檢查：`python3 scripts/check.py ch03_04`
 
 ### 題目
 
@@ -361,17 +321,19 @@ for a, b in [(12, 18), (7, 5), (0, 5), (48, 180)]:
 | `0` | `True` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：先記下正負號、x 取絕對值；`x % 10` 拿個位數，`result = result * 10 + 個位數`，`x //= 10` 去掉個位數，做到 x 是 0。
+- **回文數**：負數直接 False；把數字反轉再跟原本的比。反轉時 x 會一路除到 0，所以要先把原本的值存起來。
+- **用內建**：轉成字串，`str(abs(x))[::-1]` 再 `int()`；回文就是 `s == s[::-1]`。
+- **最常見的錯**：負數沒有取絕對值，`while x > 0` 一開始就不成立，直接回傳 0；字串版沒處理負號，`"-123"` 反轉是 `"321-"`，`int()` 會報錯。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
-**反轉整數，用內建：轉成字串再反轉**（O(位數) 時間、O(位數) 空間）
-
-```python
-def reverse_int_str(x):
-    sign = -1 if x < 0 else 1
-    return sign * int(str(abs(x))[::-1])
-```
-
-**反轉整數，不用內建：用 % 10 一位一位拿出來**（O(位數) 時間、O(1) 空間）
+**反轉整數：用 % 10 一位一位拿出來**（O(位數) 時間、O(1) 空間）
 
 ```python
 def reverse_int_math(x):
@@ -382,34 +344,17 @@ def reverse_int_math(x):
         result = result * 10 + x % 10
         x //= 10
     return sign * result
-```
 
-```python
-for x in [123, -123, 120, 0, 1000]:
-    print(x, reverse_int_str(x), reverse_int_math(x))
+print(reverse_int_math(123), reverse_int_math(-123), reverse_int_math(120), reverse_int_math(0))
 ```
 
 <!-- output -->
 ```text
-123 321 321
--123 -321 -321
-120 21 21
-0 0 0
-1000 1 1
+321 -321 21 0
 ```
 <!-- /output -->
 
-**回文數，用內建：轉成字串比較**（O(位數) 時間、O(位數) 空間）
-
-```python
-def is_palindrome_num_str(x):
-    if x < 0:
-        return False
-    s = str(x)
-    return s == s[::-1]
-```
-
-**回文數，不用內建：反轉整個數字再比較**（O(位數) 時間、O(1) 空間）
+**回文數：反轉整個數字再比較**（O(位數) 時間、O(1) 空間）
 
 ```python
 def is_palindrome_num_math(x):
@@ -421,21 +366,13 @@ def is_palindrome_num_math(x):
         reversed_num = reversed_num * 10 + x % 10
         x //= 10
     return reversed_num == original
-```
 
-```python
-for x in [121, 123, -121, 10, 0, 1221]:
-    print(x, is_palindrome_num_str(x), is_palindrome_num_math(x))
+print([is_palindrome_num_math(x) for x in (121, 123, -121, 10, 0)])
 ```
 
 <!-- output -->
 ```text
-121 True True
-123 False False
--121 False False
-10 False False
-0 True True
-1221 True True
+[True, False, False, False, True]
 ```
 <!-- /output -->
 
@@ -443,11 +380,11 @@ for x in [121, 123, -121, 10, 0, 1221]:
 
 ---
 
-## 3.6 1 到 n 的總和與奇偶數和【常考】
+## 3.5 1 到 n 的總和與奇偶數和【常考】
 
-<!-- solution: ch03_06_sum_odd_even -->
+<!-- solution: ch03_05_sum_odd_even -->
 
-> 練習：[`practice/ch03_06_sum_odd_even.py`](practice/ch03_06_sum_odd_even.py) · 自我檢查：`python3 scripts/check.py ch03_06`
+> 練習：[`practice/ch03_05_sum_odd_even.py`](practice/ch03_05_sum_odd_even.py) · 自我檢查：`python3 scripts/check.py ch03_05`
 
 ### 題目
 
@@ -461,6 +398,15 @@ for x in [121, 123, -121, 10, 0, 1221]:
 | `n = 0` | `0` | `(0, 0)` |
 
 <details>
+<summary>思路</summary>
+
+- **規律**：迴圈從 `total = 0` 開始，加上 1 到 n。公式是 `n * (n + 1) // 2`，n 和 n + 1 一定有一個是偶數，所以一定整除。
+- **奇偶數和**：迴圈裡用 `i % 2` 分兩堆加。也有公式：奇數有 (n + 1) // 2 個，和是個數的平方。
+- **最常見的錯**：公式用 `/` 會得到 float，n 很大時精度不夠會算錯；整數除法要用 `//`。
+
+</details>
+
+<details>
 <summary>解法</summary>
 
 **總和，解法一：迴圈**（O(n) 時間、O(1) 空間）
@@ -471,25 +417,32 @@ def sum_loop(n):
     for i in range(1, n + 1):
         total += i
     return total
+
+print(sum_loop(10), sum_loop(0))
 ```
 
-**總和，解法二：遞迴**（O(n) 時間、O(n) 空間）
-
-```python
-def sum_recursive(n):
-    if n == 0:
-        return 0
-    return n + sum_recursive(n - 1)
+<!-- output -->
+```text
+55 0
 ```
+<!-- /output -->
 
-**總和，解法三：公式**（O(1) 時間、O(1) 空間）
+**總和，解法二：公式**（O(1) 時間、O(1) 空間）
 
 ```python
 def sum_formula(n):
     return n * (n + 1) // 2
+
+print(sum_formula(10), sum_formula(0))
 ```
 
-**奇偶數和，解法一：迴圈**（O(n) 時間、O(1) 空間）
+<!-- output -->
+```text
+55 0
+```
+<!-- /output -->
+
+**奇偶數和：迴圈**（O(n) 時間、O(1) 空間）
 
 ```python
 def odd_even_sums_loop(n):
@@ -501,29 +454,13 @@ def odd_even_sums_loop(n):
         else:
             even_sum += i
     return odd_sum, even_sum
-```
 
-**奇偶數和，解法二：公式**（O(1) 時間、O(1) 空間）
-
-```python
-def odd_even_sums_formula(n):
-    odd_count = (n + 1) // 2
-    even_count = n // 2
-    return odd_count * odd_count, even_count * (even_count + 1)
-```
-
-```python
-for n in [10, 5, 1, 0, 100]:
-    print(n, sum_loop(n), sum_recursive(n), sum_formula(n), odd_even_sums_loop(n), odd_even_sums_formula(n))
+print(odd_even_sums_loop(10), odd_even_sums_loop(5), odd_even_sums_loop(0))
 ```
 
 <!-- output -->
 ```text
-10 55 55 55 (25, 30) (25, 30)
-5 15 15 15 (9, 6) (9, 6)
-1 1 1 1 (1, 0) (1, 0)
-0 0 0 0 (0, 0) (0, 0)
-100 5050 5050 5050 (2500, 2550) (2500, 2550)
+(25, 30) (9, 6) (0, 0)
 ```
 <!-- /output -->
 

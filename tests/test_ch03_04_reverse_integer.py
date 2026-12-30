@@ -2,9 +2,9 @@ import unittest
 
 from tests.support import load
 
-m = load("ch03_05_reverse_integer")
-FUNCS = ["reverse_int_str", "reverse_int_math"]
-PALINDROME = ["is_palindrome_num_str", "is_palindrome_num_math"]
+m = load("ch03_04_reverse_integer")
+FUNCS = ["reverse_int_math"]
+PALINDROME = ["is_palindrome_num_math"]
 
 
 class TestReverseInteger(unittest.TestCase):

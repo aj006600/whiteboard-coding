@@ -2,8 +2,8 @@ import unittest
 
 from tests.support import load
 
-m = load("ch03_04_gcd_lcm")
-GCD_FUNCS = ["gcd_builtin", "gcd_loop", "gcd_euclid"]
+m = load("ch03_03_gcd_lcm")
+GCD_FUNCS = ["gcd_euclid"]
 
 
 class TestGcd(unittest.TestCase):

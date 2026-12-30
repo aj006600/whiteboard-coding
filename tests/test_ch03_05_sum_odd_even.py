@@ -2,9 +2,9 @@ import unittest
 
 from tests.support import load
 
-m = load("ch03_06_sum_odd_even")
-SUM_FUNCS = ["sum_loop", "sum_recursive", "sum_formula"]
-PAIR_FUNCS = ["odd_even_sums_loop", "odd_even_sums_formula"]
+m = load("ch03_05_sum_odd_even")
+SUM_FUNCS = ["sum_loop", "sum_formula"]
+PAIR_FUNCS = ["odd_even_sums_loop"]
 
 
 class TestSum(unittest.TestCase):
