@@ -1,4 +1,4 @@
-"""1.5 九九乘法表【必考】
+"""1.4 九九乘法表【必考】
 
 印出下三角形的乘法表：第 i 行印出 1×i 到 i×i，項目之間用一個空格隔開。
 n 預設是 9，可以傳小一點的 n 方便練習。
@@ -10,11 +10,13 @@ n 預設是 9，可以傳小一點的 n 方便練習。
 1x4=4 2x4=8 3x4=12 4x4=16
 
 行尾不要有多餘的空格。
-
-講義：01-patterns.md
-自我檢查：python3 scripts/check.py ch01_05
 """
 
 
+# 解法：每行先組成 list，再用 join 接起來
 def multiplication_table_join(n=9):
-    """解法：每行先組成 list，再用 join 接起來"""
+    for i in range(1, n + 1):
+        row = []
+        for j in range(1, i + 1):
+            row.append(f"{j}x{i}={j * i}")
+        print(" ".join(row))

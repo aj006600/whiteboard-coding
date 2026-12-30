@@ -5,9 +5,8 @@
 | 1.1 | [直角三角形](#11-直角三角形必考) | 【必考】 |
 | 1.2 | [置中金字塔](#12-置中金字塔必考) | 【必考】 |
 | 1.3 | [空心直角三角形](#13-空心直角三角形必考) | 【必考】 |
-| 1.4 | [數字三角形](#14-數字三角形必考) | 【必考】 |
-| 1.5 | [九九乘法表](#15-九九乘法表必考) | 【必考】 |
-| 1.6 | [巴斯卡三角形](#16-巴斯卡三角形常考) | 【常考】 |
+| 1.4 | [九九乘法表](#14-九九乘法表必考) | 【必考】 |
+| 1.5 | [巴斯卡三角形](#15-巴斯卡三角形常考) | 【常考】 |
 
 ---
 
@@ -32,13 +31,13 @@
 
 <!-- /gen -->
 
-變化題：倒過來的、靠右對齊的版本。
+變化題：倒過來的、靠右對齊的版本，以及數字三角形（第 i 行印出 1 到 i，例如 `1`、`12`、`123`）。
 
 <details>
 <summary>思路</summary>
 
 - **規律**：第 i 行印 i 個星號，`print("*" * i)`；外層 `for i in range(1, n + 1)` 跑 n 行，i 就是「第幾行」。
-- **變化題**：倒的是 n − i + 1 個星號；靠右是 n − i 個空格 + i 個星號，行尾不補空格。
+- **變化題**：倒的是 n − i + 1 個星號；靠右是 n − i 個空格 + i 個星號，行尾不補空格；數字三角形用字串 `row` 記住上一行，每一行 `row += str(i)` 再印（`row += i` 沒轉字串會 `TypeError`）。
 - **不准用字串乘法時**：改成巢狀迴圈，內層 `print("*", end="")` 不換行，一行印完再 `print()` 換行。
 - **最常見的錯**：外層寫 `range(n)`，i 從 0 開始，第一行變成空行、最後一行少一顆。
 
@@ -106,6 +105,27 @@ right_aligned_mul(4)
   **
  ***
 ****
+```
+<!-- /output -->
+
+**變化題 3：數字三角形**（O(n²) 時間、O(n) 空間）
+
+```python
+def number_triangle_accumulate(n):
+    row = ""
+    for i in range(1, n + 1):
+        row += str(i)
+        print(row)
+
+number_triangle_accumulate(4)
+```
+
+<!-- output -->
+```text
+1
+12
+123
+1234
 ```
 <!-- /output -->
 
@@ -329,68 +349,11 @@ hollow_square_mul(2)
 
 ---
 
-## 1.4 數字三角形【必考】
+## 1.4 九九乘法表【必考】
 
-<!-- solution: ch01_04_number_triangle -->
+<!-- solution: ch01_04_multiplication_table -->
 
-> 練習：[`practice/ch01_04_number_triangle.py`](practice/ch01_04_number_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_04`
-
-### 題目
-
-印出 n 行：第 i 行印出 1 到 i 的數字，中間不空格。n = 4 時要印出：
-
-<!-- gen: printed(number_triangle_accumulate(4)) -->
-
-```text
-1
-12
-123
-1234
-```
-
-<!-- /gen -->
-
-<details>
-<summary>思路</summary>
-
-- **規律**：第 i 行就是上一行再接上 i：用字串 `row` 記住上一行，每一行 `row += str(i)` 再印。
-- **最常見的錯**：`row += i` 沒轉成字串會 `TypeError`；印成 `str(i) * i` 會變成 `1`、`22`、`333`，那是另一種圖形。
-
-</details>
-
-<details>
-<summary>解法</summary>
-
-**解法：一層迴圈，每行接上一個數字**（O(n²) 時間、O(n) 空間）
-
-```python
-def number_triangle_accumulate(n):
-    row = ""
-    for i in range(1, n + 1):
-        row += str(i)
-        print(row)
-
-number_triangle_accumulate(4)
-```
-
-<!-- output -->
-```text
-1
-12
-123
-1234
-```
-<!-- /output -->
-
-</details>
-
----
-
-## 1.5 九九乘法表【必考】
-
-<!-- solution: ch01_05_multiplication_table -->
-
-> 練習：[`practice/ch01_05_multiplication_table.py`](practice/ch01_05_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_05`
+> 練習：[`practice/ch01_04_multiplication_table.py`](practice/ch01_04_multiplication_table.py) · 自我檢查：`python3 scripts/check.py ch01_04`
 
 ### 題目
 
@@ -445,11 +408,11 @@ multiplication_table_join(4)
 
 ---
 
-## 1.6 巴斯卡三角形【常考】
+## 1.5 巴斯卡三角形【常考】
 
-<!-- solution: ch01_06_pascal_triangle -->
+<!-- solution: ch01_05_pascal_triangle -->
 
-> 練習：[`practice/ch01_06_pascal_triangle.py`](practice/ch01_06_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_06`
+> 練習：[`practice/ch01_05_pascal_triangle.py`](practice/ch01_05_pascal_triangle.py) · 自我檢查：`python3 scripts/check.py ch01_05`
 
 ### 題目
 

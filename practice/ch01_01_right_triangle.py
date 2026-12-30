@@ -13,6 +13,7 @@ n = 0 時什麼都不印。
 變化題（同一個檔案）：
     inverted_triangle_mul：倒直角三角形，第 1 行 n 個星號，每行少一個
     right_aligned_mul：靠右對齊，第 i 行先印 n - i 個空格，再印 i 個星號
+    number_triangle_accumulate：數字三角形，第 i 行印出 1 到 i（1、12、123）
 
 講義：01-patterns.md
 自我檢查：python3 scripts/check.py ch01_01
@@ -29,3 +30,7 @@ def inverted_triangle_mul(n):
 
 def right_aligned_mul(n):
     """變化題 2：靠右對齊，第 i 行 n - i 個空格 + i 個星號"""
+
+
+def number_triangle_accumulate(n):
+    """變化題 3：數字三角形，每一行是上一行再接一個數字"""
